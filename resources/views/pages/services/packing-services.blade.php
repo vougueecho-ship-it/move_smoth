@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Best Packing & Moving Companies | Professional Packers')
-@section('meta_description', 'Compare the best professional packing and moving companies near you. Get free estimates for full packing, custom crating, and unpacking services.')
+@section('title', 'Best Packing Services 2026 | Professional Movers')
+@section('meta_description', 'Compare the best packing and moving companies near you. Full packing, custom crating, and unpacking—request free estimates from professional packers.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -150,8 +150,8 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Packing Services</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Compare the Best Packing and Moving Companies</h1>
-        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare professional packers, full packing services, ratings, and rates from the best local and long-distance movers near you.</p>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Packing Services from Trusted Moving Companies</h1>
+        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare professional packers and full packing services—ratings, rates, and free estimates from trusted movers near you.</p>
     </div>
 </section>
 

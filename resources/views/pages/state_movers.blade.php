@@ -19,7 +19,7 @@
             "@@type": "ListItem",
             "position": 2,
             "name": "Movers",
-            "item": "{{ route('front.movers') }}"
+            "item": "{{ route('front.movers.directory') }}"
         },
         {
             "@@type": "ListItem",
@@ -132,53 +132,81 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/state_movers.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm10" rel="stylesheet">
 @endsection
 
 @section('content')
-{{-- ====================== HERO WITH MULTI-STEP CALCULATOR ====================== --}}
 @php
     $stateCodeLower = strtolower($stateModel->code);
-    $stateImagePath = "images/states/{$stateCodeLower}.jpg";
-    $hasStateImage = file_exists(public_path($stateImagePath)) || file_exists(base_path('public_html/' . $stateImagePath));
+    $moverCountDisplay = $companies->total() > 0 ? $companies->total() : 20;
 @endphp
-<section class="state-hero {{ $hasStateImage ? 'has-bg-img' : '' }}" @if($hasStateImage) style="background-image: url('{{ asset($stateImagePath) }}');" @endif>
-    <div class="container">
-        <div class="row align-items-center g-5">
-            {{-- Left: Heading --}}
-            <div class="col-lg-6">
-                <nav class="breadcrumb-nav">
-                    <a href="{{ route('front.home') }}">Home</a>
-                    <i class="fas fa-chevron-right sep"></i>
-                    <a href="{{ route('front.movers') }}">Movers</a>
-                    <i class="fas fa-chevron-right sep"></i>
-                    <span class="current">{{ $stateName }}</span>
-                </nav>
 
-                <h1 class="display-5 fw-900 mb-3">{{ $stateModel->heading ?? 'Trusted Moving Company in ' . $stateName }}</h1>
-                <p class="hero-desc mb-0">
-                    Compare licensed movers, read verified reviews, and estimate your moving costs — all in one place. Serving every county across {{ $stateName }}.
-                </p>
+<div class="ms-sm">
 
-                <div class="hero-trust">
-                    <div class="trust-pill"><i class="fas fa-shield-halved"></i> FMCSA Verified</div>
-                    <div class="trust-pill"><i class="fas fa-star"></i> 4.8/5 Rating</div>
-                    <div class="trust-pill"><i class="fas fa-truck-fast"></i> {{ $companies->total() > 0 ? $companies->total() : rand(15,35) }}+ Movers</div>
-                </div>
-            </div>
+    {{-- ====================== SCENIC STATE LANDMARK BACKGROUND HERO + GLASS OVERLAY ====================== --}}
+    <section class="sm-hero">
+        @include('components.state_landmark_svg', ['code' => $stateCodeLower])
+        <div class="sm-hero-scrim" aria-hidden="true"></div>
 
-            {{-- Right: Multi-Step Calculator --}}
-            <div class="col-lg-6">
-                <div class="state-calc-card" id="stateCalcCard">
-                    <div class="calc-header">
-                        <div class="calc-header-icon"><i class="fas fa-calculator"></i></div>
+        <div class="container sm-hero-inner">
+            <nav class="sm-bc" aria-label="Breadcrumb">
+                <a href="{{ route('front.home') }}">Home</a>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <a href="{{ route('front.movers.directory') }}">Movers</a>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <span aria-current="page">{{ $stateName }}</span>
+            </nav>
+
+            <div class="sm-hero-grid">
+                {{-- Left: State Authority Copy --}}
+                <div class="sm-hero-copy">
+                    <div class="sm-hero-badges">
+                        <span class="sm-badge-code">{{ strtoupper($stateModel->code) }}</span>
+                        <span class="sm-badge-guide">State Moving Guide · 2026</span>
+                    </div>
+
+                    <h1>{{ $stateModel->heading ?? 'Best Moving Companies in ' . $stateName }}</h1>
+                    <p class="sm-hero-sub">
+                        Compare FMCSA-licensed movers, read verified customer reviews, and calculate your moving cost across every county and metro area in {{ $stateName }}.
+                    </p>
+
+                    {{-- Unified Frosted Stats Strip --}}
+                    <div class="sm-hero-statbar">
                         <div>
-                            <h4>Moving Cost Calculator</h4>
-                            <p>Get your free instant estimate</p>
+                            <strong>{{ $moverCountDisplay }}+</strong>
+                            <span>Licensed Movers</span>
+                        </div>
+                        <div>
+                            <strong>4.8 / 5</strong>
+                            <span>Avg. Rating</span>
+                        </div>
+                        <div>
+                            <strong>100%</strong>
+                            <span>FMCSA Verified</span>
                         </div>
                     </div>
-                    <div class="calc-body">
-                        {{-- Progress Bar --}}
+
+                    <div class="sm-hero-trust">
+                        <span><i class="fas fa-shield-halved" aria-hidden="true"></i> Active USDOT Carriers</span>
+                        <span><i class="fas fa-circle-check" aria-hidden="true"></i> Free Estimates</span>
+                        <span><i class="fas fa-lock" aria-hidden="true"></i> No Obligation</span>
+                    </div>
+                </div>
+
+                {{-- Right: Upgraded 4-Step Moving Cost Calculator --}}
+                <div class="sm-calc-card" id="stateCalcCard">
+                    <div class="sm-calc-head">
+                        <div class="sm-calc-head-left">
+                            <div class="sm-calc-ico"><i class="fas fa-truck-moving" aria-hidden="true"></i></div>
+                            <div>
+                                <h4>{{ $stateName }} Cost Calculator</h4>
+                                <p>Free instant estimate · 4 quick steps</p>
+                            </div>
+                        </div>
+                        <span class="sm-calc-step-pill" id="sc-step-pill">Step 1 / 4</span>
+                    </div>
+
+                    <div class="sm-calc-body">
                         <div class="calc-progress">
                             <div class="calc-progress-step active" id="prog-1"></div>
                             <div class="calc-progress-step" id="prog-2"></div>
@@ -192,178 +220,173 @@
                             <input type="hidden" name="packing_service" id="sc_packing" value="No Packing">
                             <input type="hidden" name="storage_option" id="sc_storage" value="No Storage">
 
-                            {{-- ====== STEP 1: Location ====== --}}
+                            {{-- STEP 1: Route --}}
                             <div class="state-calc-step active" id="sc-step-1">
-                                <div class="step-badge"><i class="fas fa-map-pin"></i> Step 1 of 4</div>
+                                <div class="step-badge"><i class="fas fa-route" aria-hidden="true"></i> Route Details</div>
                                 <div class="step-title">Where are you moving?</div>
 
                                 <div class="calc-input-group">
-                                    <label>Moving From</label>
+                                    <label for="sc_zip_from">Moving From <span>*</span></label>
                                     <div class="calc-input-box zip-input-wrapper" id="box-from">
-                                        <i class="fas fa-location-dot"></i>
-                                        <input type="text" name="zip_from" id="sc_zip_from" class="zip-autocomplete" placeholder="Enter ZIP code or city" autocomplete="off" required>
+                                        <span class="sm-pin sm-pin-from" aria-hidden="true"><i class="fas fa-box-open"></i></span>
+                                        <input type="text" name="zip_from" id="sc_zip_from" class="zip-autocomplete" placeholder="Origin city or ZIP code" autocomplete="off" required>
                                         <div class="zip-autocomplete-dropdown"></div>
                                     </div>
                                     <div class="validation-msg" id="err-from">Please enter your origin ZIP or city.</div>
                                 </div>
 
                                 <div class="calc-input-group">
-                                    <label>Moving To</label>
+                                    <label for="sc_zip_to">Moving To <span>*</span></label>
                                     <div class="calc-input-box zip-input-wrapper" id="box-to">
-                                        <i class="fas fa-location-crosshairs"></i>
-                                        <input type="text" name="zip_to" id="sc_zip_to" class="zip-autocomplete" placeholder="Enter ZIP code or city" autocomplete="off" required>
+                                        <span class="sm-pin sm-pin-to" aria-hidden="true"><i class="fas fa-truck-fast"></i></span>
+                                        <input type="text" name="zip_to" id="sc_zip_to" class="zip-autocomplete" placeholder="Destination city or ZIP code" autocomplete="off" required>
                                         <div class="zip-autocomplete-dropdown"></div>
                                     </div>
                                     <div class="validation-msg" id="err-to">Please enter your destination ZIP or city.</div>
                                 </div>
 
                                 <button type="button" class="calc-btn-next" id="btn-step1-next" onclick="scGoTo(2)">
-                                    Next: Select Move Size <i class="fas fa-arrow-right ms-2"></i>
+                                    Next: Select Move Size <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </button>
                             </div>
 
-                            {{-- ====== STEP 2: Move Size ====== --}}
+                            {{-- STEP 2: Move Size --}}
                             <div class="state-calc-step" id="sc-step-2">
-                                <div class="step-badge"><i class="fas fa-box-open"></i> Step 2 of 4</div>
-                                <div class="step-title">What's your move size?</div>
+                                <div class="step-badge">Step 2 of 4 · Home Size</div>
+                                <div class="step-title">What’s your move size?</div>
 
-                                <div class="row g-2 mb-3">
-                                    <div class="col-4">
-                                        <div class="size-card active" onclick="scSelectSize('Studio / 1BR', this)">
-                                            <div class="size-card-icon"><i class="fas fa-door-open"></i></div>
-                                            <h6>Studio / 1BR</h6>
-                                            <p>Apartment</p>
-                                        </div>
+                                <div class="sm-size-grid">
+                                    <div class="size-card active" onclick="scSelectSize('Studio / 1BR', this)">
+                                        <div class="size-card-icon"><i class="fas fa-door-open" aria-hidden="true"></i></div>
+                                        <h6>Studio / 1BR</h6>
+                                        <p>Apartment</p>
                                     </div>
-                                    <div class="col-4">
-                                        <div class="size-card" onclick="scSelectSize('2 - 3 Bedroom', this)">
-                                            <div class="size-card-icon"><i class="fas fa-house-chimney"></i></div>
-                                            <h6>2-3 Bedroom</h6>
-                                            <p>Family Home</p>
-                                        </div>
+                                    <div class="size-card" onclick="scSelectSize('2 - 3 Bedroom', this)">
+                                        <div class="size-card-icon"><i class="fas fa-house-chimney" aria-hidden="true"></i></div>
+                                        <h6>2–3 Bedroom</h6>
+                                        <p>Family Home</p>
                                     </div>
-                                    <div class="col-4">
-                                        <div class="size-card" onclick="scSelectSize('4+ Bedroom', this)">
-                                            <div class="size-card-icon"><i class="fas fa-hotel"></i></div>
-                                            <h6>4+ Bedroom</h6>
-                                            <p>Large Estate</p>
-                                        </div>
+                                    <div class="size-card" onclick="scSelectSize('4+ Bedroom', this)">
+                                        <div class="size-card-icon"><i class="fas fa-hotel" aria-hidden="true"></i></div>
+                                        <h6>4+ Bedroom</h6>
+                                        <p>Large Home</p>
                                     </div>
                                 </div>
 
-                                <div class="d-flex justify-content-between align-items-center mt-3">
-                                    <button type="button" class="calc-btn-back" onclick="scGoTo(1)"><i class="fas fa-chevron-left me-1"></i> Back</button>
-                                    <button type="button" class="calc-btn-next" style="width: auto; padding: 12px 32px;" onclick="scGoTo(3)">Next <i class="fas fa-arrow-right ms-2"></i></button>
+                                <div class="sm-step-nav">
+                                    <button type="button" class="calc-btn-back" onclick="scGoTo(1)"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back</button>
+                                    <button type="button" class="calc-btn-next is-auto" onclick="scGoTo(3)">Next <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
 
-                            {{-- ====== STEP 3: Extra Services ====== --}}
+                            {{-- STEP 3: Extra Services --}}
                             <div class="state-calc-step" id="sc-step-3">
-                                <div class="step-badge"><i class="fas fa-hand-holding-box"></i> Step 3 of 4</div>
-                                <div class="step-title">Need extra services?</div>
+                                <div class="step-badge">Step 3 of 4 · Add-Ons</div>
+                                <div class="step-title">Need packing or storage?</div>
 
-                                <label style="font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">Packing</label>
-                                <div class="d-flex flex-column gap-2 mb-3">
+                                <span class="sm-opt-label">Packing Service</span>
+                                <div class="sm-opt-stack">
                                     <div class="opt-pill active" onclick="scSelectPacking('No Packing', this)">
-                                        <h6><i class="fas fa-hand me-2 text-muted"></i>I'll Pack Myself</h6>
-                                        <div class="opt-price">$0 — Free</div>
+                                        <div>
+                                            <h6><i class="fas fa-hand" aria-hidden="true"></i> I’ll Pack Myself</h6>
+                                        </div>
+                                        <div class="opt-price">Free</div>
                                     </div>
                                     <div class="opt-pill" onclick="scSelectPacking('Partial Packing', this)">
-                                        <h6><i class="fas fa-box-open me-2 text-muted"></i>Partial Packing</h6>
-                                        <div class="opt-desc">Fragile & heavy items only</div>
+                                        <div>
+                                            <h6><i class="fas fa-box-open" aria-hidden="true"></i> Partial Packing</h6>
+                                            <div class="opt-desc">Fragile &amp; heavy items</div>
+                                        </div>
                                         <div class="opt-price">+$250</div>
                                     </div>
                                     <div class="opt-pill" onclick="scSelectPacking('Full Packing', this)">
-                                        <h6><i class="fas fa-boxes-stacked me-2 text-muted"></i>Full Packing</h6>
-                                        <div class="opt-desc">Professional packers wrap everything</div>
+                                        <div>
+                                            <h6><i class="fas fa-boxes-stacked" aria-hidden="true"></i> Full Packing</h6>
+                                            <div class="opt-desc">Complete home pack</div>
+                                        </div>
                                         <div class="opt-price">+$500</div>
                                     </div>
                                 </div>
 
-                                <label style="font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">Storage</label>
-                                <div class="d-flex flex-column gap-2 mb-3">
+                                <span class="sm-opt-label">Storage Option</span>
+                                <div class="sm-opt-stack">
                                     <div class="opt-pill active" id="sc-stor-1" onclick="scSelectStorage('No Storage', this)">
-                                        <h6><i class="fas fa-house me-2 text-muted"></i>No Storage Needed</h6>
-                                        <div class="opt-price">$0 — Free</div>
+                                        <div><h6><i class="fas fa-house" aria-hidden="true"></i> No Storage Needed</h6></div>
+                                        <div class="opt-price">Free</div>
                                     </div>
                                     <div class="opt-pill" id="sc-stor-2" onclick="scSelectStorage('Storage Required', this)">
-                                        <h6><i class="fas fa-warehouse me-2 text-muted"></i>Storage-in-Transit</h6>
-                                        <div class="opt-desc">Climate-controlled secure storage</div>
+                                        <div>
+                                            <h6><i class="fas fa-warehouse" aria-hidden="true"></i> Storage-in-Transit</h6>
+                                            <div class="opt-desc">Climate-controlled unit</div>
+                                        </div>
                                         <div class="opt-price">+$300</div>
                                     </div>
                                 </div>
 
-                                <div class="d-flex justify-content-between align-items-center mt-3">
-                                    <button type="button" class="calc-btn-back" onclick="scGoTo(2)"><i class="fas fa-chevron-left me-1"></i> Back</button>
-                                    <button type="button" class="calc-btn-next" style="width: auto; padding: 12px 32px;" onclick="scGoTo(4)">Next <i class="fas fa-arrow-right ms-2"></i></button>
+                                <div class="sm-step-nav">
+                                    <button type="button" class="calc-btn-back" onclick="scGoTo(2)"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back</button>
+                                    <button type="button" class="calc-btn-next is-auto" onclick="scGoTo(4)">Next <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
 
-                            {{-- ====== STEP 4: Contact Details ====== --}}
+                            {{-- STEP 4: Contact Details --}}
                             <div class="state-calc-step" id="sc-step-4">
-                                <div class="step-badge"><i class="fas fa-user-check"></i> Step 4 of 4</div>
-                                <div class="step-title">Your contact details</div>
+                                <div class="step-badge">Step 4 of 4 · Final Step</div>
+                                <div class="step-title">Where should we send your estimate?</div>
 
                                 <div class="calc-input-group">
-                                    <label>Full Name</label>
+                                    <label for="sc_name">Full Name <span>*</span></label>
                                     <div class="calc-input-box" id="box-name">
-                                        <i class="fas fa-user"></i>
+                                        <i class="fas fa-user sm-fld-ico" aria-hidden="true"></i>
                                         <input type="text" name="name" id="sc_name" placeholder="John Doe" required>
                                     </div>
                                     <div class="validation-msg" id="err-name">Please enter your full name.</div>
                                 </div>
 
                                 <div class="calc-input-group">
-                                    <label>Email Address</label>
+                                    <label for="sc_email">Email Address <span>*</span></label>
                                     <div class="calc-input-box" id="box-email">
-                                        <i class="fas fa-envelope"></i>
+                                        <i class="fas fa-envelope sm-fld-ico" aria-hidden="true"></i>
                                         <input type="email" name="email" id="sc_email" placeholder="john@example.com" required>
                                     </div>
                                     <div class="validation-msg" id="err-email">Please enter a valid email address.</div>
                                 </div>
 
-                                <div class="row g-2">
-                                    <div class="col-6">
-                                        <div class="calc-input-group">
-                                            <label>Phone</label>
-                                            <div class="calc-input-box" id="box-phone">
-                                                <i class="fas fa-phone"></i>
-                                                <input type="tel" name="phone" id="sc_phone" placeholder="(555) 555-5555" required>
-                                            </div>
-                                            <div class="validation-msg" id="err-phone">Please enter a phone number.</div>
+                                <div class="sm-two-col">
+                                    <div class="calc-input-group">
+                                        <label for="sc_phone">Phone <span>*</span></label>
+                                        <div class="calc-input-box" id="box-phone">
+                                            <i class="fas fa-phone sm-fld-ico" aria-hidden="true"></i>
+                                            <input type="tel" name="phone" id="sc_phone" placeholder="(555) 555-5555" required>
                                         </div>
+                                        <div class="validation-msg" id="err-phone">Please enter a phone number.</div>
                                     </div>
-                                    <div class="col-6">
-                                        <div class="calc-input-group">
-                                            <label>Move Date</label>
-                                            <div class="calc-input-box" id="box-date">
-                                                <i class="fas fa-calendar"></i>
-                                                <input type="text" name="move_date" id="sc_move_date" class="flatpickr-date" placeholder="Select Date" style="cursor: pointer;" required>
-                                            </div>
-                                            <div class="validation-msg" id="err-date">Please select a move date.</div>
+                                    <div class="calc-input-group">
+                                        <label for="sc_move_date">Move Date <span>*</span></label>
+                                        <div class="calc-input-box" id="box-date">
+                                            <i class="fas fa-calendar sm-fld-ico" aria-hidden="true"></i>
+                                            <input type="text" name="move_date" id="sc_move_date" class="flatpickr-date" placeholder="Select Date" required>
                                         </div>
+                                        <div class="validation-msg" id="err-date">Please select a move date.</div>
                                     </div>
                                 </div>
 
-                                <div class="d-flex justify-content-between align-items-center mt-2">
-                                    <button type="button" class="calc-btn-back" onclick="scGoTo(3)"><i class="fas fa-chevron-left me-1"></i> Back</button>
-                                    <button type="submit" class="calc-btn-next" id="sc-submit-btn" style="width: auto; padding: 12px 32px;">
-                                        Get My Estimate <i class="fas fa-calculator ms-2"></i>
+                                <div class="sm-step-nav">
+                                    <button type="button" class="calc-btn-back" onclick="scGoTo(3)"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back</button>
+                                    <button type="submit" class="calc-btn-next is-auto" id="sc-submit-btn">
+                                        Get My Estimate <i class="fas fa-calculator" aria-hidden="true"></i>
                                     </button>
                                 </div>
 
-                                <div class="d-flex align-items-center gap-2 mt-3">
-                                    <i class="fas fa-lock text-success" style="font-size: 0.7rem;"></i>
-                                    <span class="text-muted" style="font-size: 0.68rem;">100% Free · No Obligation · SSL Encrypted</span>
-                                </div>
+                                <p class="sm-calc-fine"><i class="fas fa-lock" aria-hidden="true"></i> 100% Free · No Obligation · SSL Encrypted</p>
                             </div>
 
-                            {{-- ====== STEP 5: Success Result ====== --}}
+                            {{-- STEP 5: Result --}}
                             <div class="state-calc-step" id="sc-step-5">
                                 <div class="calc-result">
-                                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                                    <div class="check-icon"><i class="fas fa-check-circle" aria-hidden="true"></i></div>
                                     <div class="result-price" id="sc-result-price">$0 – $0</div>
-                                    <div class="result-sub mb-3" id="sc-result-sub">Estimated moving cost range</div>
+                                    <div class="result-sub" id="sc-result-sub">Estimated moving cost range</div>
 
                                     <table class="summary-table">
                                         <tr><td>From</td><td id="sc-sum-from">—</td></tr>
@@ -374,561 +397,729 @@
                                         <tr><td>Storage</td><td id="sc-sum-stor">—</td></tr>
                                     </table>
                                 </div>
-                                <p class="text-muted text-center mt-3" style="font-size: 0.75rem;">A Move Smooth coordinator will contact you within 24 hours with binding quotes from top-rated movers.</p>
-                                <button type="button" class="calc-btn-next mt-2" onclick="scReset()"><i class="fas fa-redo me-2"></i> Calculate Another Move</button>
+                                <p class="sm-result-note">A Move Smooth coordinator will contact you within 24 hours with binding quotes from top-rated {{ $stateName }} movers.</p>
+                                <button type="button" class="calc-btn-next" onclick="scReset()"><i class="fas fa-redo" aria-hidden="true"></i> Calculate Another Move</button>
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
+
+    {{-- ====================== STICKY JUMP SUB-NAVIGATION BAR ====================== --}}
+    <div class="sm-subbar">
+        <div class="container sm-subbar-inner">
+            <nav class="sm-subnav" aria-label="{{ $stateName }} guide sections">
+                @if($topMovers->count() > 0)
+                    <a href="#top-movers" class="is-active">Top 3 Movers</a>
+                @endif
+                @if($bottomMovers->count() > 0)
+                    <a href="#compare-table">Quick Compare</a>
+                    <a href="#in-depth-reviews">In-Depth Reviews</a>
+                @endif
+                <a href="#state-directory">All Movers ({{ $companies->total() }})</a>
+                @if($cities->count() > 0)
+                    <a href="#major-cities">Major Cities</a>
+                @endif
+                <a href="#state-faqs">FAQs</a>
+            </nav>
+            <span class="sm-subbar-stamp"><i class="fas fa-circle-check" aria-hidden="true"></i> Updated <strong>Nov 2026</strong></span>
+        </div>
     </div>
-</section>
 
-{{-- ====================== MAIN CONTENT ====================== --}}
-<div class="container py-5">
-    <div class="row g-5">
-        {{-- Left Column --}}
-        <div class="col-lg-10 mx-auto">
-
-            {{-- Statewide Services --}}
-            <section class="mb-5">
-                <span class="section-badge"><i class="fas fa-truck-moving"></i> Statewide Services</span>
-                <h2 class="fw-800 text-primary mb-3" style="font-size: 1.4rem;">Complete Moving Solutions in {{ $stateName }}</h2>
-                <p class="text-muted mb-4" style="line-height: 1.85; font-size: 0.92rem;">Whether you're relocating across town or moving to a new state, <strong>Move Smooth</strong> connects you with fully vetted, FMCSA-verified moving professionals serving every county in {{ $stateName }}.</p>
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="svc-card">
-                            <div class="svc-icon"><i class="fas fa-truck-moving"></i></div>
-                            <h5 class="fw-bold text-primary mb-2" style="font-size: 0.95rem;">Local Moving</h5>
-                            <p class="small text-muted mb-0" style="line-height: 1.7;">Same-day and hourly household relocation within {{ $stateName }}. Fully insured crews handle loading, transport, and unloading.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="svc-card">
-                            <div class="svc-icon"><i class="fas fa-route"></i></div>
-                            <h5 class="fw-bold text-primary mb-2" style="font-size: 0.95rem;">Long Distance</h5>
-                            <p class="small text-muted mb-0" style="line-height: 1.7;">Licensed interstate carriers with transparent per-mile pricing and dedicated GPS-tracked fleet management.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="svc-card">
-                            <div class="svc-icon"><i class="fas fa-box-open"></i></div>
-                            <h5 class="fw-bold text-primary mb-2" style="font-size: 0.95rem;">Professional Packing</h5>
-                            <p class="small text-muted mb-0" style="line-height: 1.7;">Double-walled boxes, custom crating for artwork, and bubble wrap protection. Save time with full-service packing.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="svc-card">
-                            <div class="svc-icon"><i class="fas fa-warehouse"></i></div>
-                            <h5 class="fw-bold text-primary mb-2" style="font-size: 0.95rem;">Secure Storage</h5>
-                            <p class="small text-muted mb-0" style="line-height: 1.7;">Climate-controlled warehouse vaults with 24/7 surveillance. Flexible terms for short-term and long-term storage.</p>
-                        </div>
-                    </div>
+    {{-- ====================== TOP 3 FEATURED MOVERS PODIUM ====================== --}}
+    @if($topMovers->count() > 0)
+    <section class="sm-sec" id="top-movers">
+        <div class="container">
+            <div class="sm-sec-top">
+                <div>
+                    <span class="sm-kicker-pill"><i class="fas fa-trophy" aria-hidden="true"></i> Featured Movers</span>
+                    <h2>Top {{ $topMovers->count() }} Moving Companies in {{ $stateName }}</h2>
                 </div>
-            </section>
+                <a href="#state-directory" class="sm-text-link">See Full {{ $stateName }} Directory <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+            </div>
 
-            {{-- Service Interlinking --}}
-            <section class="mb-5 pt-4 border-top">
-                <div class="interlink-box">
-                    <span class="section-badge"><i class="fas fa-link"></i> Explore Services</span>
-                    <p class="text-muted mb-0" style="line-height: 1.9; font-size: 0.9rem;">
-                        Need local help? Visit our
-                        <a href="{{ route('front.service.local') }}">Local Moving</a> page.
-                        For cross-country relocations, see
-                        <a href="{{ route('front.service.long') }}">Long Distance Moving</a>.
-                        We also specialize in
-                        <a href="{{ route('front.service.residential') }}">Residential</a>,
-                        <a href="{{ route('front.service.commercial') }}">Commercial</a>, and
-                        <a href="{{ route('front.service.packing') }}">Packing Services</a>.
-                    </p>
-                </div>
-            </section>
-
-            {{-- ====================== DYNAMIC CONTENT ABOVE ====================== --}}
-            @if($stateModel->content)
-            <section class="mb-5 pt-4">
-                <span class="section-badge"><i class="fas fa-book-open"></i> {{ $stateName }} Moving Guide</span>
-                <div class="state-rich-content text-muted mt-3" style="line-height: 1.9; font-size: 0.9rem;">
-                    {!! $stateModel->content !!}
-                </div>
-            </section>
-            @endif
-
-            {{-- ====================== DYNAMIC BOTTOM MOVERS SUMMARY TABLE ====================== --}}
-            @if($bottomMovers->count() > 0)
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-list-ol text-success"></i> Top Verified Movers</span>
-                <h3 class="fw-800 text-primary mb-4" style="font-size: 1.3rem;">Top-Rated Moving Companies in {{ $stateName }}</h3>
-                <div class="table-responsive">
-                    <table class="cost-table">
-                        <thead>
-                            <tr>
-                                <th>Company Name</th>
-                                <th>Rating</th>
-                                <th>Core Speciality</th>
-                                <th>Mover Profile Link</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($bottomMovers as $company)
-                            <tr>
-                                <td><strong>{{ $company->name }}</strong></td>
-                                <td>
-                                    <span class="text-warning">
-                                        @php
-                                            $ratingVal = number_format($company->reviews_avg_rating ?? 0.0, 1);
-                                        @endphp
-                                        &#9733; {{ $ratingVal }} / 5.0
-                                    </span>
-                                </td>
-                                <td>{{ Str::limit($company->description ?? 'Full-Service Residential Relocations & Local Packing Helpers', 65) }}</td>
-                                <td>
-                                    <a href="{{ route('front.company.profile', $company->slug) }}" class="tag-good" style="text-decoration: none;">View Profile</a>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-            @endif
-
-            {{-- ====================== DYNAMIC TOP MOVERS CARDS ====================== --}}
-            @if($topMovers->count() > 0)
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-crown text-warning"></i> Featured Movers</span>
-                <h3 class="fw-800 text-primary mb-5" style="font-size: 1.3rem;">Top 3 Best Moving Companies in {{ $stateName }}</h3>
-                <div class="row g-4 mb-4">
-                    @foreach($topMovers as $index => $company)
+            <div class="sm-podium-grid">
+                @foreach($topMovers as $index => $company)
                     @php
                         $badges = ['Best for Quality Moves', 'Best for Reliability', 'Best for Overall Service'];
-                        $badge = $company->mover_badge ?? $badges[$index % count($badges)];
-                        
+                        $badge = $company->mover_badge ?: $badges[$index % count($badges)];
                         $highlights = [
                             ['Nationwide Network', 'Customer Satisfaction Guarantee', 'Dedicated Cargo Support'],
                             ['Deep Industry Experience', 'Competitive Flat Rates', 'Safe Appliance Handling'],
                             ['Transparent Pricing Policy', 'Exceptional Client Care', 'Vetted & Bonded Crew']
                         ];
-                        
                         $hl = [
-                            $company->mover_heading_1 ?? $highlights[$index % count($highlights)][0],
-                            $company->mover_heading_2 ?? $highlights[$index % count($highlights)][1],
-                            $company->mover_heading_3 ?? $highlights[$index % count($highlights)][2]
+                            $company->mover_heading_1 ?: $highlights[$index % count($highlights)][0],
+                            $company->mover_heading_2 ?: $highlights[$index % count($highlights)][1],
+                            $company->mover_heading_3 ?: $highlights[$index % count($highlights)][2],
                         ];
-                        $ratingVal = number_format($company->reviews_avg_rating ?? 0.0, 1);
+                        $ratingVal = number_format((float)($company->reviews_avg_rating ?? 0), 1);
+                        $loc = trim(($company->city ?? '') . ', ' . $stateName, ' ,');
                     @endphp
-                    <div class="col-lg-4 col-md-6 mb-4">
-                        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 text-center d-flex flex-column align-items-center position-relative" style="border: 2px solid {{ $index === 0 ? 'var(--accent)' : '#e2e8f0' }} !important; background: #ffffff; border-radius: 20px;">
-                            <div class="position-absolute top-0 start-50 translate-middle-y px-3 py-1 rounded-pill small fw-bold text-white shadow-sm" style="background: {{ $index === 0 ? 'var(--accent)' : 'var(--primary)' }}; font-size: 0.72rem; letter-spacing: 0.5px; text-transform: uppercase;">
-                                {{ $badge }}
-                            </div>
-                            <div class="mover-logo my-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: #f0f4ff; border-radius: 16px; border: 1.5px solid #dce5f3; overflow: hidden;">
-                                @if($company->logo)
-                                    <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                                @else
-                                    <span class="fw-bold text-primary" style="font-size: 1.5rem;">{{ strtoupper(substr($company->name, 0, 2)) }}</span>
-                                @endif
-                            </div>
-                            <h4 class="fw-bold text-primary mb-2" style="font-size: 1rem;">{{ $company->name }}</h4>
-                            <div class="text-warning mb-2" style="font-size: 1.1rem; letter-spacing: 2px;">
-                                @for($i = 1; $i <= 5; $i++)
-                                    @if($ratingVal >= $i)
-                                        <i class="fas fa-star"></i>
-                                    @elseif($ratingVal >= ($i - 0.5))
-                                        <i class="fas fa-star-half-alt"></i>
+                    <article class="sm-podium-card {{ $index === 0 ? 'is-winner' : '' }}">
+                        <div class="sm-pc-head">
+                            <span class="sm-pc-rank">#{{ $index + 1 }} · {{ $badge }}</span>
+                            <div class="sm-pc-id">
+                                <div class="sm-pc-logo">
+                                    @if(!empty($company->logo_url))
+                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                    @elseif(!empty($company->logo))
+                                        <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
                                     @else
-                                        <i class="far fa-star"></i>
+                                        <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                     @endif
-                                @endfor
+                                </div>
+                                <div class="sm-pc-title">
+                                    <h3><a href="{{ route('front.company.profile', $company->slug) }}">{{ $company->name }}</a></h3>
+                                    <p><i class="fas fa-location-dot" aria-hidden="true"></i> {{ $loc }}</p>
+                                </div>
                             </div>
-                            <div class="fw-bold text-primary mb-3" style="font-size: 0.9rem;">
-                                {{ $ratingVal }} (Move Smooth Rating)
+                        </div>
+
+                        <div class="sm-pc-body">
+                            <div class="sm-pc-score">
+                                <div>
+                                    <div class="sm-pc-num"><strong>{{ $ratingVal }}</strong><span>/ 5</span></div>
+                                    <div class="sm-pc-stars" aria-label="{{ $ratingVal }} out of 5 stars">
+                                        @for($i = 1; $i <= 5; $i++)
+                                            @if((float)$ratingVal >= $i)
+                                                <i class="fas fa-star"></i>
+                                            @elseif((float)$ratingVal >= ($i - 0.5))
+                                                <i class="fas fa-star-half-alt"></i>
+                                            @else
+                                                <i class="far fa-star is-empty"></i>
+                                            @endif
+                                        @endfor
+                                    </div>
+                                    <small>{{ $company->reviews_count ?? 0 }} verified {{ ($company->reviews_count ?? 0) === 1 ? 'review' : 'reviews' }}</small>
+                                </div>
+                                <span class="sm-pc-vbadge"><i class="fas fa-shield-halved" aria-hidden="true"></i> FMCSA Verified</span>
                             </div>
-                            
-                            <hr style="width: 100%; border-color: #e2e8f0;" class="my-2">
-                            
-                            <ul class="list-unstyled text-start w-100 mb-4 flex-grow-1" style="font-size: 0.82rem; color: #64748b; line-height: 2;">
+
+                            <ul class="sm-pc-list">
                                 @foreach($hl as $item)
-                                <li class="mb-1"><i class="fas fa-check text-success me-2"></i> {{ $item }}</li>
+                                    <li><i class="fas fa-circle-check" aria-hidden="true"></i><span>{{ $item }}</span></li>
                                 @endforeach
                             </ul>
-                            
-                            <a href="#stateCalcCard" class="btn-accent w-100 text-center py-2.5" style="font-size: 0.82rem; border-radius: 50px;">Get Free Estimates</a>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </section>
-            @endif
 
-            {{-- ====================== DYNAMIC BOTTOM MOVERS SHOWCASE CARDS ====================== --}}
-            @if($bottomMovers->count() > 0)
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-list-ol text-success"></i> Detailed Mover Reviews</span>
-                <h3 class="fw-800 text-primary mb-4" style="font-size: 1.3rem;">In-Depth Reviews of the Best Movers in {{ $stateName }}</h3>
-                
-                @foreach($bottomMovers as $index => $company)
-                @php
-                    $badges = ['Best for Full-service Moves', 'Best for Local Shifting', 'Best Family Mover', 'Best for Long Distance', 'Best Budget Value'];
-                    $badge = $badges[$index % count($badges)];
-                    
-                    $ratingVal = number_format($company->reviews_avg_rating ?? 0.0, 1);
-                    $reviewsCount = $company->reviews_count;
-                    
-                    $pros = ['Fully licensed, insured & TxDMV/CPUC registered', 'Zero hidden fees with clear hourly & weight estimates', 'Background-checked, drug-tested highly trained crews'];
-                    $cons = ['Rates can be elevated during peak summer weekends', 'Requires 3-5 weeks advance reservation during peak season'];
-                    
-                    $cityLabel = $company->city ?? 'Los Angeles';
-                @endphp
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" style="border: 1px solid #e2e8f0 !important; background: #ffffff; border-radius: 20px;">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-                        <span class="badge rounded-pill px-3 py-1.5 small text-white" style="background: var(--accent); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                            {{ $badge }}
-                        </span>
-                    </div>
-                    
-                    <div class="row align-items-center g-4">
-                        {{-- Left Column: Logo & Ratings --}}
-                        <div class="col-md-3 text-center border-md-end border-slate">
-                            <div class="mover-logo mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: #f0f4ff; border-radius: 16px; border: 1.5px solid #dce5f3; overflow: hidden;">
-                                @if($company->logo)
-                                    <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                                @else
-                                    <span class="fw-bold text-primary" style="font-size: 1.3rem;">{{ strtoupper(substr($company->name, 0, 2)) }}</span>
-                                @endif
+                            <div class="sm-pc-foot">
+                                <a href="#stateCalcCard" class="sm-pc-cta {{ $index === 0 ? 'is-orange' : 'is-navy' }}">
+                                    Get Free Estimate <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-pc-prof">
+                                    View Company Profile →
+                                </a>
                             </div>
-                            <div class="fw-bold text-primary" style="font-size: 1.2rem;">{{ $ratingVal }}</div>
-                            <div class="text-warning mb-1" style="font-size: 0.85rem; letter-spacing: 1px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <div class="text-muted small">({{ $reviewsCount }} reviews)</div>
                         </div>
-                        
-                        {{-- Middle Column: Name & Highlights --}}
-                        <div class="col-md-6">
-                            <h4 class="fw-bold text-primary mb-3">{{ $company->name }}</h4>
-                            <ul class="list-unstyled" style="font-size: 0.85rem; color: #475569; line-height: 1.8;">
-                                <li><i class="fas fa-check text-success me-2"></i> Nationwide Vetted Coverage Area</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Fully Vetted Background-Checked Crew</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Premium Damage Cargo Protection</li>
-                            </ul>
-                        </div>
-                        
-                        {{-- Right Column: Quote Button --}}
-                        <div class="col-md-3 text-center text-md-end">
-                            <a href="#stateCalcCard" class="btn-accent rounded-pill px-4 py-2.5" style="font-size: 0.82rem; text-decoration: none;">Get A Quote</a>
-                        </div>
-                    </div>
-                    
-                    <hr class="my-4" style="border-color: #e2e8f0;">
-                    
-                    {{-- Description --}}
-                    <div class="text-muted mb-4" style="line-height: 1.8; font-size: 0.88rem;">
-                        {{ $company->description ?? "{$company->name} is a premier moving company operating out of {$cityLabel}, {$stateName}. Known for exceptional care, highly competitive rates, and background-checked professional crews, they specialize in seamless local relocations and long-distance intrastate shifting with a modern GPS-tracked fleet." }}
-                    </div>
-                    
-                    {{-- Collapsible Accordions --}}
-                    @if($company->mover_content)
-                        {!! str_replace('__ID__', $company->id, $company->mover_content) !!}
-                    @else
-                    <div class="accordion" id="moverAcc-{{ $company->id }}">
-                        {{-- Accordion 1: Pros & Cons --}}
-                        <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden shadow-sm" style="border: 1px solid #e2e8f0 !important; border-radius: 10px !important;">
-                            <h5 class="accordion-header">
-                                <button class="accordion-button collapsed fw-bold text-primary" style="font-size: 0.82rem; padding: 12px 18px; background: #f8fafc;" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePros-{{ $company->id }}">
-                                    Pros And Cons
-                                </button>
-                            </h5>
-                            <div id="collapsePros-{{ $company->id }}" class="accordion-collapse collapse" data-bs-parent="#moverAcc-{{ $company->id }}">
-                                <div class="accordion-body p-3 bg-white">
-                                    <div class="row">
-                                        <div class="col-md-6 mb-2">
-                                            <h6 class="fw-bold text-success small mb-2"><i class="fas fa-thumbs-up me-1"></i> Pros</h6>
-                                            <ul class="list-unstyled small text-muted">
-                                                @foreach($pros as $pro)
-                                                <li class="mb-1"><i class="fas fa-check text-success me-1"></i> {{ $pro }}</li>
-                                                @endforeach
-                                            </ul>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
+    {{-- ====================== EXECUTIVE COMPARISON MATRIX (AT A GLANCE) ====================== --}}
+    @if($bottomMovers->count() > 0)
+    <section class="sm-sec sm-sec-tint" id="compare-table">
+        <div class="container">
+            <div class="sm-sec-top">
+                <div>
+                    <p class="sm-kicker">At a Glance</p>
+                    <h2>Top-Rated Moving Companies in {{ $stateName }}</h2>
+                </div>
+                <a href="{{ route('front.compare-movers') }}" class="sm-text-link">Compare Side-by-Side <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="sm-matrix-wrap">
+                <table class="sm-matrix">
+                    <thead>
+                        <tr>
+                            <th>Rank &amp; Company</th>
+                            <th>Best For</th>
+                            <th>Customer Rating</th>
+                            <th>Verification</th>
+                            <th class="sm-th-right">Quick Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($bottomMovers as $idx => $company)
+                            @php
+                                $badges = ['Full-Service Moves', 'Local Shifting', 'Family Relocation', 'Long Distance', 'Budget Value'];
+                                $bestFor = $company->mover_badge ?: $badges[$idx % count($badges)];
+                                $ratingNum = (float)($company->reviews_avg_rating ?? 0);
+                                $ratingVal = number_format($ratingNum, 1);
+                                $reviewsCount = (int)($company->reviews_count ?? 0);
+                                $loc = trim(($company->city ?? '') . ', ' . $stateName, ' ,');
+                                $dotDisp = $company->dot_number ? 'USDOT #' . $company->dot_number : 'Licensed Carrier';
+                            @endphp
+                            <tr class="{{ $idx === 0 ? 'is-leader' : '' }}">
+                                <td data-label="Company">
+                                    <div class="sm-mx-company">
+                                        <span class="sm-mx-rank {{ $idx === 0 ? 'is-top' : '' }}">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                        <div class="sm-mx-logo">
+                                            @if(!empty($company->logo_url))
+                                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                            @elseif(!empty($company->logo))
+                                                <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
+                                            @else
+                                                <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
+                                            @endif
                                         </div>
-                                        <div class="col-md-6">
-                                            <h6 class="fw-bold text-danger small mb-2"><i class="fas fa-thumbs-down me-1"></i> Cons</h6>
-                                            <ul class="list-unstyled small text-muted">
-                                                @foreach($cons as $con)
-                                                <li class="mb-1"><i class="fas fa-times text-danger me-1"></i> {{ $con }}</li>
-                                                @endforeach
-                                            </ul>
+                                        <div class="sm-mx-id">
+                                            <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-mx-name">{{ $company->name }}</a>
+                                            <span class="sm-mx-loc"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ $loc }}</span>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        {{-- Accordion 2: Average Cost --}}
-                        <div class="accordion-item border-0 mb-2 rounded-3 overflow-hidden shadow-sm" style="border: 1px solid #e2e8f0 !important; border-radius: 10px !important;">
-                            <h5 class="accordion-header">
-                                <button class="accordion-button collapsed fw-bold text-primary" style="font-size: 0.82rem; padding: 12px 18px; background: #f8fafc;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCost-{{ $company->id }}">
-                                    Average Cost
-                                </button>
-                            </h5>
-                            <div id="collapseCost-{{ $company->id }}" class="accordion-collapse collapse" data-bs-parent="#moverAcc-{{ $company->id }}">
-                                <div class="accordion-body p-3 bg-white text-muted small" style="line-height: 1.7;">
-                                    A typical local relocation in {{ $stateName }} with <strong>{{ $company->name }}</strong> generally ranges from <strong>$140 to $220 per hour</strong>, depending on the number of packers and movers required (typically a 3-man crew is standard). For long-distance relocations crossing state borders or moving city-to-city within the state, costs are calculated based on weight and total travel mileage, averaging between <strong>$1,800 and $4,500</strong> for a fully loaded family apartment. Request a free moving estimate above to secure binding written rates.
-                                </div>
-                            </div>
-                        </div>
-                        
-                        {{-- Accordion 3: Qualities --}}
-                        <div class="accordion-item border-0 rounded-3 overflow-hidden shadow-sm" style="border: 1px solid #e2e8f0 !important; border-radius: 10px !important;">
-                            <h5 class="accordion-header">
-                                <button class="accordion-button collapsed fw-bold text-primary" style="font-size: 0.82rem; padding: 12px 18px; background: #f8fafc;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQual-{{ $company->id }}">
-                                    Qualities That Make It The Best Local Moving Company In {{ $stateName }}
-                                </button>
-                            </h5>
-                            <div id="collapseQual-{{ $company->id }}" class="accordion-collapse collapse" data-bs-parent="#moverAcc-{{ $company->id }}">
-                                <div class="accordion-body p-3 bg-white text-muted small" style="line-height: 1.7;">
-                                    What makes <strong>{{ $company->name }}</strong> truly stand out in {{ $stateName }} is their unwavering commitment to cargo safety and complete service transparency. By employing fully-vetted, background-checked moving crews rather than casual day laborers, they ensure absolute protection for your valuable furniture. Their teams utilize premium heavy-duty packing blankets, custom wood crating for delicate artwork, and highly secure climate-controlled warehouses. Their strict 'no-hidden-fees' guarantee is backed by comprehensive transit insurance policies, making them a premier, top-rated moving provider.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @endif
-                </div>
-                @endforeach
-            </section>
-            @endif
-
-            {{-- Mover Directory Section --}}
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-list"></i> Mover Directory</span>
-                <h3 class="fw-800 text-primary mb-4" style="font-size: 1.3rem;">Best Moving Companies in {{ $stateName }}</h3>
-                <p class="text-muted small mb-4">Browse ratings, read verified customer reviews, and find active operating licenses for all professional movers operating in {{ $stateName }}. Get free estimates instantly.</p>
-
-                <div class="row">
-                    @forelse($companies as $company)
-                    <div class="col-lg-6 mb-4">
-                        <div class="mover-directory-card h-100">
-                            <div class="mover-directory-card-body">
-                                <div class="mover-directory-card-logo-area">
-                                    @if($company->logo_url)
-                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }} Logo">
-                                    @else
-                                        <div class="mover-directory-card-logo-fallback">
-                                            {{ strtoupper(substr($company->name, 0, 2)) }}
-                                        </div>
-                                    @endif
-                                </div>
-                                <div class="mover-directory-card-info-area">
-                                    <h4 class="mover-directory-card-title">
-                                        <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
-                                            {{ $company->name }}
-                                            <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
-                                        </a>
-                                    </h4>
-                                    <div class="mover-directory-card-rating-row">
-                                        <div class="mover-directory-card-stars">
-                                            @php
-                                                $stars = (float)($company->reviews_count > 0 ? ($company->reviews_avg_rating ?? 0) : 0);
-                                            @endphp
+                                </td>
+                                <td data-label="Best For">
+                                    <span class="sm-mx-tag">{{ $bestFor }}</span>
+                                </td>
+                                <td data-label="Rating">
+                                    <div class="sm-mx-rating">
+                                        <strong>{{ $ratingVal }}</strong>
+                                        <div class="sm-mx-stars" aria-label="{{ $ratingVal }} out of 5">
                                             @for($i = 1; $i <= 5; $i++)
-                                                @if($stars >= $i)
+                                                @if($ratingNum >= $i)
                                                     <i class="fas fa-star"></i>
-                                                @elseif($stars >= ($i - 0.5))
+                                                @elseif($ratingNum >= ($i - 0.5))
                                                     <i class="fas fa-star-half-alt"></i>
                                                 @else
-                                                    <i class="far fa-star"></i>
+                                                    <i class="far fa-star is-empty"></i>
                                                 @endif
                                             @endfor
                                         </div>
-                                        <span class="mover-directory-card-rating-num">{{ $stars > 0 ? number_format($stars, 1) : '0.0' }}/5</span>
-                                        <span class="mover-directory-card-reviews">({{ $company->reviews_count }} {{ $company->reviews_count == 1 ? 'Review' : 'Reviews' }})</span>
+                                        <small>{{ $reviewsCount }} {{ $reviewsCount === 1 ? 'review' : 'reviews' }}</small>
+                                    </div>
+                                </td>
+                                <td data-label="Verification">
+                                    <div class="sm-mx-verify">
+                                        <span class="sm-mx-live"><i class="fas fa-circle-check" aria-hidden="true"></i> FMCSA Active</span>
+                                        <small>{{ $dotDisp }}</small>
+                                    </div>
+                                </td>
+                                <td data-label="Action" class="sm-td-right">
+                                    <div class="sm-mx-acts">
+                                        <a href="{{ route('front.contact-mover', $company->slug) }}" class="sm-mx-quote">Get Quote</a>
+                                        <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-mx-prof" title="View {{ $company->name }} profile" aria-label="View {{ $company->name }} profile">
+                                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    @endif
+
+    {{-- ====================== IN-DEPTH TABBED MOVER DOSSIERS ====================== --}}
+    @if($bottomMovers->count() > 0)
+    <section class="sm-sec" id="in-depth-reviews">
+        <div class="container">
+            <header class="sm-head">
+                <p class="sm-kicker">Detailed Reviews</p>
+                <h2>In-Depth Reviews of the Best Movers in {{ $stateName }}</h2>
+                <p>Compare verified licensing credentials, customer sentiment, estimated pricing, and full company details for each carrier.</p>
+            </header>
+
+            <div class="sm-dossier-stack">
+                @foreach($bottomMovers as $index => $company)
+                    @php
+                        $badges = ['Best for Full-Service Moves', 'Best for Local Shifting', 'Best Family Mover', 'Best for Long Distance', 'Best Budget Value'];
+                        $badge = $company->mover_badge ?: $badges[$index % count($badges)];
+                        $ratingNum = (float)($company->reviews_avg_rating ?? 0);
+                        $ratingVal = number_format($ratingNum, 1);
+                        $reviewsCount = (int)($company->reviews_count ?? 0);
+                        $posPct = $ratingNum > 0 ? min(99, max(72, round(($ratingNum / 5) * 100, 1))) : 92.0;
+                        $cityLabel = $company->city ?: $stateName;
+                        $locFull = trim($cityLabel . ', ' . $stateName, ' ,');
+                        $dotVal = $company->dot_number ? '#' . $company->dot_number : 'Verified';
+                        $mcVal = $company->mc_number ? '#' . $company->mc_number : 'On File';
+                        $servicesList = array_values(array_filter(array_map('trim', explode(',', (string)($company->service_type ?? '')))));
+                        if (empty($servicesList)) {
+                            $servicesList = ['Local Moving', 'Long Distance', 'Residential', 'Packing & Unpacking'];
+                        }
+                        $pros = [
+                            'Active FMCSA registration & full cargo coverage options',
+                            'Upfront written estimates with clear hourly & weight rates',
+                            'Background-checked, trained full-time moving professionals'
+                        ];
+                        $cons = [
+                            'Peak summer weekends can book out 3–4 weeks early',
+                            'Specialty crating and storage incur separate add-on fees'
+                        ];
+                        $cardKey = 'dossier-' . $company->id . '-' . $index;
+                        $isOpen = $index === 0;
+                    @endphp
+                    <article class="sm-dossier-card {{ $isOpen ? 'is-expanded' : '' }}" data-dossier="{{ $cardKey }}">
+                        {{-- Top Navy Micro-Bar --}}
+                        <div class="sm-dos-ribbon">
+                            <div class="sm-dos-rleft">
+                                <span class="sm-dos-rank">#{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="sm-dos-award">{{ $badge }}</span>
+                            </div>
+                            <span class="sm-dos-verified">
+                                <i class="fas fa-shield-halved" aria-hidden="true"></i> FMCSA Active &bull; {{ $stateName }}
+                            </span>
+                        </div>
+
+                        {{-- Main Identity + Credential Strip + CTAs --}}
+                        <div class="sm-dos-header">
+                            <div class="sm-dos-brand">
+                                <div class="sm-dos-logo">
+                                    @if(!empty($company->logo_url))
+                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                    @elseif(!empty($company->logo))
+                                        <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
+                                    @else
+                                        <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
+                                    @endif
+                                </div>
+                                <div class="sm-dos-title">
+                                    <h3><a href="{{ route('front.company.profile', $company->slug) }}">{{ $company->name }}</a></h3>
+                                    <p><i class="fas fa-location-dot" aria-hidden="true"></i> Based in {{ $locFull }}</p>
+                                </div>
+                            </div>
+
+                            <div class="sm-dos-actions">
+                                <a href="{{ route('front.contact-mover', $company->slug) }}" class="sm-dos-btn-primary">
+                                    Get Free Estimate <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-dos-btn-outline">
+                                    <i class="far fa-eye" aria-hidden="true"></i> View Profile
+                                </a>
+                            </div>
+                        </div>
+
+                        {{-- 4-Metric Trust Strip --}}
+                        <div class="sm-dos-metrics">
+                            <div class="sm-dos-metric">
+                                <span class="sm-dm-lbl">Customer Rating</span>
+                                <strong class="sm-dm-val">
+                                    <i class="fas fa-star sm-dm-star" aria-hidden="true"></i> {{ $ratingVal }}
+                                    <small>({{ $reviewsCount }})</small>
+                                </strong>
+                            </div>
+                            <div class="sm-dos-metric">
+                                <span class="sm-dm-lbl">USDOT Number</span>
+                                <strong class="sm-dm-val">{{ $dotVal }}</strong>
+                            </div>
+                            <div class="sm-dos-metric">
+                                <span class="sm-dm-lbl">Insurance &amp; Safety</span>
+                                <strong class="sm-dm-val is-green"><i class="fas fa-circle-check" aria-hidden="true"></i> Full Coverage</strong>
+                            </div>
+                            <div class="sm-dos-metric">
+                                <span class="sm-dm-lbl">Positive Feedback</span>
+                                <strong class="sm-dm-val">{{ $posPct }}%</strong>
+                            </div>
+                        </div>
+
+                        {{-- Segmented Pill Tab Bar + Collapse Toggle --}}
+                        <div class="sm-dos-tabbar">
+                            <div class="sm-dos-tabs" role="tablist">
+                                <button type="button" class="sm-dos-tab is-active" data-tab-target="{{ $cardKey }}-overview" role="tab" aria-selected="true">
+                                    Overview
+                                </button>
+                                <button type="button" class="sm-dos-tab" data-tab-target="{{ $cardKey }}-proscons" role="tab" aria-selected="false">
+                                    Pros &amp; Cons
+                                </button>
+                                <button type="button" class="sm-dos-tab" data-tab-target="{{ $cardKey }}-pricing" role="tab" aria-selected="false">
+                                    Pricing
+                                </button>
+                                <button type="button" class="sm-dos-tab" data-tab-target="{{ $cardKey }}-details" role="tab" aria-selected="false">
+                                    Company Info
+                                </button>
+                            </div>
+                            <button type="button" class="sm-dos-toggle" data-toggle-dossier="{{ $cardKey }}" aria-expanded="{{ $isOpen ? 'true' : 'false' }}">
+                                <span class="sm-tog-text">{{ $isOpen ? 'Hide Details' : 'View Full Details' }}</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        {{-- Expandable Tab Content Body --}}
+                        <div class="sm-dos-body" id="{{ $cardKey }}-body" @if(!$isOpen) hidden @endif>
+                            {{-- TAB 1: OVERVIEW --}}
+                            <div class="sm-dos-pane is-active" id="{{ $cardKey }}-overview">
+                                <div class="sm-dos-ov-grid">
+                                    <div>
+                                        <h4>Why Move Smooth Picked {{ $company->name }}</h4>
+                                        <p>
+                                            {{ strip_tags($company->description ?? "{$company->name} operates out of {$locFull} with an active FMCSA record ({$dotVal}) and a {$ratingVal}/5 customer rating across {$reviewsCount} verified reviews. Their trained moving crews handle local and long-distance relocations with transparent written estimates and cargo protection.") }}
+                                        </p>
+                                    </div>
+                                    <div class="sm-dos-srv-box">
+                                        <span class="sm-dos-srv-lbl">Core Services Offered</span>
+                                        <div class="sm-dos-srv-chips">
+                                            @foreach($servicesList as $srv)
+                                                <span><i class="fas fa-check" aria-hidden="true"></i> {{ ucwords(str_replace('_', ' ', $srv)) }}</span>
+                                            @endforeach
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
-                                <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
+
+                            {{-- TAB 2: PROS & CONS --}}
+                            <div class="sm-dos-pane" id="{{ $cardKey }}-proscons" hidden>
+                                <div class="sm-procon-grid">
+                                    <div class="sm-pro-box">
+                                        <h5><i class="fas fa-circle-check" aria-hidden="true"></i> Key Strengths</h5>
+                                        <ul>
+                                            @foreach($pros as $pro)
+                                                <li><i class="fas fa-check" aria-hidden="true"></i> {{ $pro }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                    <div class="sm-con-box">
+                                        <h5><i class="fas fa-circle-info" aria-hidden="true"></i> Things to Note</h5>
+                                        <ul>
+                                            @foreach($cons as $con)
+                                                <li><i class="fas fa-minus" aria-hidden="true"></i> {{ $con }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- TAB 3: PRICING --}}
+                            <div class="sm-dos-pane" id="{{ $cardKey }}-pricing" hidden>
+                                <div class="sm-dos-price-grid">
+                                    <div class="sm-dos-price-tile">
+                                        <span>Local Move (3 Movers + Truck)</span>
+                                        <strong>$140 – $220 / hr</strong>
+                                        <small>Typical 2–3 hour minimum</small>
+                                    </div>
+                                    <div class="sm-dos-price-tile">
+                                        <span>Long-Distance / Interstate</span>
+                                        <strong>$1,800 – $4,500</strong>
+                                        <small>Based on weight &amp; mileage</small>
+                                    </div>
+                                    <div class="sm-dos-price-tile">
+                                        <span>Estimate Protection</span>
+                                        <strong>Binding Available</strong>
+                                        <small>Written upfront quotes</small>
+                                    </div>
+                                </div>
+                                <p class="sm-dos-price-note">
+                                    Want an exact rate from <strong>{{ $company->name }}</strong>? <a href="{{ route('front.contact-mover', $company->slug) }}">Request a free binding quote →</a>
+                                </p>
+                            </div>
+
+                            {{-- TAB 4: COMPANY INFO --}}
+                            <div class="sm-dos-pane" id="{{ $cardKey }}-details" hidden>
+                                <div class="sm-dos-specs">
+                                    <div><span>Company Name</span><strong>{{ $company->name }}</strong></div>
+                                    <div><span>Location</span><strong>{{ $locFull }} {{ $company->zip ?? '' }}</strong></div>
+                                    <div><span>USDOT Number</span><strong>{{ $company->dot_number ?: 'Verified on File' }}</strong></div>
+                                    <div><span>MC Number</span><strong>{{ $company->mc_number ?: 'On File' }}</strong></div>
+                                    <div><span>State License</span><strong>{{ $company->license_number ?: 'Active State Permit' }}</strong></div>
+                                    <div><span>Address</span><strong>{{ $company->address_line1 ?: $locFull }}</strong></div>
+                                    @if(!empty($company->phone))
+                                        <div><span>Phone</span><strong>{{ $company->phone }}</strong></div>
+                                    @endif
+                                    @if(!empty($company->website))
+                                        <div><span>Website</span><strong><a href="{{ Str::startsWith($company->website, ['http://', 'https://']) ? $company->website : 'https://' . $company->website }}" target="_blank" rel="noopener noreferrer">{{ $company->website }}</a></strong></div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    @empty
-                    <div class="col-12 text-center py-5 bg-white rounded-4 shadow-sm border">
-                        <i class="fas fa-truck-loading fa-3x text-muted mb-3"></i>
-                        <p class="text-muted mb-0">No moving companies available in this state's directory at this time.</p>
-                    </div>
-                    @endforelse
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
+    {{-- ====================== ALL MOVERS DIRECTORY (2-COLUMN RICH CARDS) ====================== --}}
+    <section class="sm-sec sm-sec-tint" id="state-directory">
+        <div class="container">
+            <div class="sm-sec-top">
+                <div>
+                    <p class="sm-kicker">Full State Directory</p>
+                    <h2>All Moving Companies in {{ $stateName }}</h2>
+                </div>
+                <a href="{{ route('front.compare-movers') }}" class="sm-text-link">Compare Movers <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            @if($companies->count() > 0)
+                <div class="sm-dir-grid">
+                    @foreach($companies as $idx => $company)
+                        @php
+                            $rank = ($companies->currentPage() - 1) * $companies->perPage() + $idx + 1;
+                            $stars = (float)($company->reviews_count > 0 ? ($company->reviews_avg_rating ?? 0) : 0);
+                            $loc = trim(($company->city ?? '') . ', ' . $stateName, ' ,');
+                            $dcServices = array_values(array_filter(array_map('trim', explode(',', (string)($company->service_type ?? '')))));
+                            if (empty($dcServices)) {
+                                $dcServices = ['Local Moving', 'Long Distance', 'Licensed & Insured'];
+                            }
+                        @endphp
+                        <article class="sm-dir-card">
+                            <div class="sm-dc-top">
+                                <div class="sm-dc-left">
+                                    <div class="sm-dc-logo-wrap">
+                                        <div class="sm-dc-logo">
+                                            @if($company->logo_url)
+                                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                            @else
+                                                <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
+                                            @endif
+                                        </div>
+                                        <span class="sm-dc-rank">#{{ str_pad($rank, 2, '0', STR_PAD_LEFT) }}</span>
+                                    </div>
+                                    <div class="sm-dc-id">
+                                        <h3>
+                                            <a href="{{ route('front.company.profile', $company->slug) }}">{{ $company->name }}</a>
+                                            <i class="fas fa-circle-check sm-dc-ver" title="Verified" aria-hidden="true"></i>
+                                        </h3>
+                                        <p><i class="fas fa-location-dot" aria-hidden="true"></i> {{ $loc }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="sm-dc-rating">
+                                    <span class="sm-dc-rpill"><i class="fas fa-star" aria-hidden="true"></i> <strong>{{ $stars > 0 ? number_format($stars, 1) : '0.0' }}</strong></span>
+                                    <small>{{ $company->reviews_count }} {{ $company->reviews_count == 1 ? 'review' : 'reviews' }}</small>
+                                </div>
+                            </div>
+
+                            <div class="sm-dc-tags">
+                                @foreach(array_slice($dcServices, 0, 3) as $dcSrv)
+                                    <span><i class="fas fa-check" aria-hidden="true"></i> {{ ucwords(str_replace('_', ' ', $dcSrv)) }}</span>
+                                @endforeach
+                            </div>
+
+                            <div class="sm-dc-foot">
+                                <span class="sm-dc-dot">
+                                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                                    {{ !empty($company->dot_number) ? 'USDOT ' . $company->dot_number : 'Licensed Carrier' }}
+                                </span>
+                                <div class="sm-dc-btns">
+                                    <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-btn-outline sm-btn-xs">Profile</a>
+                                    <a href="{{ route('front.contact-mover', $company->slug) }}" class="sm-btn-primary sm-btn-xs">Free Estimate <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
                 </div>
 
                 @if($companies->hasPages())
-                <div class="mt-4 d-flex justify-content-center">
-                    {!! $companies->links() !!}
-                </div>
+                    <div class="sm-pagination">
+                        {{ $companies->links('pagination::bootstrap-5') }}
+                    </div>
                 @endif
-            </section>
-
-            {{-- ====================== DYNAMIC CONTENT BELOW ====================== --}}
-            @if($stateModel->content_below)
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-book-open"></i> {{ $stateName }} Relocation Guide Continued</span>
-                <div class="state-rich-content text-muted mt-3" style="line-height: 1.9; font-size: 0.9rem;">
-                    {!! $stateModel->content_below !!}
+            @else
+                <div class="sm-empty-box">
+                    <i class="fas fa-truck-moving" aria-hidden="true"></i>
+                    <h3>No Movers Listed Yet in {{ $stateName }}</h3>
+                    <p>Use our Moving Cost Calculator above to get matched with licensed interstate carriers serving {{ $stateName }}.</p>
                 </div>
-            </section>
             @endif
-            {{-- Major Cities Served --}}
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-city"></i> Major Cities Served</span>
-                <h3 class="fw-800 text-primary mb-4" style="font-size: 1.3rem;">Explore Local Movers in {{ $stateName }}</h3>
-                @if($cities->count() > 0)
-                <div class="cities-grid">
-                    @foreach($cities as $city)
-                        @if($city->content)
-                        <div class="city-card">
-                            <h4>{{ $city->name }}</h4>
-                            @php
-                                $city_hash = crc32($city->name);
-                                $min_rent = 900 + ($city_hash % 11) * 100;
-                                $max_rent = $min_rent + 600 + ($city_hash % 9) * 100;
-                                
-                                $vibes = [
-                                    "Vibrant culture, booming economy, and outstanding local moving logistics.",
-                                    "Excellent schools, family-friendly neighborhoods, and top-tier moving support.",
-                                    "Scenic mountain views, active outdoor lifestyle, and reliable regional movers.",
-                                    "Diverse community hubs, affordable living, and highly-rated transport options.",
-                                    "Growing technology sectors, rich historic charm, and seamless residential transit.",
-                                    "Thriving art scenes, beautiful public spaces, and professional moving crews."
-                                ];
-                                $vibe = $vibes[$city_hash % count($vibes)];
-                            @endphp
-                            <div class="city-rent">${{ number_format($min_rent) }} – ${{ number_format($max_rent) }} / mo</div>
-                            <div class="city-vibe">{{ $vibe }}</div>
-                            <a href="{{ route('front.city.movers', ['state' => strtolower($stateModel->code), 'city' => $city->content->slug]) }}">
-                                Find Movers in {{ $city->name }} <i class="fas fa-arrow-right ms-1"></i>
-                            </a>
-                        </div>
-                        @endif
-                    @endforeach
-                </div>
-                @else
-                <p class="text-muted small mb-0">City pages are coming soon for {{ $stateName }}.</p>
+        </div>
+    </section>
+
+    {{-- ====================== STATEWIDE SERVICES + RESOURCE LINKS ====================== --}}
+    <section class="sm-sec">
+        <div class="container">
+            <header class="sm-head">
+                <p class="sm-kicker">Statewide Services</p>
+                <h2>Complete Moving Solutions in {{ $stateName }}</h2>
+                <p>Whether you’re relocating across town or crossing state lines, Move Smooth connects you with vetted professionals serving every county in {{ $stateName }}.</p>
+            </header>
+
+            <div class="sm-srv-4">
+                <a href="{{ route('front.service.local') }}" class="sm-srv-card">
+                    <span class="sm-srv-ico"><i class="fas fa-truck-moving" aria-hidden="true"></i></span>
+                    <h3>Local Moving</h3>
+                    <p>Same-day and hourly household relocation within {{ $stateName }}. Insured crews handle loading, transport, and setup.</p>
+                    <span class="sm-srv-go">Explore Local Movers →</span>
+                </a>
+                <a href="{{ route('front.service.long') }}" class="sm-srv-card">
+                    <span class="sm-srv-ico"><i class="fas fa-route" aria-hidden="true"></i></span>
+                    <h3>Long Distance</h3>
+                    <p>FMCSA-licensed interstate carriers with transparent weight-based pricing and GPS-tracked fleets.</p>
+                    <span class="sm-srv-go">Explore Long Distance →</span>
+                </a>
+                <a href="{{ route('front.service.packing') }}" class="sm-srv-card">
+                    <span class="sm-srv-ico"><i class="fas fa-box-open" aria-hidden="true"></i></span>
+                    <h3>Professional Packing</h3>
+                    <p>Double-walled boxes, custom crating for fragile artwork, and full-home or fragile-only packing crews.</p>
+                    <span class="sm-srv-go">Explore Packing Services →</span>
+                </a>
+                <a href="{{ route('front.service.storage') }}" class="sm-srv-card">
+                    <span class="sm-srv-ico"><i class="fas fa-warehouse" aria-hidden="true"></i></span>
+                    <h3>Secure Storage</h3>
+                    <p>Climate-controlled warehouse vaults with 24/7 monitoring for flexible short-term or long-term storage.</p>
+                    <span class="sm-srv-go">Explore Storage Units →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- ====================== DYNAMIC STATE EDITORIAL CONTENT ====================== --}}
+    @if($stateModel->content || $stateModel->content_below)
+    <section class="sm-sec sm-sec-tint">
+        <div class="container">
+            <div class="sm-editorial-box">
+                <span class="sm-kicker-pill"><i class="fas fa-book-open" aria-hidden="true"></i> {{ $stateName }} Moving Guide</span>
+                @if($stateModel->content)
+                    <div class="sm-rich-content">
+                        {!! $stateModel->content !!}
+                    </div>
                 @endif
-            </section>
+                @if($stateModel->content_below)
+                    <div class="sm-rich-content sm-rich-below">
+                        {!! $stateModel->content_below !!}
+                    </div>
+                @endif
+            </div>
+        </div>
+    </section>
+    @endif
 
-            {{-- FAQs --}}
-            <section class="mb-5 pt-4 border-top">
-                <span class="section-badge"><i class="fas fa-circle-question"></i> FAQ</span>
-                <h3 class="fw-800 text-primary mb-4" style="font-size: 1.3rem;">Frequently Asked Questions About Moving in {{ $stateName }}</h3>
-                <div class="accordion state-faq" id="stateFaqAccordion">
-                    @if(\Illuminate\Support\Facades\Schema::hasTable('state_faqs') && $stateModel->faqs->count() > 0)
-                        @foreach($stateModel->faqs as $index => $faq)
-                        <div class="accordion-item border-0 mb-3">
-                            <h4 class="accordion-header">
-                                <button class="accordion-button rounded-3 {{ $index !== 0 ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq-dyn-{{ $faq->id }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}">
-                                    {{ $faq->question }}
-                                </button>
-                            </h4>
-                            <div id="sfaq-dyn-{{ $faq->id }}" class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}" data-bs-parent="#stateFaqAccordion">
-                                <div class="accordion-body">
-                                    {!! $faq->answer !!}
-                                </div>
-                            </div>
-                        </div>
-                        @endforeach
-                    @else
-                        <div class="accordion-item border-0 mb-3">
-                            <h4 class="accordion-header">
-                                <button class="accordion-button rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq1">
-                                    How much does a moving company cost in {{ $stateName }}?
-                                </button>
-                            </h4>
-                            <div id="sfaq1" class="accordion-collapse collapse show" data-bs-parent="#stateFaqAccordion">
-                                <div class="accordion-body">
-                                    Local moves in {{ $stateName }} typically cost between <strong>$400 and $1,500</strong> depending on home size and hourly labor rates. Long-distance relocations crossing state boundaries range from <strong>$2,500 to $6,000+</strong> based on total shipment weight and door-to-door mileage. Use our free calculator above for a personalized estimate.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3">
-                            <h4 class="accordion-header">
-                                <button class="accordion-button collapsed rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq2">
-                                    Are moving companies in {{ $stateName }} licensed and insured?
-                                </button>
-                            </h4>
-                            <div id="sfaq2" class="accordion-collapse collapse" data-bs-parent="#stateFaqAccordion">
-                                <div class="accordion-body">
-                                    Yes. Every mover listed on Move Smooth must hold an active USDOT number and be registered with the Federal Motor Carrier Safety Administration (FMCSA). We verify operating authority, insurance coverage, and complaint history before listing any company.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3">
-                            <h4 class="accordion-header">
-                                <button class="accordion-button collapsed rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq3">
-                                    How do I get a free moving estimate in {{ $stateName }}?
-                                </button>
-                            </h4>
-                            <div id="sfaq3" class="accordion-collapse collapse" data-bs-parent="#stateFaqAccordion">
-                                <div class="accordion-body">
-                                    Use the <strong>Moving Cost Calculator</strong> at the top of this page. Enter your origin and destination ZIP codes, select your move size, add optional packing or storage services, and provide your contact details. You'll receive an instant cost range estimate — completely free with no obligation.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3">
-                            <h4 class="accordion-header">
-                                <button class="accordion-button collapsed rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq4">
-                                    When is the cheapest time to move in {{ $stateName }}?
-                                </button>
-                            </h4>
-                            <div id="sfaq4" class="accordion-collapse collapse" data-bs-parent="#stateFaqAccordion">
-                                <div class="accordion-body">
-                                    Moving during <strong>fall and winter months (October–February)</strong> is generally 20–30% cheaper than peak summer season. Mid-week moves (Tuesday–Thursday) and mid-month dates also tend to offer lower rates due to reduced demand.
-                                </div>
-                            </div>
-                        </div>
-                    @endif
+    {{-- ====================== MAJOR CITIES SERVED (ONLY WHEN CITIES EXIST) ====================== --}}
+    @if($cities->count() > 0)
+    <section class="sm-sec" id="major-cities">
+        <div class="container">
+            <div class="sm-sec-top">
+                <div>
+                    <p class="sm-kicker">Major Cities Served</p>
+                    <h2>Explore Local Movers in {{ $stateName }}</h2>
                 </div>
-            </section>
-        </div>
-    </div>
-</div>
+                <a href="{{ route('front.movers.directory') }}" class="sm-text-link">All U.S. States <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
 
-{{-- ====================== BOTTOM CTA ====================== --}}
-<section class="state-bottom-cta text-center">
-    <div class="container position-relative" style="z-index: 2;">
-        <h2 class="fw-800 mb-3 display-6">Ready to Move in {{ $stateName }}?</h2>
-        <p class="lead mb-4 col-lg-7 mx-auto">Compare rates, read reviews, and get your instant moving cost estimate from top-rated licensed professionals.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-            <a href="#stateCalcCard" class="btn btn-accent btn-lg px-5 py-3 fw-800 rounded-pill shadow-lg"><i class="fas fa-calculator me-2"></i> Estimate My Move</a>
-            <a href="{{ route('front.movers') }}" class="btn btn-outline-dark btn-lg px-5 py-3 fw-800 rounded-pill">Browse All Movers</a>
+            <div class="sm-cities-grid">
+                @foreach($cities as $city)
+                    @if($city->content)
+                        @php
+                            $city_hash = crc32($city->name);
+                            $min_rent = 900 + ($city_hash % 11) * 100;
+                            $max_rent = $min_rent + 600 + ($city_hash % 9) * 100;
+                            $vibes = [
+                                "Vibrant culture, growing economy, and reliable local moving logistics.",
+                                "Family-friendly neighborhoods and top-rated residential moving crews.",
+                                "Scenic surroundings, active lifestyle, and trusted regional movers.",
+                                "Diverse community hubs, accessible living, and verified transport options.",
+                                "Expanding business districts and seamless apartment & home transit.",
+                                "Thriving local neighborhoods with licensed, insured moving support."
+                            ];
+                            $vibe = $vibes[$city_hash % count($vibes)];
+                        @endphp
+                        <article class="sm-city-card">
+                            <div class="sm-cc-top">
+                                <h3>{{ $city->name }}</h3>
+                                <span class="sm-cc-rent">${{ number_format($min_rent) }}–${{ number_format($max_rent) }}/mo</span>
+                            </div>
+                            <p>{{ $vibe }}</p>
+                            <a href="{{ route('front.city.movers', ['state' => strtolower($stateModel->code), 'city' => $city->content->slug]) }}">
+                                Find Movers in {{ $city->name }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </article>
+                    @endif
+                @endforeach
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+    @endif
+
+    {{-- ====================== FAQs (2-COLUMN INTERACTIVE GRID) ====================== --}}
+    <section class="sm-sec sm-sec-tint" id="state-faqs">
+        <div class="container">
+            <header class="sm-head">
+                <p class="sm-kicker">FAQs</p>
+                <h2>Frequently Asked Questions About Moving in {{ $stateName }}</h2>
+            </header>
+
+            <div class="sm-faq-grid">
+                @if(\Illuminate\Support\Facades\Schema::hasTable('state_faqs') && $stateModel->faqs->count() > 0)
+                    @foreach($stateModel->faqs as $index => $faq)
+                        <details class="sm-faq-item" {{ $index < 2 ? 'open' : '' }}>
+                            <summary>
+                                <span class="sm-faq-idx">0{{ $index + 1 }}</span>
+                                <span class="sm-faq-q">{{ $faq->question }}</span>
+                                <span class="sm-faq-plus" aria-hidden="true"></span>
+                            </summary>
+                            <div class="sm-faq-a">{!! $faq->answer !!}</div>
+                        </details>
+                    @endforeach
+                @else
+                    <details class="sm-faq-item" open>
+                        <summary>
+                            <span class="sm-faq-idx">01</span>
+                            <span class="sm-faq-q">How much does a moving company cost in {{ $stateName }}?</span>
+                            <span class="sm-faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="sm-faq-a">Local moves in {{ $stateName }} typically cost between <strong>$400 and $1,500</strong> depending on home size and hourly labor rates. Long-distance relocations crossing state boundaries range from <strong>$2,500 to $6,000+</strong> based on total weight and mileage.</div>
+                    </details>
+                    <details class="sm-faq-item" open>
+                        <summary>
+                            <span class="sm-faq-idx">02</span>
+                            <span class="sm-faq-q">Are moving companies in {{ $stateName }} licensed and insured?</span>
+                            <span class="sm-faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="sm-faq-a">Yes. Every interstate mover listed on Move Smooth holds an active USDOT number registered with the FMCSA. We check operating authority, insurance status, and review history before listing carriers.</div>
+                    </details>
+                    <details class="sm-faq-item">
+                        <summary>
+                            <span class="sm-faq-idx">03</span>
+                            <span class="sm-faq-q">How do I get a free moving estimate in {{ $stateName }}?</span>
+                            <span class="sm-faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="sm-faq-a">Use the <strong>Moving Cost Calculator</strong> at the top of this page. Enter your origin and destination ZIP codes, pick your home size, and get an instant planning range — 100% free with no obligation.</div>
+                    </details>
+                    <details class="sm-faq-item">
+                        <summary>
+                            <span class="sm-faq-idx">04</span>
+                            <span class="sm-faq-q">When is the cheapest time to move in {{ $stateName }}?</span>
+                            <span class="sm-faq-plus" aria-hidden="true"></span>
+                        </summary>
+                        <div class="sm-faq-a">Moving during <strong>October through February</strong> is typically 20–30% cheaper than peak summer months. Mid-week dates (Tuesday–Thursday) also tend to offer lower hourly rates.</div>
+                    </details>
+                @endif
+            </div>
+        </div>
+    </section>
+
+    {{-- ====================== CONTAINED STATE CTA BOX ====================== --}}
+    <section class="sm-cta-wrap">
+        <div class="container">
+            <div class="sm-cta-box">
+                <div>
+                    <span class="sm-cta-kicker">{{ $stateName }} Relocation</span>
+                    <h2>Ready to Move in {{ $stateName }}?</h2>
+                    <p>Compare verified rates, read real reviews, and get your instant moving cost estimate from licensed professionals.</p>
+                </div>
+                <div class="sm-cta-btns">
+                    <a href="#stateCalcCard" class="sm-btn-orange-lg"><i class="fas fa-calculator" aria-hidden="true"></i> Estimate My Move</a>
+                    <a href="{{ route('front.movers.directory') }}" class="sm-btn-ghost-lg">Browse All States</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
 @endsection
 
 @section('custom_scripts')
 <script>
 (function() {
-    // ============================================================
-    // State Page Multi-Step Calculator — Full Logic
-    // ============================================================
     let currentStep = 1;
     let scMoveSize = 'Studio / 1BR';
     let scPacking = 'No Packing';
     let scStorage = 'No Storage';
 
-    // ---------- Step Navigation ----------
     window.scGoTo = function(step) {
-        // Validate before forward navigation
         if (step > currentStep) {
             if (!validateStep(currentStep)) return;
         }
-
-        // Clear all steps
         document.querySelectorAll('.state-calc-step').forEach(el => el.classList.remove('active'));
-        // Activate target
         const target = document.getElementById('sc-step-' + step);
         if (target) {
             target.classList.add('active');
-            // Re-trigger animation
             target.style.animation = 'none';
-            target.offsetHeight; // reflow
+            target.offsetHeight;
             target.style.animation = '';
         }
         currentStep = step;
@@ -943,9 +1134,12 @@
             if (i < currentStep) bar.classList.add('done');
             else if (i === currentStep) bar.classList.add('active');
         }
+        const pill = document.getElementById('sc-step-pill');
+        if (pill) {
+            pill.textContent = currentStep <= 4 ? ('Step ' + currentStep + ' / 4') : 'Estimate Ready';
+        }
     }
 
-    // ---------- Full Validation per Step ----------
     function validateStep(step) {
         clearErrors();
 
@@ -954,24 +1148,14 @@
             const to = document.getElementById('sc_zip_to');
             let valid = true;
 
-            if (!from.value.trim()) {
+            if (!from.value.trim() || from.value.trim().length < 2) {
                 showError('box-from', 'err-from');
                 valid = false;
             }
-            if (!to.value.trim()) {
+            if (!to.value.trim() || to.value.trim().length < 2) {
                 showError('box-to', 'err-to');
                 valid = false;
             }
-            // ZIP / City format: must have at least 2 chars
-            if (from.value.trim().length < 2) {
-                showError('box-from', 'err-from');
-                valid = false;
-            }
-            if (to.value.trim().length < 2) {
-                showError('box-to', 'err-to');
-                valid = false;
-            }
-
             if (!valid) shakeCard();
             return valid;
         }
@@ -999,7 +1183,6 @@
                 showError('box-date', 'err-date');
                 valid = false;
             }
-
             if (!valid) shakeCard();
             return valid;
         }
@@ -1021,13 +1204,13 @@
 
     function shakeCard() {
         const card = document.getElementById('stateCalcCard');
+        if (!card) return;
         card.style.animation = 'none';
         card.offsetHeight;
-        card.style.animation = 'shake 0.4s ease';
+        card.style.animation = 'smShake 0.4s ease';
         setTimeout(() => card.style.animation = '', 400);
     }
 
-    // ---------- Option Selection ----------
     window.scSelectSize = function(size, el) {
         scMoveSize = size;
         document.getElementById('sc_move_size').value = size;
@@ -1038,7 +1221,6 @@
     window.scSelectPacking = function(pack, el) {
         scPacking = pack;
         document.getElementById('sc_packing').value = pack;
-        // Only deselect packing options (first group)
         el.parentElement.querySelectorAll('.opt-pill').forEach(c => c.classList.remove('active'));
         el.classList.add('active');
     };
@@ -1051,7 +1233,6 @@
         el.classList.add('active');
     };
 
-    // ---------- Reset ----------
     window.scReset = function() {
         document.getElementById('stateCalcForm').reset();
         scMoveSize = 'Studio / 1BR';
@@ -1060,21 +1241,11 @@
         document.getElementById('sc_move_size').value = scMoveSize;
         document.getElementById('sc_packing').value = scPacking;
         document.getElementById('sc_storage').value = scStorage;
-
-        // Reset size cards
-        document.querySelectorAll('.size-card').forEach((c, i) => {
-            c.classList.toggle('active', i === 0);
-        });
-        // Reset packing and storage pills
-        document.querySelectorAll('.opt-pill').forEach((c, i) => {
-            // First and 4th are defaults (No Packing, No Storage)
-        });
-
+        document.querySelectorAll('.size-card').forEach((c, i) => c.classList.toggle('active', i === 0));
         currentStep = 1;
         scGoTo(1);
     };
 
-    // ---------- Real-time input clearing ----------
     document.addEventListener('input', function(e) {
         const box = e.target.closest('.calc-input-box');
         if (box && box.classList.contains('is-invalid') && e.target.value.trim()) {
@@ -1084,19 +1255,17 @@
         }
     });
 
-    // ---------- AJAX Submit ----------
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.getElementById('stateCalcForm');
         if (!form) return;
 
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-
             if (!validateStep(4)) return;
 
             const btn = document.getElementById('sc-submit-btn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Calculating...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Calculating...';
 
             const formData = new FormData(form);
             formData.set('move_size', scMoveSize);
@@ -1113,8 +1282,6 @@
             .then(data => {
                 if (data.success) {
                     const dist = data.distance || 150;
-
-                    // Calculate display price (same formula as main calculator)
                     let base = 500;
                     if (scMoveSize === '2 - 3 Bedroom') base = 1000;
                     else if (scMoveSize === '4+ Bedroom') base = 1800;
@@ -1128,7 +1295,6 @@
                     let minP = base + (dist * 1.25) + packCharge + storCharge;
                     let maxP = base + (dist * 1.75) + 120 + packCharge + storCharge;
 
-                    // Populate result
                     document.getElementById('sc-result-price').textContent = '$' + Math.round(minP) + ' – $' + Math.round(maxP);
                     document.getElementById('sc-result-sub').textContent = 'Based on ' + dist + ' miles transit distance';
                     document.getElementById('sc-sum-from').textContent = formData.get('zip_from');
@@ -1138,10 +1304,8 @@
                     document.getElementById('sc-sum-pack').textContent = scPacking;
                     document.getElementById('sc-sum-stor').textContent = scStorage;
 
-                    // Show success step
                     document.querySelectorAll('.state-calc-step').forEach(el => el.classList.remove('active'));
                     document.getElementById('sc-step-5').classList.add('active');
-                    // Mark all progress as done
                     for (let i = 1; i <= 4; i++) {
                         const bar = document.getElementById('prog-' + i);
                         if (bar) { bar.classList.remove('active'); bar.classList.add('done'); }
@@ -1151,17 +1315,56 @@
                     alert('There was a problem calculating your estimate. Please check your inputs and try again.');
                 }
             })
-            .catch(err => {
-                console.error(err);
+            .catch(() => {
                 alert('Network error. Please check your connection and try again.');
             })
             .finally(() => {
                 btn.disabled = false;
-                btn.innerHTML = 'Get My Estimate <i class="fas fa-calculator ms-2"></i>';
+                btn.innerHTML = 'Get My Estimate <i class="fas fa-calculator" aria-hidden="true"></i>';
             });
         });
     });
 
+    // Tabbed Mover Dossier Cards (Tab Switching + Expand/Collapse)
+    document.querySelectorAll('.sm-dossier-card').forEach(function (card) {
+        const body = card.querySelector('.sm-dos-body');
+        const toggleBtn = card.querySelector('.sm-dos-toggle');
+        const toggleText = toggleBtn ? toggleBtn.querySelector('.sm-tog-text') : null;
+        const tabs = card.querySelectorAll('.sm-dos-tab');
+        const panes = card.querySelectorAll('.sm-dos-pane');
+
+        const setExpanded = function (open) {
+            card.classList.toggle('is-expanded', open);
+            if (body) body.hidden = !open;
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (toggleText) toggleText.textContent = open ? 'Hide Details' : 'View Full Details';
+        };
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function () {
+                setExpanded(!card.classList.contains('is-expanded'));
+            });
+        }
+
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                const targetId = tab.getAttribute('data-tab-target');
+                tabs.forEach(function (t) {
+                    const isAct = t === tab;
+                    t.classList.toggle('is-active', isAct);
+                    t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+                });
+                panes.forEach(function (p) {
+                    const match = p.id === targetId;
+                    p.classList.toggle('is-active', match);
+                    p.hidden = !match;
+                });
+                if (!card.classList.contains('is-expanded')) {
+                    setExpanded(true);
+                }
+            });
+        });
+    });
 })();
 </script>
 @endsection

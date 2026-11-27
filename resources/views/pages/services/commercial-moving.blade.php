@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Best Commercial Moving Companies | Office Relocations')
-@section('meta_description', 'Compare the best commercial moving companies and office relocation specialists. Request free quotes from top business moving services in your area.')
+@section('title', 'Best Commercial Movers 2026 | Office Relocation Pros')
+@section('meta_description', 'Compare the best commercial moving companies for office & business relocation. Check licensing, COIs, and ratings—then request free commercial relocation quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -150,8 +150,8 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Commercial Moving</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Compare the Best Commercial Moving Companies</h1>
-        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare corporate moving quotes, business relocation specialists, ratings, and licensing information for the best movers.</p>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Commercial Moving Companies for Office Relocation</h1>
+        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare commercial movers for office moves and business relocation—quotes, ratings, COIs, and licensing from trusted specialists.</p>
     </div>
 </section>
 
@@ -161,9 +161,9 @@
         <div class="row g-5 align-items-center">
             <div class="col-lg-7">
                 <span class="commercial-badge mb-3"><i class="fas fa-briefcase me-1"></i> Business Relocations</span>
-                <h2 class="fw-800 text-primary mb-4">Precision Corporate Relocations & Office Moving</h2>
-                <p class="text-body mb-4">Relocating a business is an operation that demands thorough coordination, strict schedule compliance, and specialized logistics. Unlike residential moving, which centers on household items, a commercial move involves migrating computer networks, modular desk systems, archives, and heavy commercial machinery. At <strong>Move Smooth</strong>, we coordinate high-precision office moves that prioritize efficiency, security, and minimal disruption to your daily operations. Our network of vetted commercial movers is equipped to manage transitions of all scales.</p>
-                <p class="text-body mb-4">Our corporate clients benefit from customized moving strategies tailored to their specific lease requirements, building regulations, and technological setups. We work with property managers to schedule freight elevator access, obtain municipal parking permits, and issue necessary Certificates of Insurance (COIs) to ensure access on moving day. By planning every detail, we help you transition to your new office layout with zero operational friction.</p>
+                <h2 class="fw-800 text-primary mb-4">How We Compare Commercial Movers & Relocation Partners</h2>
+                <p class="text-body mb-4">Choosing the <strong>best commercial moving companies</strong> means looking past the lowest bid. We prioritize carriers experienced in office relocation, modular furniture, IT equipment, and after-hours schedules that protect your uptime. At <strong>Move Smooth</strong>, you can compare commercial movers on licensing, insurance, reviews, and specialty services before you request free quotes.</p>
+                <p class="text-body mb-4">Strong commercial relocation partners coordinate freight elevators, Certificates of Insurance (COIs), parking permits, and secure handling for archives and servers. Use this page to shortlist specialists, then request written estimates so your business move stays on timeline and on budget.</p>
                 
                 <div class="d-flex flex-wrap gap-3 mt-4">
                     <a href="{{ route('front.calculator') }}" class="btn btn-accent btn-lg px-5 py-3 fw-bold text-white shadow">Get a Business Quote <i class="fas fa-arrow-right ms-2"></i></a>

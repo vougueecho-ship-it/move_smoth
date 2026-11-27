@@ -342,6 +342,9 @@ class AdminController extends Controller
         $data['slug'] = $slug;
         $data['status'] = $request->status ?? 'pending';
         $data['is_active'] = $request->has('is_active');
+        if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'is_featured')) {
+            $data['is_featured'] = $request->has('is_featured');
+        }
         $data['is_lead_active'] = $request->has('is_lead_active');
         $data['country_id'] = \App\Models\Country::where('iso2', 'US')->first()->id ?? (\App\Models\Country::first()->id ?? null);
 
@@ -424,6 +427,9 @@ class AdminController extends Controller
         $data['service_type'] = implode(',', $services);
 
         $data['is_active'] = $request->has('is_active');
+        if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'is_featured')) {
+            $data['is_featured'] = $request->has('is_featured');
+        }
         $data['is_lead_active'] = $request->has('is_lead_active');
         $data['status'] = $request->status ?? 'pending';
         $data['user_id'] = $company->user_id;

@@ -1,0 +1,660 @@
+/* ==========================================================================
+   Move Smooth — Thank You Confirmation Hub (?v=ty1)
+   Palette: Deep Navy (#0F2B4C) + Brand Orange (#F26B3A) + Emerald (#16A34A)
+   ========================================================================== */
+
+.ms-ty {
+    --ty-navy: #0F2B4C;
+    --ty-navy-deep: #091B31;
+    --ty-orange: #F26B3A;
+    --ty-orange-hover: #D85A2D;
+    --ty-orange-soft: #FFF4EE;
+    --ty-green: #16A34A;
+    --ty-green-soft: #ECFDF5;
+    --ty-ink: #0F172A;
+    --ty-body: #475569;
+    --ty-muted: #64748B;
+    --ty-border: #E2E8F0;
+    --ty-soft: #F8FAFC;
+    background:
+        radial-gradient(680px 360px at 50% 0%, rgba(22, 163, 74, 0.08), transparent 65%),
+        radial-gradient(520px 320px at 90% 18%, rgba(242, 107, 58, 0.07), transparent 65%),
+        linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 38%, #F8FAFC 100%);
+    color: var(--ty-body);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ms-ty h1,
+.ms-ty h2,
+.ms-ty h3 {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.ty-stage {
+    padding: 48px 0 84px;
+}
+
+.ty-shell {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. CELEBRATORY CONFIRMATION HEADER
+   ========================================================================== */
+.ty-hero {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 40px;
+}
+
+.ty-check-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+}
+
+.ty-check-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(22, 163, 74, 0.16);
+    animation: tyPulse 2.4s ease-out infinite;
+}
+
+@keyframes tyPulse {
+    0% { transform: scale(0.92); opacity: 0.9; }
+    70% { transform: scale(1.24); opacity: 0; }
+    100% { transform: scale(1.24); opacity: 0; }
+}
+
+.ty-check-core {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%);
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 28px rgba(22, 163, 74, 0.28);
+}
+
+.ty-ref-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #D1FAE5;
+    color: #166534;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
+}
+
+.ty-ref-pill strong {
+    font-family: 'Outfit', sans-serif;
+    color: var(--ty-navy);
+    letter-spacing: 0.03em;
+}
+
+.ty-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ty-green);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+    flex-shrink: 0;
+}
+
+.ty-hero h1 {
+    margin: 0 0 12px;
+    color: var(--ty-navy);
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.14;
+}
+
+.ty-lead {
+    margin: 0 auto 30px;
+    max-width: 60ch;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--ty-muted);
+}
+
+/* 3-Step Horizontal Progress Rail */
+.ty-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.ty-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ty-muted);
+    white-space: nowrap;
+}
+
+.ty-step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--ty-muted);
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ty-step.is-done {
+    color: var(--ty-navy);
+}
+
+.ty-step.is-done .ty-step-dot {
+    background: var(--ty-green);
+    color: #FFFFFF;
+}
+
+.ty-step.is-active {
+    color: var(--ty-orange);
+}
+
+.ty-step.is-active .ty-step-dot {
+    background: var(--ty-orange);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px var(--ty-orange-soft);
+}
+
+.ty-step-line {
+    flex: 1;
+    height: 2px;
+    background: #E2E8F0;
+    min-width: 24px;
+}
+
+.ty-step-line.is-done {
+    background: var(--ty-green);
+}
+
+.ty-step-line.is-active {
+    background: linear-gradient(90deg, var(--ty-green) 0%, var(--ty-orange) 100%);
+}
+
+/* ==========================================================================
+   2. BOARDING-PASS MOVE SUMMARY & ESTIMATE DOSSIER CARD
+   ========================================================================== */
+.ty-card {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    background: #FFFFFF;
+    border: 1px solid #DCE4EE;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 22px 52px rgba(15, 43, 76, 0.09);
+    margin-bottom: 44px;
+}
+
+.ty-route-panel {
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ty-kicker {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ty-orange);
+    margin-bottom: 4px;
+}
+
+.ty-panel-head h2 {
+    margin: 0 0 22px;
+    color: var(--ty-navy);
+    font-size: 1.38rem;
+    font-weight: 800;
+}
+
+/* Route Track */
+.ty-route-track {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--ty-soft);
+    border: 1px solid var(--ty-border);
+    margin-bottom: 18px;
+}
+
+.ty-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ty-node-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.ty-node-ico.is-from {
+    background: var(--ty-orange-soft);
+    color: var(--ty-orange);
+}
+
+.ty-node-ico.is-to {
+    background: #E8EFF8;
+    color: var(--ty-navy);
+}
+
+.ty-node-copy {
+    min-width: 0;
+}
+
+.ty-node-copy small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ty-muted);
+}
+
+.ty-node-copy strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ty-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ty-track-connector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ty-track-dash {
+    width: 14px;
+    border-top: 2px dashed #CBD5E1;
+}
+
+.ty-track-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid var(--ty-border);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ty-navy);
+    white-space: nowrap;
+}
+
+/* 3-Tile Move Parameters */
+.ty-param-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ty-param-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--ty-border);
+    background: #FFFFFF;
+}
+
+.ty-param-tile i {
+    color: var(--ty-orange);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.ty-param-tile small {
+    display: block;
+    font-size: 0.69rem;
+    color: var(--ty-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ty-param-tile strong {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ty-navy);
+}
+
+/* Live Dispatch Note */
+.ty-inbox-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: var(--ty-green-soft);
+    border: 1px solid #BBF7D0;
+}
+
+.ty-inbox-note p {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #166534;
+}
+
+.ty-inbox-note span {
+    font-weight: 700;
+    color: var(--ty-navy);
+}
+
+/* Right Deep-Navy Estimate Panel */
+.ty-est-panel {
+    padding: 34px 30px;
+    background:
+        radial-gradient(280px 220px at 90% 10%, rgba(242, 107, 58, 0.24), transparent 65%),
+        linear-gradient(155deg, var(--ty-navy-deep) 0%, var(--ty-navy) 62%, #173F70 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ty-est-badge {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(242, 107, 58, 0.22);
+    border: 1px solid rgba(242, 107, 58, 0.42);
+    color: #FFA07A;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 14px;
+}
+
+.ty-est-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+}
+
+.ty-est-price {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.12;
+    margin-bottom: 10px;
+}
+
+.ty-est-price.is-custom {
+    font-size: 1.95rem;
+}
+
+.ty-est-sub {
+    margin: 0 0 22px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.ty-est-checks {
+    list-style: none;
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    gap: 9px;
+}
+
+.ty-est-checks li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ty-est-checks i {
+    color: #4ADE80;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   3. WHAT HAPPENS NEXT (3-COLUMN TIMELINE)
+   ========================================================================== */
+.ty-next-section {
+    margin-bottom: 42px;
+}
+
+.ty-next-head {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.ty-next-head h2 {
+    margin: 0;
+    color: var(--ty-navy);
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 700;
+}
+
+.ty-next-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ty-next-card {
+    background: #FFFFFF;
+    border: 1px solid var(--ty-border);
+    border-radius: 16px;
+    padding: 22px 22px 24px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ty-next-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 43, 76, 0.06);
+}
+
+.ty-next-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ty-orange-soft);
+    color: var(--ty-orange);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+}
+
+.ty-next-card h3 {
+    margin: 0 0 8px;
+    color: var(--ty-navy);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.ty-next-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--ty-muted);
+}
+
+/* ==========================================================================
+   4. ACTION BUTTONS
+   ========================================================================== */
+.ty-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ty-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 12px;
+    background: var(--ty-orange);
+    color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(242, 107, 58, 0.28);
+    transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.ty-btn-primary:hover {
+    background: var(--ty-orange-hover);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.ty-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: var(--ty-navy);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.93rem;
+    text-decoration: none;
+    transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.ty-btn-outline:hover {
+    border-color: var(--ty-navy);
+    background: var(--ty-soft);
+    color: var(--ty-navy);
+}
+
+.ty-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 16px;
+    color: var(--ty-muted);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.ty-btn-ghost:hover {
+    color: var(--ty-navy);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 991px) {
+    .ty-card {
+        grid-template-columns: 1fr;
+    }
+
+    .ty-next-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .ty-stage {
+        padding: 32px 0 60px;
+    }
+
+    .ty-steps {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ty-step-line {
+        display: none;
+    }
+
+    .ty-route-panel,
+    .ty-est-panel {
+        padding: 24px 20px;
+    }
+
+    .ty-route-track {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ty-track-connector {
+        justify-content: flex-start;
+        padding-left: 12px;
+    }
+
+    .ty-param-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ty-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ty-btn-primary,
+    .ty-btn-outline,
+    .ty-btn-ghost {
+        justify-content: center;
+    }
+}
+

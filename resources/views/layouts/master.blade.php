@@ -31,9 +31,11 @@
         $canonicalHost = str_contains(request()->getHost(), 'localhost') || str_contains(request()->getHost(), '127.0.0.1')
             ? request()->getSchemeAndHttpHost()
             : 'https://movesmoth.com';
+        // Canonical stays on the clean path (no ?page=) so pagination does not dilute the primary URL.
         $canonicalUrl = rtrim($canonicalHost, '/') . '/' . ltrim(request()->path() === '/' ? '' : request()->path(), '/');
-        if (request()->has('page')) {
-            $canonicalUrl .= '?page=' . request()->get('page');
+        $ogImage = trim($__env->yieldContent('og_image'));
+        if ($ogImage === '') {
+            $ogImage = rtrim($canonicalHost, '/') . '/images/ms-hero-movers.jpg';
         }
         
         // Hreflang should only be present on canonical pages (URLs without query strings / parameters)
@@ -55,6 +57,11 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="Move Smooth">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Move Smooth | Local & Long Distance Moving Company')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Move Smooth offers affordable local and long-distance moving services with professional movers, fast quotes, and stress-free relocation solutions.')">
+    <meta name="twitter:image" content="{{ $ogImage }}">
 
     <!-- Early Connection to CDNs (Preconnect) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +91,7 @@
     <noscript><link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css" rel="stylesheet"></noscript>
 
     <!-- Custom CSS -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=app6" rel="stylesheet">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -154,200 +161,146 @@
 
     @include('layouts.header')
 
-    <main class="flex-grow-1" style="padding-top: 76px;">
+    <main class="flex-grow-1">
         @yield('content')
 
-        <!-- Global Quick Quote Section (appears on every page) -->
-        @if(!Request::is('/'))
-        <section class="global-quote-section" id="getQuoteSection">
-            <div class="container position-relative z-index-1">
-                <div class="row align-items-center">
-                    <div class="col-lg-5 text-white mb-4 mb-lg-0">
-                        <div class="fw-800 mb-3" style="color: white; font-size: clamp(1.6rem, 2.5vw, 2.2rem); line-height: 1.2;">Get Your Free Moving Quote</div>
-                        <p class="opacity-75 mb-0">Enter your zip codes and we'll connect you with the best movers in your area. Fast, free, no obligation.</p>
-                    </div>
-                    <div class="col-lg-7">
-                        <form action="{{ route('front.calculator') }}" method="GET" class="quote-form-inline" id="globalQuoteForm">
-                            <div class="row g-3 align-items-end">
-                                <div class="col-md-4">
-                                    <label class="form-label fw-bold small">Moving From</label>
-                                    <div class="zip-input-wrapper">
-                                        <i class="fas fa-map-marker-alt input-icon"></i>
-                                        <input type="text" name="zip_from" class="form-control zip-autocomplete" placeholder="ZIP or City" autocomplete="off" required>
-                                        <div class="zip-autocomplete-dropdown"></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="form-label fw-bold small">Moving To</label>
-                                    <div class="zip-input-wrapper">
-                                        <i class="fas fa-route input-icon"></i>
-                                        <input type="text" name="zip_to" class="form-control zip-autocomplete" placeholder="ZIP or City" autocomplete="off" required>
-                                        <div class="zip-autocomplete-dropdown"></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <button type="submit" class="btn btn-accent w-100 fw-800">
-                                        GET QUOTE <i class="fas fa-arrow-right ms-2"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-        @endif
+        {{-- Same bottom CTA on every page --}}
+        @include('layouts.cta_banner')
     </main>
 
     @include('layouts.footer')
 
     <!-- Quote Modal -->
     <div class="modal fade" id="quoteModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content border-0 shadow-xl">
-                <div class="modal-header border-bottom-0 pb-0 pt-4 px-4 d-flex justify-content-between align-items-center">
-                    <div class="modal-title fw-900 text-primary fs-3"><i class="fas fa-calculator text-accent me-2"></i>Get Your Free Quote</div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-dialog modal-dialog-centered modal-lg ms-quote-dialog">
+            <div class="modal-content ms-quote-card border-0">
+                <div class="ms-quote-hero">
+                    <div class="ms-quote-hero-copy">
+                        <p class="ms-quote-kicker">Free · No obligation · Takes ~60 seconds</p>
+                        <h2 class="ms-quote-title">Let’s plan a smoother move</h2>
+                        <p class="ms-quote-sub">Tell us your route — we’ll match you with verified movers and a clear price range.</p>
+                    </div>
+                    <button type="button" class="ms-quote-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
-                <div class="modal-body px-4 py-3">
-                    <!-- Stepper Tracker Header -->
-                    <div class="stepper-wrapper mb-5 px-md-4">
-                        <div class="stepper-line position-absolute top-50 start-0 end-0 bg-slate-200" style="height: 3px; z-index: 1; transform: translateY(-380%); left: 10%; right: 10%;">
-                            <div class="stepper-line-progress h-100" id="stepper-progress-line" style="width: 0%;"></div>
+
+                <div class="modal-body ms-quote-body">
+                    <div class="ms-quote-steps" data-step="1" aria-label="Quote progress">
+                        <div class="ms-quote-step active" id="node-1">
+                            <span class="ms-quote-step-num">1</span>
+                            <span class="ms-quote-step-label">Route</span>
                         </div>
-                        <div class="d-flex justify-content-between position-relative" style="z-index: 2;">
-                            <div class="step-node active" id="node-1">
-                                <div class="node-circle d-flex align-items-center justify-content-center rounded-circle shadow-sm border border-2">
-                                    <i class="fas fa-map-marker-alt"></i>
-                                </div>
-                                <span class="node-text">Location</span>
-                            </div>
-                            <div class="step-node" id="node-2">
-                                <div class="node-circle d-flex align-items-center justify-content-center rounded-circle shadow-sm border border-2">
-                                    <i class="fas fa-calendar-alt"></i>
-                                </div>
-                                <span class="node-text">Specs</span>
-                            </div>
-                            <div class="step-node" id="node-3">
-                                <div class="node-circle d-flex align-items-center justify-content-center rounded-circle shadow-sm border border-2">
-                                    <i class="fas fa-user-shield"></i>
-                                </div>
-                                <span class="node-text">Contact</span>
-                            </div>
+                        <span class="ms-quote-step-line" id="stepper-progress-line" aria-hidden="true"></span>
+                        <div class="ms-quote-step" id="node-2">
+                            <span class="ms-quote-step-num">2</span>
+                            <span class="ms-quote-step-label">Details</span>
+                        </div>
+                        <span class="ms-quote-step-line" aria-hidden="true"></span>
+                        <div class="ms-quote-step" id="node-3">
+                            <span class="ms-quote-step-num">3</span>
+                            <span class="ms-quote-step-label">Contact</span>
                         </div>
                     </div>
 
                     <form id="multistepQuoteForm" action="{{ route('front.quote.submit') }}" method="POST">
                         @csrf
-                        
-                        <!-- Step 1: Location -->
+
                         <div class="modal-step-section" id="modal-step-1">
-                            <div class="row g-4">
+                            <p class="ms-quote-prompt">Where are you headed?</p>
+                            <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label">Moving From (Zip or City)</label>
+                                    <label class="form-label" for="modal_zip_from">Moving From</label>
                                     <div class="zip-input-wrapper">
                                         <i class="fas fa-map-marker-alt input-icon"></i>
-                                        <input type="text" name="zip_from" id="modal_zip_from" class="form-control zip-autocomplete" placeholder="Enter Zip or City" autocomplete="off" required>
+                                        <input type="text" name="zip_from" id="modal_zip_from" class="form-control zip-autocomplete" placeholder="City or ZIP" autocomplete="off" required>
                                         <div class="zip-autocomplete-dropdown"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Moving To (Zip or City)</label>
+                                    <label class="form-label" for="modal_zip_to">Moving To</label>
                                     <div class="zip-input-wrapper">
                                         <i class="fas fa-route input-icon"></i>
-                                        <input type="text" name="zip_to" id="modal_zip_to" class="form-control zip-autocomplete" placeholder="Enter Zip or City" autocomplete="off" required>
+                                        <input type="text" name="zip_to" id="modal_zip_to" class="form-control zip-autocomplete" placeholder="City or ZIP" autocomplete="off" required>
                                         <div class="zip-autocomplete-dropdown"></div>
                                     </div>
                                 </div>
-                                <div class="col-12 mt-4 pt-2 step-nav-buttons d-flex justify-content-end">
-                                    <button type="button" class="btn btn-next px-5" id="btn-next-1">
-                                        Next Step <i class="fas fa-arrow-right ms-2"></i>
+                                <div class="col-12 mt-3 step-nav-buttons d-flex justify-content-end">
+                                    <button type="button" class="btn btn-next" id="btn-next-1">
+                                        Continue <i class="fas fa-arrow-right ms-2"></i>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Step 2: Specs -->
                         <div class="modal-step-section d-none" id="modal-step-2">
-                            <div class="row g-4">
-                                <div class="col-md-5">
-                                    <label class="form-label">Move Date</label>
+                            <p class="ms-quote-prompt">A few details help us estimate better</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="modal_move_date">Move Date</label>
                                     <div class="zip-input-wrapper">
                                         <i class="fas fa-calendar-alt input-icon"></i>
-                                        <input type="text" name="move_date" id="modal_move_date" class="form-control flatpickr-date" placeholder="Select Relocation Date" tabindex="0" required>
+                                        <input type="text" name="move_date" id="modal_move_date" class="form-control flatpickr-date" placeholder="Pick a date" tabindex="0" required>
                                     </div>
                                 </div>
-                                <div class="col-md-7">
-                                    <label class="form-label mb-1">Select Home Size</label>
-                                    <div class="row g-2 mt-1" id="move-size-cards">
-                                        <div class="col-6 col-sm-3">
-                                            <div class="move-size-card text-center p-3 d-flex flex-column align-items-center justify-content-center" data-value="Studio">
-                                                <i class="fas fa-home mb-2"></i>
-                                                <span class="card-label small fw-bold text-muted">Studio</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-sm-3">
-                                            <div class="move-size-card text-center p-3 d-flex flex-column align-items-center justify-content-center" data-value="1 Bedroom">
-                                                <i class="fas fa-door-open mb-2"></i>
-                                                <span class="card-label small fw-bold text-muted">1 Bed</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-sm-3">
-                                            <div class="move-size-card text-center p-3 d-flex flex-column align-items-center justify-content-center" data-value="2 Bedroom">
-                                                <i class="fas fa-bed mb-2"></i>
-                                                <span class="card-label small fw-bold text-muted">2 Bed</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-sm-3">
-                                            <div class="move-size-card text-center p-3 d-flex flex-column align-items-center justify-content-center" data-value="3+ Bedroom">
-                                                <i class="fas fa-warehouse mb-2"></i>
-                                                <span class="card-label small fw-bold text-muted">3+ Bed</span>
-                                            </div>
-                                        </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="modal_move_size_btn">Home size</label>
+                                    <div class="zip-input-wrapper ms-size-picker" id="msSizePicker">
+                                        <i class="fas fa-home input-icon"></i>
+                                        <button type="button" class="form-control ms-size-btn" id="modal_move_size_btn" aria-haspopup="listbox" aria-expanded="false">
+                                            <span class="ms-size-btn-text">Select home size</span>
+                                            <i class="fas fa-chevron-down ms-size-caret" aria-hidden="true"></i>
+                                        </button>
+                                        <input type="hidden" name="move_size" id="modal_move_size" value="" required>
+                                        <ul class="ms-size-menu" role="listbox" aria-label="Home size" hidden>
+                                            <li role="option" tabindex="-1" data-value="Studio">Studio</li>
+                                            <li role="option" tabindex="-1" data-value="1 Bedroom">1 Bedroom</li>
+                                            <li role="option" tabindex="-1" data-value="2 Bedroom">2 Bedroom</li>
+                                            <li role="option" tabindex="-1" data-value="3+ Bedroom">3+ Bedroom</li>
+                                        </ul>
                                     </div>
-                                    <input type="hidden" name="move_size" id="modal_move_size" required>
                                 </div>
-                                <div class="col-12 mt-4 pt-2 step-nav-buttons d-flex justify-content-between">
-                                    <button type="button" class="btn btn-back px-4" id="btn-back-2">
+                                <div class="col-12 mt-3 step-nav-buttons d-flex justify-content-between">
+                                    <button type="button" class="btn btn-back" id="btn-back-2">
                                         <i class="fas fa-arrow-left me-2"></i> Back
                                     </button>
-                                    <button type="button" class="btn btn-next px-4" id="btn-next-2">
-                                        Next Step <i class="fas fa-arrow-right ms-2"></i>
+                                    <button type="button" class="btn btn-next" id="btn-next-2">
+                                        Continue <i class="fas fa-arrow-right ms-2"></i>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Step 3: Contact Info -->
                         <div class="modal-step-section d-none" id="modal-step-3">
-                            <div class="row g-4">
+                            <p class="ms-quote-prompt">Almost there — where should we send your estimate?</p>
+                            <div class="row g-3">
                                 <div class="col-12">
-                                    <label class="form-label">Full Name</label>
+                                    <label class="form-label" for="modal_name">Full Name</label>
                                     <div class="zip-input-wrapper">
                                         <i class="fas fa-user input-icon"></i>
-                                        <input type="text" name="name" id="modal_name" class="form-control" placeholder="Enter your full name" required>
+                                        <input type="text" name="name" id="modal_name" class="form-control" placeholder="Your full name" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Email Address</label>
+                                    <label class="form-label" for="modal_email">Email</label>
                                     <div class="zip-input-wrapper">
                                         <i class="fas fa-envelope input-icon"></i>
-                                        <input type="email" name="email" id="modal_email" class="form-control" placeholder="Enter email address" required>
+                                        <input type="email" name="email" id="modal_email" class="form-control" placeholder="you@email.com" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label">Phone Number</label>
+                                    <label class="form-label" for="modal_phone">Phone</label>
                                     <div class="zip-input-wrapper">
                                         <i class="fas fa-phone-alt input-icon"></i>
-                                        <input type="text" name="phone" id="modal_phone" class="form-control" placeholder="Enter phone number" required>
+                                        <input type="text" name="phone" id="modal_phone" class="form-control" placeholder="(555) 000-0000" required>
                                     </div>
                                 </div>
-                                <div class="col-12 mt-4 pt-2 step-nav-buttons d-flex justify-content-between">
-                                    <button type="button" class="btn btn-back px-4" id="btn-back-3">
+                                <div class="col-12 mt-3 step-nav-buttons d-flex justify-content-between align-items-center">
+                                    <button type="button" class="btn btn-back" id="btn-back-3">
                                         <i class="fas fa-arrow-left me-2"></i> Back
                                     </button>
-                                    <button type="submit" class="btn btn-accent px-5 py-3" id="btn-submit">
-                                        Get Free Estimate <i class="fas fa-paper-plane ms-2"></i>
+                                    <button type="submit" class="btn btn-accent" id="btn-submit">
+                                        Get my free estimate <i class="fas fa-check ms-2"></i>
                                     </button>
                                 </div>
                             </div>
@@ -378,26 +331,75 @@
     <script>
     document.addEventListener('DOMContentLoaded', function() {
     (function() {
-        let debounceTimer;
         const MIN_CHARS = 2;
 
+        function fullZip(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            return digits ? digits.padStart(5, '0') : '';
+        }
+
+        function applyZipSelection(input, item, dropdown) {
+            if (!item) return;
+            const zip = fullZip(item.getAttribute('data-zip'));
+            const city = item.getAttribute('data-city') || '';
+            const state = item.getAttribute('data-state') || '';
+            const place = [city, state].filter(Boolean).join(', ');
+            input.dataset.picking = '1';
+            input.value = zip && place ? (zip + ' — ' + place) : (item.getAttribute('data-label') || zip || place);
+            input.dataset.valid = 'true';
+            if (item.dataset.lat) input.dataset.lat = item.dataset.lat;
+            else delete input.dataset.lat;
+            if (item.dataset.lng) input.dataset.lng = item.dataset.lng;
+            else delete input.dataset.lng;
+            input.dataset.city = city;
+            input.dataset.state = state;
+            input.dataset.zip = zip;
+            input.classList.remove('is-invalid');
+            const feedback = input.closest('.zip-input-wrapper')?.querySelector('.invalid-feedback');
+            if (feedback) feedback.remove();
+            if (dropdown) {
+                dropdown.classList.remove('show');
+                dropdown.innerHTML = '';
+            }
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            input.dispatchEvent(new CustomEvent('zip:selected', {
+                bubbles: true,
+                detail: {
+                    value: input.value,
+                    lat: item.dataset.lat ? parseFloat(item.dataset.lat) : null,
+                    lng: item.dataset.lng ? parseFloat(item.dataset.lng) : null,
+                    city: city,
+                    state: state,
+                    zip: zip
+                }
+            }));
+            delete input.dataset.picking;
+        }
+
         function initAutocomplete(input) {
+            if (input.dataset.zipReady === '1') return;
             const wrapper = input.closest('.zip-input-wrapper');
             if (!wrapper) return;
             const dropdown = wrapper.querySelector('.zip-autocomplete-dropdown');
             if (!dropdown) return;
+            input.dataset.zipReady = '1';
 
             // Initialize valid state: true if pre-populated, false if empty
             input.dataset.valid = input.value.trim() !== '' ? 'true' : 'false';
+            let localTimer = null;
 
             input.addEventListener('input', function() {
-                // Any manual typing invalidates the selection
+                // Programmatic pick must NOT clear valid=true
+                if (input.dataset.picking === '1') return;
+
                 input.dataset.valid = 'false';
+                delete input.dataset.lat;
+                delete input.dataset.lng;
                 input.classList.remove('is-invalid');
                 const feedback = input.closest('.zip-input-wrapper').querySelector('.invalid-feedback');
                 if (feedback) feedback.remove();
 
-                clearTimeout(debounceTimer);
+                clearTimeout(localTimer);
                 const query = this.value.trim();
 
                 if (query.length < MIN_CHARS) {
@@ -406,37 +408,54 @@
                     return;
                 }
 
-                debounceTimer = setTimeout(function() {
+                localTimer = setTimeout(function() {
                     fetch('/api/zip-search?q=' + encodeURIComponent(query))
                         .then(r => r.json())
                         .then(data => {
-                            if (!data.length) {
+                            if (!Array.isArray(data) || !data.length) {
                                 dropdown.classList.remove('show');
+                                dropdown.innerHTML = '';
                                 return;
                             }
-                            dropdown.innerHTML = data.map(item =>
-                                '<div class="zip-autocomplete-item" data-value="' + item.zip_code + ' - ' + item.city + ', ' + item.state + '">' +
-                                    '<span class="zip-code">' + item.zip_code + '</span>' +
-                                    '<span class="zip-location">' + item.city + '</span>' +
-                                    '<span class="zip-state">' + item.state + '</span>' +
-                                '</div>'
-                            ).join('');
+                            dropdown.innerHTML = '';
+                            data.forEach(function (item) {
+                                const zip = fullZip(item.zip_code);
+                                const city = item.city || '';
+                                const state = item.state || '';
+                                const row = document.createElement('div');
+                                row.className = 'zip-autocomplete-item';
+                                row.setAttribute('data-zip', zip);
+                                row.setAttribute('data-city', city);
+                                row.setAttribute('data-state', state);
+                                row.setAttribute('data-label', zip && city ? (zip + ' — ' + city + (state ? ', ' + state : '')) : (zip || city));
+                                if (item.latitude != null) row.setAttribute('data-lat', item.latitude);
+                                if (item.longitude != null) row.setAttribute('data-lng', item.longitude);
+                                const zipEl = document.createElement('span');
+                                zipEl.className = 'zip-code';
+                                zipEl.textContent = zip;
+                                const cityEl = document.createElement('span');
+                                cityEl.className = 'zip-location';
+                                cityEl.textContent = city;
+                                const stateEl = document.createElement('span');
+                                stateEl.className = 'zip-state';
+                                stateEl.textContent = state;
+                                row.append(zipEl, cityEl, stateEl);
+                                dropdown.appendChild(row);
+                            });
                             dropdown.classList.add('show');
                         })
-                        .catch(() => dropdown.classList.remove('show'));
+                        .catch(() => {
+                            dropdown.classList.remove('show');
+                            dropdown.innerHTML = '';
+                        });
                 }, 250);
             });
 
-            dropdown.addEventListener('click', function(e) {
+            dropdown.addEventListener('mousedown', function(e) {
                 const item = e.target.closest('.zip-autocomplete-item');
-                if (item) {
-                    input.value = item.dataset.value;
-                    input.dataset.valid = 'true';
-                    input.classList.remove('is-invalid');
-                    const feedback = input.closest('.zip-input-wrapper').querySelector('.invalid-feedback');
-                    if (feedback) feedback.remove();
-                    dropdown.classList.remove('show');
-                }
+                if (!item) return;
+                e.preventDefault();
+                applyZipSelection(input, item, dropdown);
             });
 
             input.addEventListener('blur', function() {
@@ -461,12 +480,7 @@
                 } else if (e.key === 'Enter') {
                     if (active) {
                         e.preventDefault();
-                        input.value = active.dataset.value;
-                        input.dataset.valid = 'true';
-                        input.classList.remove('is-invalid');
-                        const feedback = input.closest('.zip-input-wrapper').querySelector('.invalid-feedback');
-                        if (feedback) feedback.remove();
-                        dropdown.classList.remove('show');
+                        applyZipSelection(input, active, dropdown);
                     }
                 }
             });
@@ -555,80 +569,102 @@
             const btnBack2 = document.getElementById('btn-back-2');
             const btnBack3 = document.getElementById('btn-back-3');
             
-            // Stepper Tracker Nodes
             const node1 = document.getElementById('node-1');
             const node2 = document.getElementById('node-2');
             const node3 = document.getElementById('node-3');
-            const progressLine = document.getElementById('stepper-progress-line');
-            
-            // Original icon markup mapping
-            const icons = {
-                1: '<i class="fas fa-map-marker-alt"></i>',
-                2: '<i class="fas fa-calendar-alt"></i>',
-                3: '<i class="fas fa-user-shield"></i>'
-            };
-            
+            const quoteSteps = document.querySelector('.ms-quote-steps');
+
+            function setStepState(node, state) {
+                if (!node) return;
+                node.classList.remove('active', 'completed');
+                if (state) node.classList.add(state);
+                const num = node.querySelector('.ms-quote-step-num');
+                if (!num) return;
+                if (state === 'completed') {
+                    num.innerHTML = '<i class="fas fa-check"></i>';
+                } else {
+                    const map = { 'node-1': '1', 'node-2': '2', 'node-3': '3' };
+                    num.textContent = map[node.id] || '';
+                }
+            }
+
             function updateProgress(step) {
                 currentStep = step;
-                
-                // Hide/show form steps
+
                 step1.classList.toggle('d-none', step !== 1);
                 step2.classList.toggle('d-none', step !== 2);
                 step3.classList.toggle('d-none', step !== 3);
-                
-                // Stepper progress tracker state logic
+
+                if (quoteSteps) quoteSteps.setAttribute('data-step', String(step));
+
                 if (step === 1) {
-                    progressLine.style.width = "0%";
-                    
-                    node1.className = "step-node active";
-                    node2.className = "step-node";
-                    node3.className = "step-node";
-                    
-                    node1.querySelector('.node-circle').innerHTML = icons[1];
-                    node2.querySelector('.node-circle').innerHTML = icons[2];
-                    node3.querySelector('.node-circle').innerHTML = icons[3];
+                    setStepState(node1, 'active');
+                    setStepState(node2, '');
+                    setStepState(node3, '');
                 } else if (step === 2) {
-                    progressLine.style.width = "50%";
-                    
-                    node1.className = "step-node completed";
-                    node2.className = "step-node active";
-                    node3.className = "step-node";
-                    
-                    node1.querySelector('.node-circle').innerHTML = '<i class="fas fa-check"></i>';
-                    node2.querySelector('.node-circle').innerHTML = icons[2];
-                    node3.querySelector('.node-circle').innerHTML = icons[3];
+                    setStepState(node1, 'completed');
+                    setStepState(node2, 'active');
+                    setStepState(node3, '');
                 } else if (step === 3) {
-                    progressLine.style.width = "100%";
-                    
-                    node1.className = "step-node completed";
-                    node2.className = "step-node completed";
-                    node3.className = "step-node active";
-                    
-                    node1.querySelector('.node-circle').innerHTML = '<i class="fas fa-check"></i>';
-                    node2.querySelector('.node-circle').innerHTML = '<i class="fas fa-check"></i>';
-                    node3.querySelector('.node-circle').innerHTML = icons[3];
+                    setStepState(node1, 'completed');
+                    setStepState(node2, 'completed');
+                    setStepState(node3, 'active');
                 }
             }
             
-            // Handlers for Clickable Bedroom/Size Cards
-            const sizeCards = document.querySelectorAll('#move-size-cards .move-size-card');
-            const hiddenMoveSizeInput = document.getElementById('modal_move_size');
-            
-            sizeCards.forEach(card => {
-                card.addEventListener('click', function() {
-                    sizeCards.forEach(c => c.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    hiddenMoveSizeInput.value = this.dataset.value;
-                    
-                    // Clear error styling on card row if validated previously
-                    const cardsContainer = document.getElementById('move-size-cards');
-                    cardsContainer.classList.remove('is-invalid');
-                    const feedback = cardsContainer.parentNode.querySelector('.invalid-feedback');
-                    if (feedback) feedback.remove();
+            const moveSizeInput = document.getElementById('modal_move_size');
+            const sizePicker = document.getElementById('msSizePicker');
+            const sizeBtn = document.getElementById('modal_move_size_btn');
+            const sizeMenu = sizePicker ? sizePicker.querySelector('.ms-size-menu') : null;
+            const sizeBtnText = sizeBtn ? sizeBtn.querySelector('.ms-size-btn-text') : null;
+
+            function closeSizeMenu() {
+                if (!sizePicker || !sizeBtn || !sizeMenu) return;
+                sizePicker.classList.remove('is-open');
+                sizeBtn.setAttribute('aria-expanded', 'false');
+                sizeMenu.hidden = true;
+            }
+
+            function openSizeMenu() {
+                if (!sizePicker || !sizeBtn || !sizeMenu) return;
+                sizePicker.classList.add('is-open');
+                sizeBtn.setAttribute('aria-expanded', 'true');
+                sizeMenu.hidden = false;
+            }
+
+            function clearSizeError() {
+                if (!sizeBtn || !sizePicker) return;
+                sizeBtn.classList.remove('is-invalid');
+                const feedback = sizePicker.querySelector('.invalid-feedback');
+                if (feedback) feedback.remove();
+            }
+
+            if (sizeBtn && sizeMenu && moveSizeInput) {
+                sizeBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (sizePicker.classList.contains('is-open')) closeSizeMenu();
+                    else openSizeMenu();
                 });
-            });
-            
+
+                sizeMenu.querySelectorAll('[role="option"]').forEach(function (opt) {
+                    opt.addEventListener('click', function () {
+                        const value = this.getAttribute('data-value') || '';
+                        moveSizeInput.value = value;
+                        if (sizeBtnText) sizeBtnText.textContent = value;
+                        sizeMenu.querySelectorAll('[role="option"]').forEach(function (o) {
+                            o.setAttribute('aria-selected', o === opt ? 'true' : 'false');
+                            o.classList.toggle('is-active', o === opt);
+                        });
+                        clearSizeError();
+                        closeSizeMenu();
+                    });
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!sizePicker.contains(e.target)) closeSizeMenu();
+                });
+            }
+
             // Validate Step 1
             btnNext1.addEventListener('click', function() {
                 const zipFrom = document.getElementById('modal_zip_from');
@@ -677,8 +713,7 @@
             // Validate Step 2
             btnNext2.addEventListener('click', function() {
                 const moveDate = document.getElementById('modal_move_date');
-                const moveSizeInput = document.getElementById('modal_move_size');
-                const cardsContainer = document.getElementById('move-size-cards');
+                const sizeHidden = document.getElementById('modal_move_size');
                 
                 let valid = true;
                 
@@ -689,21 +724,21 @@
                     moveDate.classList.remove('is-invalid');
                 }
                 
-                if (moveSizeInput.value.trim() === '') {
+                if (!sizeHidden || !sizeHidden.value.trim()) {
                     valid = false;
-                    // Highlight choices grid with red validation feedback
-                    const parent = cardsContainer.parentNode;
-                    let feedback = parent.querySelector('.invalid-feedback');
-                    if (!feedback) {
-                        feedback = document.createElement('div');
-                        feedback.className = 'invalid-feedback d-block mt-2';
-                        feedback.style.fontSize = '0.8rem';
-                        feedback.textContent = 'Please select a home bedroom size to proceed.';
-                        parent.appendChild(feedback);
+                    if (sizeBtn) sizeBtn.classList.add('is-invalid');
+                    if (sizePicker) {
+                        let feedback = sizePicker.querySelector('.invalid-feedback');
+                        if (!feedback) {
+                            feedback = document.createElement('div');
+                            feedback.className = 'invalid-feedback d-block mt-2';
+                            feedback.style.fontSize = '0.8rem';
+                            feedback.textContent = 'Please select a home size to proceed.';
+                            sizePicker.appendChild(feedback);
+                        }
                     }
                 } else {
-                    const feedback = cardsContainer.parentNode.querySelector('.invalid-feedback');
-                    if (feedback) feedback.remove();
+                    clearSizeError();
                 }
                 
                 if (valid) {
@@ -724,8 +759,16 @@
             if (myModalEl) {
                 myModalEl.addEventListener('hidden.bs.modal', function () {
                     updateProgress(1);
-                    hiddenMoveSizeInput.value = '';
-                    sizeCards.forEach(c => c.classList.remove('active'));
+                    if (moveSizeInput) moveSizeInput.value = '';
+                    if (sizeBtnText) sizeBtnText.textContent = 'Select home size';
+                    if (sizeMenu) {
+                        sizeMenu.querySelectorAll('[role="option"]').forEach(function (o) {
+                            o.classList.remove('is-active');
+                            o.removeAttribute('aria-selected');
+                        });
+                    }
+                    clearSizeError();
+                    closeSizeMenu();
                     multistepForm.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
                     multistepForm.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
                 });

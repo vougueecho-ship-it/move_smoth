@@ -23,4 +23,6 @@ class Review extends Model
 
     public function company() { return $this->belongsTo(Company::class); }
     public function user() { return $this->belongsTo(User::class); }
+    public function pickupState() { return $this->belongsTo(State::class, 'pickup_state_id'); }
+    public function deliveryState() { return $this->belongsTo(State::class, 'delivery_state_id'); }
 }

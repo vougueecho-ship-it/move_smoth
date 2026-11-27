@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Best Local Moving Companies | Compare Local Movers | Move Smooth')
-@section('meta_description', 'Compare the best local moving companies near you. Get free estimates, hourly rate guides, and read verified reviews for home and apartment moves.')
+@section('title', 'Best Local Movers 2026 | Moving Companies Near You')
+@section('meta_description', 'Compare the best local movers and moving companies near you. Hourly rates, verified reviews, and free estimates for apartments and home moves.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -150,8 +150,8 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Local Moving</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Compare the Best Local Moving Companies</h1>
-        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare pricing, reviews, and credentials from the best local moving companies near you. Find the perfect local mover in minutes.</p>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Local Movers & Moving Companies Near You</h1>
+        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare the best local movers on pricing, reviews, and credentials—then request free estimates for your apartment or home move.</p>
     </div>
 </section>
 

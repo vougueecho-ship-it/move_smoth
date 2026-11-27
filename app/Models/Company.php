@@ -9,7 +9,7 @@ class Company extends Model
     protected $fillable = [
         'user_id', 'name', 'slug', 'email', 'phone', 'website', 'address_line1', 'address_line2', 
         'city', 'state_id', 'country_id', 'zip', 'description', 'status', 'rating', 'logo', 
-        'dot_number', 'mc_number', 'license_number', 'service_type', 'is_active', 'is_lead_active', 'is_claimed', 'claimed_by_user_id',
+        'dot_number', 'mc_number', 'license_number', 'service_type', 'is_active', 'is_featured', 'is_lead_active', 'is_claimed', 'claimed_by_user_id',
         'meta_title', 'meta_description'
     ];
 

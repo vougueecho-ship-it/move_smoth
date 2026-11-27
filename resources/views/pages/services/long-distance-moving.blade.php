@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Best Long Distance Movers | Compare Interstate Movers | Move Smooth')
-@section('meta_description', 'Compare the best long distance moving companies and cross country movers. Get licensed out-of-state moving quotes and check interstate costs.')
+@section('title', 'Best Long Distance Movers 2026 | Interstate Quotes')
+@section('meta_description', 'Compare the best long distance moving companies and cross-country movers. Licensed interstate options, cost guidance, and free out-of-state moving quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -150,8 +150,8 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Long Distance</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Compare the Best Long Distance Moving Companies</h1>
-        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare pricing, reviews, and credentials from the best long-distance and cross-country moving companies near you.</p>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Long Distance Moving Companies & Interstate Movers</h1>
+        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare the best long-distance movers on pricing, reviews, and licensing—then request free interstate moving quotes.</p>
     </div>
 </section>
 

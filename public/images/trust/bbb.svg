@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" role="img" aria-label="BBB">
+  <circle cx="14" cy="20" r="11" fill="none" stroke="#4B5563" stroke-width="2.2"/>
+  <text x="9" y="25" fill="#4B5563" font-family="Georgia, serif" font-size="14" font-weight="700">B</text>
+  <text x="32" y="27" fill="#4B5563" font-family="Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="0.5">BBB</text>
+</svg>

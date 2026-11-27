@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Best Moving and Storage Companies | Compare Storage')
-@section('meta_description', 'Compare the best moving and storage companies near you. Get quotes for climate-controlled units, warehouse storage, and secure self-storage.')
+@section('title', 'Best Moving & Storage Companies 2026 | Free Quotes')
+@section('meta_description', 'Compare the best moving and storage companies near you. Climate-controlled units, warehouse storage, and secure options—request free storage quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -171,8 +171,8 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Storage</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Compare the Best Moving & Storage Companies</h1>
-        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare rates, locations, and services from the best moving companies offering climate-controlled storage solutions.</p>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Moving & Storage Companies Near You</h1>
+        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare rates and services from movers offering climate-controlled storage, warehouse options, and secure short- or long-term units.</p>
     </div>
 </section>
 

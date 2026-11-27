@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', $blog->title . ' | MoveSmooth Blog')
+@section('title', $blog->meta_title ?: ($blog->title . ' | Move Smooth Blog'))
 @section('meta_description', $blog->meta_description ?: Str::limit(strip_tags($blog->content), 160))
 
 @section('schema_breadcrumb')
@@ -40,12 +40,12 @@
     "@@id": "{{ url()->current() }}#post",
     "headline": "{{ addslashes($blog->title) }}",
     "description": "{{ addslashes($blog->meta_description ?: Str::limit(strip_tags($blog->content), 160)) }}",
-    "image": "{{ $blog->featured_image ? asset('storage/' . $blog->featured_image) : asset('images/house-property.jpg') }}",
-    "datePublished": "{{ $blog->created_at->toIso8601String() }}",
+    "image": "{{ $blog->featured_image_url }}",
+    "datePublished": "{{ ($blog->published_at ?? $blog->created_at)->toIso8601String() }}",
     "dateModified": "{{ $blog->updated_at->toIso8601String() }}",
     "author": {
         "@@type": "Organization",
-        "name": "MoveSmooth Editorial"
+        "name": "Move Smooth Editorial"
     },
     "publisher": {
         "@@type": "Organization",
@@ -76,144 +76,306 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/blog_detail.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/pages/blog_detail.css') }}?v=bd9" rel="stylesheet">
 @endsection
 
 @section('content')
-<header class="post-header">
-    <div class="container text-center">
-        <span class="badge bg-primary px-3 py-2 rounded-pill mb-4 text-white fw-bold">{{ $blog->category->name ?? 'Moving Guide' }}</span>
-        <h1 class="display-3 fw-800 mb-4 mx-auto" style="max-width: 900px;">{{ $blog->title }}</h1>
-        <div class="post-meta justify-content-center">
-            <div class="d-flex align-items-center gap-2">
-                <i class="far fa-calendar-alt"></i>
-                <span>{{ $blog->created_at->format('M d, Y') }}</span>
+@php
+    $plainText = trim(preg_replace('/\s+/', ' ', strip_tags($blog->content)));
+    $readMins = max(3, (int) ceil(str_word_count($plainText) / 200));
+    $pubDate = ($blog->published_at ?? $blog->created_at)->format('M d, Y');
+    $pubYear = ($blog->published_at ?? $blog->created_at)->format('Y');
+    $deck = $blog->meta_description ?: Str::limit($plainText, 165);
+    $shareUrl = urlencode(url()->current());
+    $shareTitle = urlencode($blog->title);
+    $categoryName = $blog->category->name ?? 'Moving Guide';
+    $categoryUrl = $blog->category ? route('front.blog', ['category' => $blog->category->slug]) : route('front.blog');
+    $h2Count = max(1, preg_match_all('/<h2\b/i', $blog->content));
+@endphp
+
+<div class="ms-bd" id="bdTop">
+    {{-- ========== 1. LIGHT ASYMMETRIC SPLIT EDITORIAL HERO ========== --}}
+    <header class="bd-hero">
+        <div class="container">
+            <div class="bd-hero-grid">
+                <div class="bd-hero-left">
+                    <nav class="bd-bc" aria-label="Breadcrumb">
+                        <a href="{{ route('front.home') }}">Home</a>
+                        <span aria-hidden="true">/</span>
+                        <a href="{{ route('front.blog') }}">Blog</a>
+                        <span aria-hidden="true">/</span>
+                        <a href="{{ $categoryUrl }}">{{ $categoryName }}</a>
+                    </nav>
+
+                    <div class="bd-pill-row">
+                        <a href="{{ $categoryUrl }}" class="bd-cat-pill">{{ $categoryName }}</a>
+                        <span class="bd-check-pill">
+                            <i class="fas fa-circle-check" aria-hidden="true"></i> Fact-Checked {{ $pubYear }}
+                        </span>
+                    </div>
+
+                    <h1>{{ $blog->title }}</h1>
+
+                    @if($deck)
+                        <p class="bd-deck">{{ $deck }}</p>
+                    @endif
+
+                    <div class="bd-meta-bar">
+                        <div class="bd-author">
+                            <div class="bd-avatar" aria-hidden="true">MS</div>
+                            <div class="bd-author-info">
+                                <strong>Move Smooth Editorial</strong>
+                                <span class="bd-author-sub">Updated {{ $pubDate }} &bull; {{ $readMins }} min read</span>
+                            </div>
+                        </div>
+
+                        <div class="bd-share" aria-label="Share guide">
+                            <a href="https://twitter.com/intent/tweet?url={{ $shareUrl }}&text={{ $shareTitle }}"
+                               target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}"
+                               target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}"
+                               target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" class="bd-copy-btn" data-copy-url="{{ url()->current() }}" title="Copy link">
+                                <i class="fas fa-link" aria-hidden="true"></i>
+                                <span class="bd-copy-label">Copy</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bd-hero-right">
+                    <figure class="bd-hero-photo">
+                        <img src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" loading="eager">
+                    </figure>
+                </div>
             </div>
-            <div class="d-flex align-items-center gap-2">
-                <i class="far fa-clock"></i>
-                <span>{{ $blog->reading_time ?? '8 Min Read' }}</span>
+        </div>
+    </header>
+
+    {{-- ========== 2. CLEAN HORIZONTAL JUMP BAR ========== --}}
+    <div class="bd-jump-bar" id="bdJumpBar" hidden>
+        <div class="container">
+            <div class="bd-jump-inner">
+                <span class="bd-jump-label">Jump to:</span>
+                <nav class="bd-jump-links" id="bdJumpLinks" aria-label="Article sections"></nav>
+                <a href="{{ route('front.calculator') }}" class="bd-jump-cta">
+                    Estimate Move Cost <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </div>
-</header>
 
-<div class="container pb-5">
-    <div class="post-img-hero animate__animated animate__fadeIn">
-        @if($blog->featured_image)
-            <img src="{{ asset('storage/' . $blog->featured_image) }}" alt="{{ $blog->title }}" class="w-100" style="max-height: 600px; object-fit: cover;">
-        @else
-            <img src="{{ asset('images/house-property.jpg') }}" alt="Blog Hero" class="w-100" style="max-height: 600px; object-fit: cover;">
-        @endif
-    </div>
-
-    <div class="row g-5">
-        <div class="col-lg-8">
-            <article class="post-content">
-                {!! $blog->content !!}
-            </article>
-
-            <div class="mt-5 pt-5 border-top d-flex justify-content-between align-items-center">
-                <h5 class="fw-bold mb-0">Share this article:</h5>
-                <div class="d-flex gap-3">
-                    <a href="#" class="share-btn"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="share-btn"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="share-btn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-
-            @if($blog->faqs && $blog->faqs->count() > 0)
-            <div class="mt-5 pt-5 border-top">
-                <h3 class="fw-800 text-primary mb-4"><i class="fas fa-question-circle me-2"></i> Frequently Asked Questions</h3>
-                <div class="accordion blog-faq-accordion animate__animated animate__fadeIn" id="blogFaqAccordion">
-                    @foreach($blog->faqs->sortBy('order') as $index => $faq)
-                    <div class="accordion-item border-0 shadow-sm mb-3 rounded-4 overflow-hidden">
-                        <h4 class="accordion-header">
-                            <button class="accordion-button collapsed fw-bold py-3 fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem-{{ $faq->id }}">
-                                {{ $faq->question }}
-                            </button>
-                        </h4>
-                        <div id="faqItem-{{ $faq->id }}" class="accordion-collapse collapse" data-bs-parent="#blogFaqAccordion">
-                            <div class="accordion-body bg-white lh-lg text-muted">
-                                {!! nl2br(e($faq->answer)) !!}
-                            </div>
-                        </div>
+    {{-- ========== 3. FOCUSED CENTERED EDITORIAL READING CANVAS ========== --}}
+    <section class="bd-reader-section">
+        <div class="container">
+            <article class="bd-reader-wrap">
+                {{-- 3-Chip Key Info Strip --}}
+                <div class="bd-info-strip">
+                    <div class="bd-info-chip">
+                        <i class="fas fa-folder-open" aria-hidden="true"></i>
+                        <span>Topic: <strong>{{ $categoryName }}</strong></span>
                     </div>
+                    <div class="bd-info-chip">
+                        <i class="fas fa-list-check" aria-hidden="true"></i>
+                        <span>Scope: <strong>{{ $h2Count }} Key {{ $h2Count === 1 ? 'Section' : 'Sections' }}</strong></span>
+                    </div>
+                    <div class="bd-info-chip">
+                        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                        <span>Standard: <strong>FMCSA-Aligned Data</strong></span>
+                    </div>
+                </div>
+
+                {{-- Article Body --}}
+                <div class="bd-prose" id="bdArticleBody">
+                    {!! $blog->content !!}
+                </div>
+
+                {{-- Split Editorial 2-Input Route Estimator Card (with Live ZIP Autocomplete) --}}
+                <div class="bd-quote-split">
+                    <div class="bd-quote-info">
+                        <div class="bd-quote-badge" aria-hidden="true">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <span class="bd-quote-kicker">Instant Moving Estimate</span>
+                        <h3>Ready to price your move?</h3>
+                        <p>Enter your pickup and drop-off ZIP codes to unlock instant pricing from verified movers.</p>
+                        <ul class="bd-quote-perks">
+                            <li><i class="fas fa-circle-check" aria-hidden="true"></i> Live ZIP-to-ZIP cost breakdown</li>
+                            <li><i class="fas fa-circle-check" aria-hidden="true"></i> FMCSA-licensed local &amp; interstate carriers</li>
+                            <li><i class="fas fa-circle-check" aria-hidden="true"></i> 100% free &bull; Zero obligation</li>
+                        </ul>
+                    </div>
+
+                    <div class="bd-quote-panel">
+                        <form action="{{ route('front.calculator') }}" method="GET" class="bd-quote-form">
+                            <div class="bd-q-group zip-input-wrapper">
+                                <label for="bd_zip_from">Moving From</label>
+                                <div class="bd-q-input">
+                                    <i class="fas fa-box-open bd-q-ico-from" aria-hidden="true"></i>
+                                    <input type="text" id="bd_zip_from" name="zip_from" class="zip-autocomplete" placeholder="Origin city or ZIP code" autocomplete="off" required>
+                                </div>
+                                <div class="zip-autocomplete-dropdown"></div>
+                            </div>
+
+                            <div class="bd-q-group zip-input-wrapper">
+                                <label for="bd_zip_to">Moving To</label>
+                                <div class="bd-q-input">
+                                    <i class="fas fa-truck-fast bd-q-ico-to" aria-hidden="true"></i>
+                                    <input type="text" id="bd_zip_to" name="zip_to" class="zip-autocomplete" placeholder="Destination city or ZIP code" autocomplete="off" required>
+                                </div>
+                                <div class="zip-autocomplete-dropdown"></div>
+                            </div>
+
+                            <button type="submit" class="bd-q-submit">
+                                Get Free Estimate <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                {{-- Minimalist Numbered FAQs Accordion (if present) --}}
+                @if($blog->faqs && $blog->faqs->count() > 0)
+                    <section class="bd-faq-wrap" id="sec-faqs">
+                        <span class="bd-eyebrow">Common Questions</span>
+                        <h2>Frequently Asked Questions</h2>
+                        <div class="bd-faq-list">
+                            @foreach($blog->faqs->sortBy('order') as $idx => $faq)
+                                <details class="bd-faq-item" @if($idx === 0) open @endif>
+                                    <summary>
+                                        <span class="bd-faq-num">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                        <span class="bd-faq-q">{{ $faq->question }}</span>
+                                        <i class="fas fa-plus bd-faq-plus" aria-hidden="true"></i>
+                                    </summary>
+                                    <div class="bd-faq-a">
+                                        {!! nl2br(e($faq->answer)) !!}
+                                    </div>
+                                </details>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+
+                {{-- Editorial Verification Sign-off --}}
+                <footer class="bd-signoff">
+                    <div class="bd-signoff-badge" aria-hidden="true">MS</div>
+                    <div class="bd-signoff-text">
+                        <div class="bd-signoff-head">
+                            <strong>Move Smooth Editorial Team</strong>
+                            <span><i class="fas fa-circle-check"></i> Verified Research</span>
+                        </div>
+                        <p>
+                            Our moving guides are fact-checked against active USDOT/FMCSA licensing records, current seasonal carrier benchmarks, and verified customer moves.
+                        </p>
+                    </div>
+                </footer>
+            </article>
+        </div>
+    </section>
+
+    {{-- ========== 4. RELATED MOVING GUIDES (3-COLUMN MAGAZINE GRID) ========== --}}
+    @if($relatedBlogs->count() > 0)
+        <section class="bd-related">
+            <div class="container">
+                <div class="bd-related-top">
+                    <div>
+                        <span class="bd-eyebrow">Keep Reading</span>
+                        <h2>More Moving Guides</h2>
+                    </div>
+                    <a href="{{ route('front.blog') }}" class="bd-all-link">
+                        All Guides <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="bd-related-grid">
+                    @foreach($relatedBlogs as $rel)
+                        @php
+                            $relUrl = route('front.blog.detail', ['category_slug' => $rel->category->slug ?? 'moving', 'slug' => $rel->slug]);
+                            $relRead = max(3, (int) ceil(str_word_count(strip_tags($rel->content)) / 200));
+                        @endphp
+                        <article class="bd-rel-card">
+                            <a href="{{ $relUrl }}" class="bd-rel-img">
+                                <img src="{{ $rel->featured_image_url }}" alt="{{ $rel->title }}" loading="lazy">
+                                <span class="bd-rel-badge">{{ $rel->category->name ?? 'Guide' }}</span>
+                            </a>
+                            <div class="bd-rel-body">
+                                <div class="bd-rel-meta">
+                                    <span>{{ ($rel->published_at ?? $rel->created_at)->format('M d, Y') }}</span>
+                                    <span>&bull;</span>
+                                    <span>{{ $relRead }} min read</span>
+                                </div>
+                                <h3><a href="{{ $relUrl }}">{{ $rel->title }}</a></h3>
+                                <p>{{ Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($rel->content))), 100) }}</p>
+                                <a href="{{ $relUrl }}" class="bd-rel-more">
+                                    Read article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
                     @endforeach
                 </div>
             </div>
-            @endif
-        </div>
-
-        <div class="col-lg-4">
-            <div class="sidebar-author">
-                <h5 class="fw-800 mb-4">About the Author</h5>
-                <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-weight: 800; font-size: 1.2rem;">MS</div>
-                    <div>
-                        <h6 class="fw-bold mb-0">MoveSmooth Editorial</h6>
-                        <span class="text-muted small">Moving Experts</span>
-                    </div>
-                </div>
-                <p class="text-muted small lh-lg">Our editorial team consists of relocation specialists who provide vetted data and expert advice to simplify your moving process.</p>
-                
-                <hr class="my-4">
-                
-                <h6 class="fw-800 mb-3">Newsletter</h6>
-                <p class="extra-small text-muted mb-4">Get the latest moving tips delivered to your inbox.</p>
-                <div class="input-group">
-                    <input type="email" class="form-control" placeholder="Email">
-                    <button class="btn btn-primary btn-sm"><i class="fas fa-paper-plane"></i></button>
-                </div>
-            </div>
-        </div>
-    </div>
+        </section>
+    @endif
 </div>
+@endsection
 
-<!-- Related Posts -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="fw-800 mb-5">You might also like</h2>
-        <div class="row g-4">
-            @forelse($relatedBlogs as $rel)
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    @if($rel->featured_image)
-                        <img src="{{ asset('storage/' . $rel->featured_image) }}" class="card-img-top" alt="{{ $rel->title }}" style="height: 200px; object-fit: cover;">
-                    @else
-                        <img src="{{ asset('images/moving-guide.jpg') }}" class="card-img-top" alt="{{ $rel->title }}" style="height: 200px; object-fit: cover;">
-                    @endif
-                    <div class="card-body p-4">
-                        <h6 class="fw-800 mb-0"><a href="{{ route('front.blog.detail', [$rel->category?->slug ?? 'uncategorized', $rel->slug]) }}" class="text-dark text-decoration-none">{{ $rel->title }}</a></h6>
-                    </div>
-                </div>
-            </div>
-            @empty
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="{{ asset('images/moving-guide.jpg') }}" class="card-img-top" alt="Related" style="height: 200px; object-fit: cover;">
-                    <div class="card-body p-4">
-                        <h6 class="fw-800 mb-0">10 Things to Pack Last During Your Move</h6>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="{{ asset('images/about-story.jpg') }}" class="card-img-top" alt="Related" style="height: 200px; object-fit: cover;">
-                    <div class="card-body p-4">
-                        <h6 class="fw-800 mb-0">How to Hire Reliable Local Movers</h6>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                    <img src="{{ asset('images/moving-boxes.jpg') }}" class="card-img-top" alt="Related" style="height: 200px; object-fit: cover;">
-                    <div class="card-body p-4">
-                        <h6 class="fw-800 mb-0">Moving With Pets: A Stress-Free Guide</h6>
-                    </div>
-                </div>
-            </div>
-            @endforelse
-        </div>
-    </div>
-</section>
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Auto-populate horizontal Jump-to-Section pills from h2 headings
+    var articleBody = document.getElementById('bdArticleBody');
+    var jumpBar = document.getElementById('bdJumpBar');
+    var jumpLinks = document.getElementById('bdJumpLinks');
+
+    if (articleBody && jumpBar && jumpLinks) {
+        var headings = Array.prototype.slice.call(articleBody.querySelectorAll('h2'));
+        var faqSec = document.getElementById('sec-faqs');
+        if (faqSec) {
+            var faqH2 = faqSec.querySelector('h2');
+            if (faqH2) headings.push(faqH2);
+        }
+
+        if (headings.length > 0) {
+            headings.forEach(function (h, idx) {
+                var num = String(idx + 1).padStart(2, '0');
+                if (!h.id) {
+                    var slug = h.textContent.trim().toLowerCase()
+                        .replace(/[^a-z0-9]+/g, '-')
+                        .replace(/^-|-$/g, '');
+                    h.id = slug ? ('sec-' + slug) : ('sec-' + num);
+                }
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.className = 'bd-jump-pill';
+                a.innerHTML = '<span>' + num + '</span>' + h.textContent.trim();
+                jumpLinks.appendChild(a);
+            });
+            jumpBar.hidden = false;
+        }
+    }
+
+    // 2. Copy link button
+    document.querySelectorAll('.bd-copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var url = btn.getAttribute('data-copy-url') || window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).catch(function () {});
+            }
+            var label = btn.querySelector('.bd-copy-label');
+            btn.classList.add('is-copied');
+            if (label) label.textContent = 'Copied!';
+            setTimeout(function () {
+                btn.classList.remove('is-copied');
+                if (label) label.textContent = 'Copy';
+            }, 1800);
+        });
+    });
+});
+</script>
 @endsection

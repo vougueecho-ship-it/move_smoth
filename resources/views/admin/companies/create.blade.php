@@ -113,7 +113,8 @@
                     <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4"><i class="fas fa-shield-alt text-muted me-2"></i> Services & Regulatory Credentials</h5>
                     <div class="row g-3 mb-4">
                         <div class="col-12">
-                            <label class="form-label fw-bold d-block mb-3">Service Types Offered</label>
+                            <label class="form-label fw-bold d-block mb-1">Service Types &amp; Resource Pages</label>
+                            <p class="text-muted small mb-3">Only the checked resource pages below will display this company (in both Top Movers &amp; Directory).</p>
                             <div class="row">
                                 <div class="col-md-4 col-sm-6 mb-2">
                                     <div class="form-check">
@@ -193,6 +194,10 @@
                             <div class="form-check form-switch mb-2">
                                 <input class="form-check-input" type="checkbox" name="is_active" id="isActive" checked>
                                 <label class="form-check-label fw-bold" for="isActive">Visible on Front Directory</label>
+                            </div>
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" name="is_featured" id="isFeatured">
+                                <label class="form-check-label fw-bold text-warning" for="isFeatured"><i class="fas fa-star me-1"></i> Featured / Top Mover (Resource Pages)</label>
                             </div>
                             <div class="form-check form-switch mb-2">
                                 <input class="form-check-input" type="checkbox" name="is_lead_active" id="isLeadActive" checked>

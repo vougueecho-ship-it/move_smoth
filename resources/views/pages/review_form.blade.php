@@ -4,76 +4,230 @@
 @section('meta_robots', 'noindex, nofollow')
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/review_form.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="{{ asset('css/pages/review_form.css') }}?v=rf2" rel="stylesheet">
 @endsection
 
 @section('content')
-<div class="review-form-page">
+@php
+    $cityState = trim(($company->city ?: '') . (($company->state->name ?? false) ? ', ' . $company->state->name : ''));
+    $initials = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $company->name) ?: 'MS', 0, 2));
+@endphp
+
+<div class="ms-rf">
     <div class="container">
-        <div class="form-card animate__animated animate__fadeIn">
-            <div class="text-center mb-5">
-                <div class="d-flex justify-content-center mb-4">
-                    <div class="shadow-sm border" style="width: 90px; height: 90px; background: #ffffff; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px;">
-                        @if($company->logo_url)
-                            <img src="{{ $company->logo_url }}" alt="{{ $company->name }} Logo" style="max-height: 100%; max-width: 100%; object-fit: contain;">
-                        @else
-                            <div class="fw-bold text-primary" style="font-size: 1.8rem; font-family: 'Outfit', sans-serif;">
-                                {{ strtoupper(substr($company->name, 0, 2)) }}
-                            </div>
+
+        <nav class="ms-rf-bc" aria-label="Breadcrumb">
+            <a href="{{ url('/') }}">Home</a>
+            <span>/</span>
+            <a href="{{ route('front.company.profile', $company->slug) }}">{{ $company->name }}</a>
+            <span>/</span>
+            <span>Write a review</span>
+        </nav>
+
+        {{-- Company summary --}}
+        <section class="ms-rf-company">
+            <div class="ms-rf-company-left">
+                <div class="ms-rf-logo {{ $company->logo_url ? 'has-img' : '' }}">
+                    @if($company->logo_url)
+                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }} logo" width="88" height="88">
+                    @else
+                        <span>{{ $initials }}</span>
+                    @endif
+                </div>
+                <div>
+                    <h1>{{ $company->name }}</h1>
+                    <div class="ms-rf-company-meta">
+                        <span class="ms-rf-stars" aria-label="{{ $avgRating }} out of 5">
+                            @for($i = 1; $i <= 5; $i++)
+                                <i class="{{ $avgRating >= $i ? 'fas' : 'far' }} fa-star"></i>
+                            @endfor
+                        </span>
+                        <strong>{{ $avgRating }}/5</strong>
+                        <span>· {{ $reviewCount }} {{ \Illuminate\Support\Str::plural('review', $reviewCount) }}</span>
+                        @if($cityState)
+                            <span>· {{ $cityState }}</span>
                         @endif
                     </div>
                 </div>
-                <h1 class="fw-800">Review {{ $company->name }}</h1>
-                <p class="text-muted">Your feedback helps thousands of people move with confidence.</p>
             </div>
+            <p class="ms-rf-company-note">Share your moving experience so other customers can decide with confidence. Reviews are checked before they appear on the profile.</p>
+        </section>
 
-            <form action="{{ route('front.review.store', $company->slug) }}" method="POST">
-                @csrf
-                <input type="hidden" name="company_id" value="{{ $company->id }}">
-                
-                <!-- Star Rating -->
-                <div class="mb-5">
-                    <label class="form-label d-block text-center mb-3">Overall Satisfaction</label>
-                    <div class="star-rating justify-content-center">
-                        <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" title="Amazing"><i class="fas fa-star"></i></label>
-                        <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Good"><i class="fas fa-star"></i></label>
-                        <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Average"><i class="fas fa-star"></i></label>
-                        <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Poor"><i class="fas fa-star"></i></label>
-                        <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Bad"><i class="fas fa-star"></i></label>
-                    </div>
-                </div>
+        <div class="ms-rf-layout">
+            {{-- Form --}}
+            <div class="ms-rf-main">
+                <form class="ms-rf-card" action="{{ route('front.review.store', $company->slug) }}" method="POST" id="ms-rf-form">
+                    @csrf
+                    <input type="hidden" name="company_id" value="{{ $company->id }}">
 
-                <div class="row g-4 mb-4">
-                    <div class="col-md-6">
-                        <label class="form-label">Your Name</label>
-                        <input type="text" name="name" class="form-control" placeholder="John Doe" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Email Address</label>
-                        <input type="email" name="email" class="form-control" placeholder="john@example.com" required>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label">Review Headline</label>
-                        <input type="text" name="title" class="form-control" placeholder="e.g. Professional crew and timely delivery" required>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label">Tell us about your move</label>
-                        <textarea name="comment" class="form-control" rows="6" placeholder="Share the details of your experience..." required></textarea>
-                    </div>
-                </div>
+                    <header class="ms-rf-card-head">
+                        <p class="ms-rf-kicker">Your feedback</p>
+                        <h2>Write a review</h2>
+                        <p>Tell others what went well — and what could improve.</p>
+                    </header>
 
-                <div class="p-4 bg-light rounded-4 mb-5">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="verifyCheck" required>
-                        <label class="form-check-label small text-muted" for="verifyCheck">
-                            I certify that this review is based on my own genuine experience and that I have no personal or business affiliation with this company.
+                    @if($errors->any())
+                        <div class="ms-rf-errors" role="alert">
+                            <ul>
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <section class="ms-rf-section">
+                        <h3><span>01</span> Review details</h3>
+
+                        <label class="ms-rf-label" for="rf-title">Review subject</label>
+                        <input class="ms-rf-input" type="text" id="rf-title" name="title" value="{{ old('title') }}" placeholder="e.g. On-time crew and careful packing" required maxlength="255">
+
+                        <label class="ms-rf-label">Your rating</label>
+                        <div class="ms-rf-stars-input" role="radiogroup" aria-label="Rating">
+                            @for($s = 5; $s >= 1; $s--)
+                                <input type="radio" id="rf-star{{ $s }}" name="rating" value="{{ $s }}" {{ (string) old('rating') === (string) $s ? 'checked' : '' }} {{ $s === 5 && !old('rating') ? 'checked' : '' }} required>
+                                <label for="rf-star{{ $s }}" title="{{ $s }} stars"><i class="fas fa-star"></i></label>
+                            @endfor
+                        </div>
+
+                        <div class="ms-rf-tips">
+                            <strong>Helpful details to include</strong>
+                            <ul>
+                                <li>Communication and booking process</li>
+                                <li>Punctuality on moving day</li>
+                                <li>Care of furniture and belongings</li>
+                                <li>Final price vs quote</li>
+                            </ul>
+                        </div>
+
+                        <label class="ms-rf-label" for="rf-comment">Your review</label>
+                        <textarea class="ms-rf-input ms-rf-textarea" id="rf-comment" name="comment" rows="7" placeholder="Describe your move experience..." required minlength="10">{{ old('comment') }}</textarea>
+                        <p class="ms-rf-hint"><span id="rf-count">0</span>/10 minimum characters</p>
+                    </section>
+
+                    <section class="ms-rf-section">
+                        <h3><span>02</span> Move information</h3>
+                        <div class="ms-rf-grid-2">
+                            <div>
+                                <label class="ms-rf-label" for="rf-move-type">What did you move?</label>
+                                <select class="ms-rf-input" id="rf-move-type" name="move_type">
+                                    <option value="">Select type</option>
+                                    <option value="local" @selected(old('move_type') === 'local')>Local move</option>
+                                    <option value="interstate" @selected(old('move_type') === 'interstate')>Long-distance / interstate</option>
+                                    <option value="commercial" @selected(old('move_type') === 'commercial')>Commercial / office</option>
+                                    <option value="specialty" @selected(old('move_type') === 'specialty')>Specialty items</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="ms-rf-label" for="rf-move-size">Move size</label>
+                                <select class="ms-rf-input" id="rf-move-size" name="move_size">
+                                    <option value="">Select size</option>
+                                    <option value="studio" @selected(old('move_size') === 'studio')>Studio</option>
+                                    <option value="1br" @selected(old('move_size') === '1br')>1 bedroom</option>
+                                    <option value="2br" @selected(old('move_size') === '2br')>2 bedroom</option>
+                                    <option value="3br" @selected(old('move_size') === '3br')>3 bedroom</option>
+                                    <option value="4br+" @selected(old('move_size') === '4br+')>4+ bedroom / large home</option>
+                                    <option value="office" @selected(old('move_size') === 'office')>Office / commercial</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="ms-rf-label" for="rf-move-date">Move date</label>
+                                <input class="ms-rf-input" type="date" id="rf-move-date" name="move_date" value="{{ old('move_date') }}">
+                            </div>
+                            <div>
+                                <label class="ms-rf-label">Would you recommend them?</label>
+                                <div class="ms-rf-recommend">
+                                    <label><input type="radio" name="would_recommend" value="1" {{ old('would_recommend', '1') == '1' ? 'checked' : '' }} required> Yes</label>
+                                    <label><input type="radio" name="would_recommend" value="0" {{ old('would_recommend') === '0' ? 'checked' : '' }}> No</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="ms-rf-label" for="rf-pickup-city">From city <span>(optional)</span></label>
+                                <input class="ms-rf-input" type="text" id="rf-pickup-city" name="pickup_city" value="{{ old('pickup_city') }}" placeholder="e.g. Metro City" maxlength="100">
+                            </div>
+                            <div>
+                                <label class="ms-rf-label" for="rf-delivery-city">To city <span>(optional)</span></label>
+                                <input class="ms-rf-input" type="text" id="rf-delivery-city" name="delivery_city" value="{{ old('delivery_city') }}" placeholder="e.g. Brooklyn" maxlength="100">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ms-rf-section">
+                        <h3><span>03</span> Your information</h3>
+                        <div class="ms-rf-grid-2">
+                            <div>
+                                <label class="ms-rf-label" for="rf-name">Your name</label>
+                                <input class="ms-rf-input" type="text" id="rf-name" name="name" value="{{ old('name') }}" placeholder="Full name" required maxlength="255">
+                            </div>
+                            <div>
+                                <label class="ms-rf-label" for="rf-email">Email address</label>
+                                <input class="ms-rf-input" type="email" id="rf-email" name="email" value="{{ old('email') }}" placeholder="you@example.com" required maxlength="255">
+                            </div>
+                            <div class="ms-rf-grid-full">
+                                <label class="ms-rf-label" for="rf-phone">Phone <span>(optional)</span></label>
+                                <input class="ms-rf-input" type="tel" id="rf-phone" name="phone" value="{{ old('phone') }}" placeholder="Phone number" maxlength="20">
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="ms-rf-cert">
+                        <label>
+                            <input type="checkbox" id="rf-cert" required>
+                            <span>I confirm this review is based on my own experience and I have no affiliation with this company.</span>
                         </label>
                     </div>
-                </div>
 
-                <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-800 rounded-pill shadow-lg">SUBMIT VERIFIED REVIEW</button>
-            </form>
+                    <div class="ms-rf-actions">
+                        <a class="ms-rf-cancel" href="{{ route('front.company.profile', $company->slug) }}">Cancel</a>
+                        <button class="ms-rf-submit" type="submit">Submit review</button>
+                    </div>
+                </form>
+            </div>
+
+            {{-- Recent reviews --}}
+            <aside class="ms-rf-side">
+                <div class="ms-rf-side-card">
+                    <p class="ms-rf-kicker">From customers</p>
+                    <h2>Recent reviews</h2>
+
+                    @forelse($recentReviews as $review)
+                        <article class="ms-rf-side-item">
+                            <header>
+                                <strong>{{ $review->name ?: 'Verified customer' }}</strong>
+                                <time datetime="{{ $review->created_at->toDateString() }}">{{ $review->created_at->format('M d, Y') }}</time>
+                            </header>
+                            <div class="ms-rf-stars">
+                                @for($i = 1; $i <= 5; $i++)
+                                    <i class="{{ $review->rating >= $i ? 'fas' : 'far' }} fa-star"></i>
+                                @endfor
+                            </div>
+                            @if($review->title)
+                                <h3>{{ $review->title }}</h3>
+                            @endif
+                            <p>{{ \Illuminate\Support\Str::limit($review->comment, 140) }}</p>
+                        </article>
+                    @empty
+                        <p class="ms-rf-side-empty">No published reviews yet. Yours could be the first.</p>
+                    @endforelse
+
+                    <a class="ms-rf-side-link" href="{{ route('front.company.profile', $company->slug) }}#reviews">View full profile</a>
+                </div>
+            </aside>
         </div>
     </div>
 </div>
+@endsection
+
+@section('custom_scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var ta = document.getElementById('rf-comment');
+    var count = document.getElementById('rf-count');
+    if (!ta || !count) return;
+    function sync() { count.textContent = String(ta.value.trim().length); }
+    ta.addEventListener('input', sync);
+    sync();
+});
+</script>
 @endsection

@@ -15,12 +15,15 @@ class Blog extends Model
 
     public function getFeaturedImageUrlAttribute(): string
     {
+        if ($this->featured_image && str_starts_with($this->featured_image, 'images/')) {
+            return asset($this->featured_image);
+        }
         if ($this->featured_image && file_exists(public_path('storage/' . $this->featured_image))) {
             return asset('storage/' . $this->featured_image);
         }
         if ($this->featured_image) {
             return asset('storage/' . $this->featured_image);
         }
-        return asset('images/house-property.jpg');
+        return asset('images/ms-hero-movers.jpg');
     }
 }

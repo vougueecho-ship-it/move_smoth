@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" fill="none">
+<defs>
+  <linearGradient id="cityGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="rgb(15,23,42)" stop-opacity="0.1"/>
+    <stop offset="100%" stop-color="rgb(15,23,42)" stop-opacity="0.75"/>
+  </linearGradient>
+</defs>
+
+  <!-- Miami towers + palm -->
+  <g fill="url(#cityGrad)">
+    <rect x="0" y="108" width="30" height="32"/><rect x="26" y="90" width="28" height="50"/>
+    <rect x="50" y="60" width="36" height="80"/><rect x="82" y="74" width="26" height="66"/>
+    <rect x="104" y="42" width="42" height="98"/><rect x="142" y="58" width="30" height="82"/>
+    <rect x="168" y="50" width="38" height="90"/><rect x="202" y="68" width="26" height="72"/>
+    <rect x="224" y="36" width="46" height="104"/><rect x="266" y="56" width="32" height="84"/>
+    <rect x="294" y="78" width="28" height="62"/>
+    <rect x="340" y="72" width="4" height="68"/>
+    <path d="M342 74c-16-5-26-18-24-28 9 5 18 7 24 7 0-12 5-22 14-28-2 9 2 18 9 23-9 0-15 10-15 26h-8z"/>
+    <rect x="352" y="96" width="48" height="44"/>
+  </g>
+</svg>

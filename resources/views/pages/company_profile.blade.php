@@ -274,1175 +274,559 @@
 @endsection
 
 @section('custom_styles')
-<style>
-    /* ==========================================================================
-       FRESH LIGHT-TONED PREMIUM PROFILE (v3 — OPEN LAYOUT, NO HEAVY CARDS)
-       ========================================================================== */
-    :root {
-        --cp-primary: #1a365d;
-        --cp-primary-light: #2d4a7a;
-        --cp-accent: #e8590c;
-        --cp-accent-hover: #d14b07;
-        --cp-accent-soft: #fff4ed;
-        --cp-bg: #f9fafb;
-        --cp-surface: #ffffff;
-        --cp-border: #e5e7eb;
-        --cp-text: #1f2937;
-        --cp-text-muted: #6b7280;
-        --cp-text-light: #9ca3af;
-        --cp-success: #059669;
-        --cp-success-bg: #ecfdf5;
-        --cp-warning: #d97706;
-        --cp-radius: 12px;
-        --cp-radius-lg: 18px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    /* ===== HERO SECTION ===== */
-    .cp-hero {
-        background: linear-gradient(160deg, #1a365d 0%, #234876 40%, #2d5a8e 100%);
-        color: #ffffff;
-        padding: 48px 0 0;
-        position: relative;
-        overflow: hidden;
-    }
-    .cp-hero::before {
-        content: '';
-        position: absolute;
-        top: -120px; right: -80px;
-        width: 400px; height: 400px;
-        background: radial-gradient(circle, rgba(232,89,12,0.12) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .cp-hero::after {
-        content: '';
-        position: absolute;
-        bottom: -60px; left: -40px;
-        width: 300px; height: 300px;
-        background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .cp-hero .container { position: relative; z-index: 2; }
-
-    /* Breadcrumbs */
-    .cp-breadcrumb { font-size: 0.82rem; opacity: 0.7; margin-bottom: 28px; }
-    .cp-breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
-    .cp-breadcrumb a:hover { color: #fff; text-decoration: underline; }
-    .cp-breadcrumb .separator { margin: 0 8px; opacity: 0.4; }
-    .cp-breadcrumb .current { color: rgba(255,255,255,0.55); }
-
-    /* Logo */
-    .cp-logo-wrap {
-        width: 100px; height: 100px;
-        background: #fff;
-        border-radius: 16px;
-        display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-        padding: 8px;
-        transition: transform 0.3s ease;
-        flex-shrink: 0;
-    }
-    .cp-logo-wrap:hover { transform: translateY(-3px); }
-    .cp-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
-    .cp-logo-initials {
-        width: 84px; height: 84px;
-        background: var(--cp-primary);
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        font-weight: 800; font-size: 1.8rem; color: #fff;
-    }
-
-    /* Company title area */
-    .cp-company-name {
-        font-family: 'Outfit', sans-serif;
-        font-weight: 800;
-        font-size: 2rem;
-        letter-spacing: -0.02em;
-        margin: 0;
-        color: #fff;
-    }
-    .cp-verified-tag {
-        display: inline-flex;
-        align-items: center; gap: 5px;
-        background: rgba(5,150,105,0.15);
-        border: 1px solid rgba(5,150,105,0.25);
-        color: #6ee7b7;
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 4px 12px;
-        border-radius: 50px;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-    }
-    .cp-claim-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 10px;
-        padding: 8px 16px;
-        border: 1.5px solid rgba(96, 165, 250, 0.85);
-        border-radius: 8px;
-        background: rgba(255,255,255,0.96);
-        color: #111827;
-        font-size: 0.88rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .cp-claim-btn:hover {
-        background: #eff6ff;
-        border-color: #3b82f6;
-        color: #0f172a;
-    }
-    .cp-hero-meta {
-        color: rgba(255,255,255,0.65);
-        font-size: 0.92rem;
-        margin-top: 8px;
-    }
-    .cp-hero-meta i { color: var(--cp-accent); margin-right: 4px; }
-    .cp-hero-rating { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .cp-hero-rating .stars { color: #fbbf24; font-size: 1rem; }
-    .cp-hero-rating .score { font-weight: 800; font-size: 1.15rem; color: #fbbf24; font-family: 'Outfit', sans-serif; }
-    .cp-hero-rating .count { color: rgba(255,255,255,0.55); font-size: 0.82rem; }
-
-    /* Hero action button */
-    .cp-btn-review {
-        display: inline-flex; align-items: center; gap: 7px;
-        background: rgba(255,255,255,0.1);
-        border: 1px solid rgba(255,255,255,0.2);
-        color: #fff;
-        padding: 10px 24px;
-        border-radius: 50px;
-        font-weight: 700; font-size: 0.85rem;
-        text-decoration: none;
-        transition: all 0.25s ease;
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
-    }
-    .cp-btn-review:hover {
-        background: var(--cp-accent);
-        border-color: var(--cp-accent);
-        color: #fff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(232,89,12,0.3);
-    }
-
-    /* Section Nav Tabs */
-    .cp-nav-tabs {
-        display: flex; gap: 6px;
-        margin-top: 32px;
-        padding-bottom: 0;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-    .cp-nav-tabs::-webkit-scrollbar { display: none; }
-    .cp-nav-tab {
-        color: rgba(255,255,255,0.6);
-        font-weight: 600; font-size: 0.82rem;
-        padding: 12px 20px;
-        text-decoration: none;
-        white-space: nowrap;
-        border-bottom: 3px solid transparent;
-        transition: all 0.2s ease;
-    }
-    .cp-nav-tab:hover { color: rgba(255,255,255,0.9); border-bottom-color: rgba(255,255,255,0.2); }
-    .cp-nav-tab.active { color: #fff; border-bottom-color: var(--cp-accent); }
-
-    /* ===== HORIZONTAL QUOTE CALCULATOR STRIP ===== */
-    .cp-quote-strip {
-        background: var(--cp-surface);
-        border-bottom: 1px solid var(--cp-border);
-        padding: 24px 0;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-    }
-    .cp-quote-inner {
-        display: flex;
-        align-items: flex-end;
-        gap: 16px;
-        flex-wrap: wrap;
-    }
-    .cp-quote-label-area { flex-shrink: 0; }
-    .cp-quote-label-area h3 {
-        font-family: 'Outfit', sans-serif;
-        font-weight: 800; font-size: 1.05rem;
-        color: var(--cp-primary);
-        margin: 0 0 2px;
-    }
-    .cp-quote-label-area p { font-size: 0.78rem; color: var(--cp-text-muted); margin: 0; }
-
-    .cp-quote-fields {
-        display: flex;
-        align-items: flex-end;
-        gap: 12px;
-        flex-grow: 1;
-        flex-wrap: wrap;
-    }
-    .cp-quote-field {
-        flex: 1; min-width: 130px;
-        position: relative;
-    }
-    .cp-quote-field label {
-        display: block;
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--cp-text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 5px;
-    }
-    .cp-quote-field .field-wrap {
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
-    .cp-quote-field .field-wrap i.field-icon {
-        position: absolute; left: 12px;
-        color: var(--cp-text-light);
-        font-size: 0.85rem;
-        pointer-events: none;
-        transition: color 0.15s ease;
-        z-index: 2;
-    }
-    .cp-quote-field .field-wrap input {
-        width: 100%;
-        padding: 10px 12px 10px 36px;
-        border: 1.5px solid var(--cp-border);
-        border-radius: var(--cp-radius);
-        font-size: 0.88rem;
-        color: var(--cp-text);
-        background: var(--cp-bg);
-        transition: all 0.2s ease;
-        outline: none;
-    }
-    .cp-quote-field .field-wrap input:focus {
-        border-color: var(--cp-primary);
-        background: #fff;
-        box-shadow: 0 0 0 3px rgba(26,54,93,0.08);
-    }
-    .cp-quote-field .field-wrap:focus-within i.field-icon { color: var(--cp-accent); }
-
-    /* ZIP Autocomplete Suggestions */
-    .zip-suggestions {
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: var(--cp-surface);
-        border: 1.5px solid var(--cp-border);
-        border-top: none;
-        border-radius: 0 0 var(--cp-radius) var(--cp-radius);
-        max-height: 200px;
-        overflow-y: auto;
-        z-index: 100;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        display: none;
-    }
-    .zip-suggestions.show { display: block; }
-    .zip-suggestion-item {
-        display: flex; align-items: center; gap: 10px;
-        padding: 10px 14px;
-        cursor: pointer;
-        font-size: 0.85rem;
-        color: var(--cp-text);
-        transition: background 0.12s ease;
-        border-bottom: 1px solid rgba(0,0,0,0.03);
-    }
-    .zip-suggestion-item:last-child { border-bottom: none; }
-    .zip-suggestion-item:hover, .zip-suggestion-item.highlighted {
-        background: var(--cp-accent-soft);
-        color: var(--cp-accent);
-    }
-    .zip-suggestion-item i {
-        color: var(--cp-accent); opacity: 0.6;
-        font-size: 0.78rem;
-        flex-shrink: 0;
-    }
-    .zip-suggestion-item .zip-code {
-        font-weight: 700;
-        min-width: 48px;
-    }
-    .zip-suggestion-item .zip-city {
-        color: var(--cp-text-muted);
-        font-size: 0.8rem;
-    }
-    .zip-loading {
-        padding: 12px 14px;
-        text-align: center;
-        font-size: 0.8rem;
-        color: var(--cp-text-light);
-    }
-    .zip-loading i { animation: spin 1s linear infinite; }
-    @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-
-    /* Resolved city hint under input */
-    .zip-resolved {
-        font-size: 0.72rem;
-        color: var(--cp-success);
-        margin-top: 4px;
-        display: flex; align-items: center; gap: 4px;
-        font-weight: 600;
-        min-height: 18px;
-    }
-
-    .cp-quote-submit {
-        flex-shrink: 0;
-    }
-    .cp-btn-quote {
-        display: inline-flex; align-items: center; gap: 8px;
-        background: linear-gradient(135deg, var(--cp-accent) 0%, #f97316 100%);
-        color: #fff;
-        border: none;
-        padding: 10px 28px;
-        border-radius: var(--cp-radius);
-        font-weight: 700; font-size: 0.88rem;
-        cursor: pointer;
-        transition: all 0.25s ease;
-        box-shadow: 0 4px 16px rgba(232,89,12,0.2);
-        white-space: nowrap;
-    }
-    .cp-btn-quote:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(232,89,12,0.3);
-    }
-
-    .cp-secure-note {
-        font-size: 0.72rem;
-        color: var(--cp-text-light);
-        display: flex; align-items: center; gap: 4px;
-        margin-top: 8px;
-    }
-
-
-
-    /* ===== MAIN CONTENT ===== */
-    .cp-body { background: var(--cp-bg); padding: 50px 0 60px; }
-
-    /* Section styling (no cards — open/flowing layout) */
-    .cp-section {
-        scroll-margin-top: 90px;
-        margin-bottom: 56px;
-        padding-bottom: 56px;
-        border-bottom: 1px solid var(--cp-border);
-    }
-    .cp-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .cp-section-title {
-        font-family: 'Outfit', sans-serif;
-        font-weight: 800;
-        font-size: 1.35rem;
-        color: var(--cp-primary);
-        margin: 0 0 6px;
-        display: flex; align-items: center; gap: 10px;
-    }
-    .cp-section-title i {
-        color: var(--cp-accent);
-        font-size: 1.1rem;
-        opacity: 0.8;
-    }
-    .cp-section-subtitle {
-        font-size: 0.88rem;
-        color: var(--cp-text-muted);
-        margin: 0 0 28px;
-        line-height: 1.6;
-    }
-
-    /* ===== STATS ROW (open, no card) ===== */
-    .cp-stats-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-top: 32px;
-        padding-top: 32px;
-        border-top: 1px solid var(--cp-border);
-    }
-    .cp-stat-item {
-        text-align: center;
-        padding: 20px 12px;
-        border-radius: var(--cp-radius-lg);
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
-        transition: all 0.3s ease;
-    }
-    .cp-stat-item:hover {
-        border-color: rgba(232,89,12,0.18);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.04);
-    }
-    .cp-stat-icon { font-size: 1.6rem; color: var(--cp-accent); margin-bottom: 8px; }
-    .cp-stat-item:hover .cp-stat-icon { transform: scale(1.1); }
-    .cp-stat-label {
-        font-size: 0.68rem; font-weight: 700;
-        text-transform: uppercase; letter-spacing: 0.5px;
-        color: var(--cp-text-light); margin-bottom: 4px;
-    }
-    .cp-stat-value { font-weight: 800; color: var(--cp-primary); font-size: 0.88rem; }
-
-    /* ===== SERVICES ===== */
-    .cp-services-grid {
-        display: flex; flex-wrap: wrap; gap: 12px;
-    }
-    .cp-service-item {
-        display: flex; align-items: center; gap: 10px;
-        padding: 14px 22px;
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
-        border-radius: var(--cp-radius);
-        font-weight: 600; font-size: 0.9rem;
-        color: var(--cp-text);
-        transition: all 0.25s ease;
-    }
-    .cp-service-item:hover {
-        background: var(--cp-accent-soft);
-        border-color: rgba(232,89,12,0.2);
-        color: var(--cp-accent);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(232,89,12,0.06);
-    }
-    .cp-service-item i { color: var(--cp-accent); font-size: 1rem; flex-shrink: 0; }
-
-    /* ===== COMPLIANCE / SAFETY ===== */
-    .cp-compliance-badge {
-        display: flex; align-items: center; gap: 16px;
-        background: var(--cp-success-bg);
-        border: 1px solid rgba(5,150,105,0.15);
-        border-radius: var(--cp-radius-lg);
-        padding: 20px 24px;
-        margin-bottom: 28px;
-    }
-    .cp-compliance-badge-icon {
-        width: 48px; height: 48px;
-        background: rgba(5,150,105,0.1);
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        color: var(--cp-success); font-size: 1.3rem;
-        flex-shrink: 0;
-    }
-    .cp-compliance-badge h4,
-    .cp-compliance-badge .fw-bold { margin: 0; font-weight: 700; font-size: 0.95rem; color: var(--cp-text); }
-    .cp-compliance-badge p { margin: 2px 0 0; font-size: 0.8rem; color: var(--cp-text-muted); }
-
-    .cp-license-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1px;
-        background: var(--cp-border);
-        border-radius: var(--cp-radius);
-        overflow: hidden;
-        margin-bottom: 24px;
-    }
-    .cp-license-cell {
-        background: var(--cp-surface);
-        padding: 18px 16px;
-        text-align: center;
-    }
-    .cp-license-cell .lbl { font-size: 0.7rem; font-weight: 600; color: var(--cp-text-light); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
-    .cp-license-cell .val { font-weight: 800; color: var(--cp-primary); font-size: 1.05rem; font-family: 'Outfit', sans-serif; }
-    .cp-license-cell .val.green { color: var(--cp-success); }
-
-    .cp-compliance-list { list-style: none; padding: 0; margin: 0; }
-    .cp-compliance-list li {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--cp-border);
-        font-size: 0.9rem;
-    }
-    .cp-compliance-list li:last-child { border-bottom: none; }
-    .cp-compliance-list .cl-label { font-weight: 500; color: var(--cp-text-muted); }
-    .cp-compliance-list .cl-value { font-weight: 700; color: var(--cp-primary); }
-    .cp-compliance-list .cl-value.success { color: var(--cp-success); }
-
-    /* ===== REVIEWS ===== */
-    .cp-rating-overview {
-        display: grid;
-        grid-template-columns: 180px 1fr;
-        gap: 28px;
-        align-items: center;
-        margin-bottom: 32px;
-        padding-bottom: 32px;
-        border-bottom: 1px solid var(--cp-border);
-    }
-    .cp-rating-big {
-        text-align: center;
-        padding: 24px 16px;
-        background: var(--cp-bg);
-        border-radius: var(--cp-radius-lg);
-        border: 1px solid var(--cp-border);
-    }
-    .cp-rating-big .num {
-        font-family: 'Outfit', sans-serif;
-        font-weight: 900; font-size: 3.2rem;
-        color: var(--cp-primary); line-height: 1;
-        margin-bottom: 6px;
-    }
-    .cp-rating-big .stars-display { color: #fbbf24; font-size: 0.95rem; margin-bottom: 4px; }
-    .cp-rating-big .sub { font-size: 0.75rem; color: var(--cp-text-light); font-weight: 600; }
-
-    .cp-rating-bars { display: flex; flex-direction: column; gap: 8px; }
-    .cp-bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
-    .cp-bar-label { width: 48px; font-weight: 600; color: var(--cp-text-muted); flex-shrink: 0; }
-    .cp-bar-track { flex: 1; height: 8px; background: #e5e7eb; border-radius: 50px; overflow: hidden; }
-    .cp-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 50px; transition: width 0.8s ease; }
-    .cp-bar-count { width: 24px; text-align: right; font-weight: 600; color: var(--cp-text-light); flex-shrink: 0; }
-
-    .cp-review-item {
-        padding: 24px 0;
-        border-bottom: 1px solid var(--cp-border);
-    }
-    .cp-review-item:last-child { border-bottom: none; }
-    .cp-review-avatar {
-        width: 42px; height: 42px;
-        background: #eef2ff;
-        color: var(--cp-primary);
-        border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-weight: 700; font-size: 1rem;
-        flex-shrink: 0;
-    }
-    .cp-review-name { font-weight: 700; color: var(--cp-text); font-size: 0.95rem; }
-    .cp-review-verified {
-        display: inline-flex; align-items: center; gap: 4px;
-        background: var(--cp-success-bg);
-        color: var(--cp-success);
-        font-size: 0.68rem; font-weight: 700;
-        padding: 3px 8px; border-radius: 4px;
-    }
-    .cp-review-date { font-size: 0.78rem; color: var(--cp-text-light); }
-    .cp-review-stars { color: #fbbf24; font-size: 0.85rem; }
-    .cp-review-title { font-weight: 700; color: var(--cp-primary); font-size: 0.92rem; margin: 10px 0 6px; }
-    .cp-review-text { color: var(--cp-text-muted); font-size: 0.88rem; line-height: 1.7; margin: 0; }
-
-    .cp-empty-reviews {
-        text-align: center;
-        padding: 48px 20px;
-        background: var(--cp-bg);
-        border-radius: var(--cp-radius-lg);
-        border: 1px dashed var(--cp-border);
-    }
-    .cp-empty-reviews i { font-size: 2.5rem; color: var(--cp-text-light); margin-bottom: 12px; }
-    .cp-empty-reviews p { color: var(--cp-text-muted); margin-bottom: 16px; }
-
-    /* ===== FAQ ACCORDION ===== */
-    .cp-faq-list { margin-top: 16px; }
-    .cp-faq-item {
-        border: 1px solid var(--cp-border);
-        border-radius: var(--cp-radius);
-        margin-bottom: 10px;
-        overflow: hidden;
-        background: var(--cp-surface);
-        transition: box-shadow 0.2s ease;
-    }
-    .cp-faq-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-    .cp-faq-question {
-        width: 100%;
-        background: none;
-        border: none;
-        padding: 16px 20px;
-        font-weight: 700;
-        font-size: 0.92rem;
-        color: var(--cp-text);
-        text-align: left;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        transition: background 0.2s ease;
-    }
-    .cp-faq-question:hover { background: var(--cp-bg); }
-    .cp-faq-question .faq-arrow {
-        transition: transform 0.3s ease;
-        color: var(--cp-text-light);
-        font-size: 0.8rem;
-    }
-    .cp-faq-item.open .cp-faq-question { background: var(--cp-accent-soft); color: var(--cp-accent); }
-    .cp-faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--cp-accent); }
-    .cp-faq-answer {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.35s ease, padding 0.35s ease;
-        padding: 0 20px;
-    }
-    .cp-faq-item.open .cp-faq-answer {
-        max-height: 300px;
-        padding: 0 20px 18px;
-    }
-    .cp-faq-answer p { color: var(--cp-text-muted); font-size: 0.88rem; line-height: 1.7; margin: 0; }
-
-    /* ===== SIDEBAR TRUST WIDGET ===== */
-    .cp-trust-sidebar {
-        position: sticky;
-        top: 90px;
-    }
-    .cp-trust-card {
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
-        border-radius: var(--cp-radius-lg);
-        padding: 28px 24px;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-    .cp-trust-card h4 { font-weight: 700; font-size: 0.95rem; color: var(--cp-text); margin: 10px 0 4px; }
-    .cp-trust-card p { font-size: 0.8rem; color: var(--cp-text-muted); margin: 0; }
-    .cp-trust-icon {
-        width: 50px; height: 50px;
-        background: var(--cp-success-bg);
-        border-radius: 14px;
-        display: inline-flex; align-items: center; justify-content: center;
-        color: var(--cp-success); font-size: 1.3rem;
-    }
-
-    .cp-contact-card {
-        background: var(--cp-surface);
-        border: 1px solid var(--cp-border);
-        border-radius: var(--cp-radius-lg);
-        padding: 24px;
-    }
-    .cp-contact-item {
-        display: flex; align-items: center; gap: 12px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--cp-border);
-        font-size: 0.88rem;
-        color: var(--cp-text);
-    }
-    .cp-contact-item:last-child { border-bottom: none; }
-    .cp-contact-item i {
-        width: 34px; height: 34px;
-        background: var(--cp-bg);
-        border-radius: 8px;
-        display: flex; align-items: center; justify-content: center;
-        color: var(--cp-accent); font-size: 0.85rem;
-        flex-shrink: 0;
-    }
-
-    /* Pulsating verification dot */
-    .cp-pulse {
-        width: 8px; height: 8px;
-        background: var(--cp-success);
-        border-radius: 50%;
-        display: inline-block;
-        margin-right: 6px;
-        animation: cpPulse 2s infinite;
-        vertical-align: middle;
-    }
-    @keyframes cpPulse {
-        0% { box-shadow: 0 0 0 0 rgba(5,150,105,0.5); }
-        70% { box-shadow: 0 0 0 8px rgba(5,150,105,0); }
-        100% { box-shadow: 0 0 0 0 rgba(5,150,105,0); }
-    }
-
-    /* ===== RESPONSIVENESS ===== */
-    @media (max-width: 991px) {
-        .cp-hero { padding: 36px 0 0; text-align: center; }
-        .cp-logo-wrap { margin: 0 auto 16px; }
-        .cp-hero-rating { justify-content: center; }
-        .cp-stats-row { grid-template-columns: repeat(2, 1fr); }
-        .cp-rating-overview { grid-template-columns: 1fr; }
-        .cp-trust-sidebar { position: static; margin-top: 40px; }
-        .cp-license-grid { grid-template-columns: 1fr; }
-        .cp-quote-inner { flex-direction: column; align-items: stretch; }
-        .cp-quote-fields { flex-direction: column; }
-        .cp-quote-label-area { text-align: center; }
-    }
-    @media (max-width: 575px) {
-        .cp-company-name { font-size: 1.5rem; }
-        .cp-stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .cp-stat-item { padding: 16px 10px; }
-        .cp-nav-tab { padding: 10px 14px; font-size: 0.78rem; }
-        .cp-section { margin-bottom: 40px; padding-bottom: 40px; }
-        .cp-section-title { font-size: 1.15rem; }
-    }
-
-    /* Fade animation */
-    @keyframes cpFadeUp {
-        from { opacity: 0; transform: translateY(16px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .cp-animate { animation: cpFadeUp 0.5s ease forwards; }
-</style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="{{ asset('css/pages/company_profile.css') }}?v=cp50" rel="stylesheet">
 @endsection
 
 @section('content')
-<!-- ============================== HERO ============================== -->
-<div class="cp-hero">
-    <div class="container">
-        <!-- Breadcrumbs -->
-        <div class="cp-breadcrumb">
-            <a href="{{ url('/') }}">Home</a>
-            <span class="separator">/</span>
-            <a href="{{ route('front.movers') }}">Movers</a>
-            <span class="separator">/</span>
-            <span class="current">{{ $company->name }}</span>
-        </div>
+@php
+    $heroRating = number_format($approvedReviews->avg('rating') ?: 0.0, 1);
+    $heroCount = $approvedReviews->count();
+    $fiveStarCount = $approvedReviews->where('rating', '>=', 4.5)->count();
+    $fourStarCount = $approvedReviews->where('rating', '>=', 3.5)->where('rating', '<', 4.5)->count();
+    $threeStarCount = $approvedReviews->where('rating', '>=', 2.5)->where('rating', '<', 3.5)->count();
+    $twoStarCount = $approvedReviews->where('rating', '>=', 1.5)->where('rating', '<', 2.5)->count();
+    $oneStarCount = $approvedReviews->where('rating', '<', 1.5)->count();
+    $totalApproved = max($heroCount, 1);
+    $fiveStarPercent = round(($fiveStarCount / $totalApproved) * 100);
+    $fourStarPercent = round(($fourStarCount / $totalApproved) * 100);
+    $threeStarPercent = round(($threeStarCount / $totalApproved) * 100);
+    $twoStarPercent = round(($twoStarCount / $totalApproved) * 100);
+    $oneStarPercent = round(($oneStarCount / $totalApproved) * 100);
+    $services = array_values(array_filter(array_map('trim', explode(',', $company->service_type ?: 'local,long_distance'))));
+    $serviceLabels = [
+        'local' => 'Local moving',
+        'long_distance' => 'Long-distance & interstate',
+        'commercial' => 'Commercial & office',
+        'packing' => 'Packing & crating',
+        'storage' => 'Storage',
+        'residential' => 'Residential moves',
+    ];
+    $cityStateStr = trim(($company->city ?: '') . (($company->state->name ?? false) ? ', ' . $company->state->name : ''));
+    $ratingLabel = $heroRating >= 4.5 ? 'Excellent' : ($heroRating >= 4.0 ? 'Very good' : ($heroRating >= 3.0 ? 'Average' : ($heroCount ? 'Mixed' : 'New')));
+    $initials = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $company->name) ?: 'MS', 0, 2));
+    $truckLabel = \Illuminate\Support\Str::upper(\Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $company->name), 14, ''));
+    $pitch = $company->description
+        ? \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($company->description))), 160)
+        : ('Moving services' . ($cityStateStr ? ' from ' . $cityStateStr : '') . ($company->dot_number ? ' · USDOT ' . $company->dot_number . ' on file' : '') . '.');
+    $serviceLine = collect($services)->map(fn ($s) => $serviceLabels[$s] ?? null)->filter()->take(3)->implode(', ');
+@endphp
 
-        <div class="row align-items-center g-4">
-            <div class="col-md-auto">
-                <div class="cp-logo-wrap">
-                    @if($company->logo_url)
-                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}">
-                    @else
-                        <div class="cp-logo-initials">{{ strtoupper(substr($company->name, 0, 2)) }}</div>
-                    @endif
-                </div>
-            </div>
+{{-- Company profile — hero + tabs + sidebar (MoveSmooth colors) --}}
+<div class="ms-cp" id="top">
 
-            <div class="col-md text-center text-md-start">
-                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-3 mb-1">
-                    <h1 class="cp-company-name">{{ $company->name }}</h1>
-                    <span class="cp-verified-tag"><i class="fas fa-shield-alt"></i> Verified</span>
-                </div>
-
-                @if(!$company->is_claimed)
-                    <div class="mb-2">
-                        <a href="{{ route('register.company', ['company' => $company->slug]) }}" class="cp-claim-btn">Claim Business?</a>
-                    </div>
+    <section class="ms-cp-hero">
+        <div class="container ms-cp-hero-inner">
+            <nav class="ms-cp-bc" aria-label="Breadcrumb">
+                <a href="{{ url('/') }}">Home</a>
+                <span>/</span>
+                <a href="{{ route('front.movers') }}">Movers</a>
+                @if($company->state->name ?? false)
+                    <span>/</span>
+                    <span>{{ $company->state->name }}</span>
                 @endif
+                <span>/</span>
+                <span>{{ $company->name }}</span>
+            </nav>
 
-                <p class="cp-hero-meta mb-0">
-                    <i class="fas fa-map-marker-alt"></i>
-                    {{ $displayFullAddress ?: 'Verified Address' }}
-                </p>
-
-                <div class="cp-hero-rating">
-                    @php
-                        $heroRating = number_format($company->reviews()->where('status', 'approved')->avg('rating') ?: 0.0, 1);
-                        $heroCount = $company->reviews()->where('status', 'approved')->count();
-                    @endphp
-                    <span class="score">{{ $heroRating }}</span>
-                    <span class="stars">
-                        @for($i = 1; $i <= 5; $i++)
-                            @if($heroRating >= $i)
-                                <i class="fas fa-star"></i>
-                            @elseif($heroRating >= ($i - 0.5))
-                                <i class="fas fa-star-half-alt"></i>
+            <div class="ms-cp-hgrid">
+                <div class="ms-cp-hero-copy">
+                    <div class="ms-cp-idr">
+                        <div class="ms-cp-mark {{ $company->logo_url ? 'has-img' : '' }}">
+                            @if($company->logo_url)
+                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }} logo">
                             @else
-                                <i class="far fa-star"></i>
+                                <span aria-hidden="true">{{ $initials }}</span>
                             @endif
-                        @endfor
-                    </span>
-                    <span class="count">({{ $heroCount }} {{ $heroCount === 1 ? 'review' : 'reviews' }})</span>
-                    @if($company->dot_number)
-                        <span class="count" style="border-left: 1px solid rgba(255,255,255,0.15); padding-left: 10px;">
-                            USDOT #: <strong>{{ $company->dot_number }}</strong>
-                        </span>
-                    @endif
-                </div>
-            </div>
+                        </div>
+                        <span class="ms-cp-vt"><i class="fas fa-check" aria-hidden="true"></i> Verified listing</span>
+                    </div>
 
-            <div class="col-md-auto text-center text-md-end">
-                <a href="{{ route('front.review.form', $company->slug) }}" class="cp-btn-review">
-                    <i class="fas fa-star"></i> Write a Review
-                </a>
+                    <h1 class="ms-cp-big">{{ $company->name }}</h1>
+                    <p class="ms-cp-pitch">{{ $pitch }}</p>
+
+                    <div class="ms-cp-cta">
+                        <a class="ms-cp-hb ms-cp-hb-p" href="{{ route('front.review.form', $company->slug) }}">
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            Write a review
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ms-cp-scene" aria-hidden="true">
+                    <svg viewBox="0 0 520 400" role="presentation">
+                        <circle cx="420" cy="110" r="74" fill="rgba(242,107,58,.16)"/>
+                        <circle cx="420" cy="110" r="44" fill="rgba(242,107,58,.22)"/>
+                        <g fill="rgba(255,255,255,.09)">
+                            <rect x="20" y="200" width="58" height="130"/><rect x="86" y="150" width="46" height="180"/>
+                            <rect x="140" y="215" width="64" height="115"/><rect x="300" y="170" width="52" height="160"/>
+                            <rect x="360" y="130" width="60" height="200"/><rect x="428" y="205" width="70" height="125"/>
+                        </g>
+                        <g fill="rgba(242,107,58,.55)">
+                            <rect x="98" y="170" width="6" height="8"/><rect x="114" y="190" width="6" height="8"/>
+                            <rect x="98" y="214" width="6" height="8"/><rect x="376" y="152" width="6" height="8"/>
+                            <rect x="398" y="176" width="6" height="8"/><rect x="376" y="200" width="6" height="8"/>
+                            <rect x="314" y="192" width="6" height="8"/><rect x="36" y="222" width="6" height="8"/>
+                        </g>
+                        <rect x="-40" y="330" width="600" height="52" fill="#0B1F38"/>
+                        <path d="M-40 356 H560" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="26 20"/>
+                        <g class="ms-cp-truck">
+                            <rect x="40" y="226" width="250" height="104" rx="8" fill="#ffffff"/>
+                            <rect x="40" y="300" width="250" height="12" fill="#F26B3A"/>
+                            <text x="165" y="272" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="22" fill="#0F2B4C">{{ e($truckLabel) }}</text>
+                            <text x="165" y="292" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="11" fill="#F26B3A" letter-spacing="2">MOVERS</text>
+                            <path d="M296 256 h58 l36 36 v38 h-94 z" fill="#F26B3A"/>
+                            <path d="M310 268 h32 l22 24 h-54 z" fill="#0F2B4C" opacity=".75"/>
+                            <rect x="384" y="306" width="10" height="8" rx="2" fill="#fff"/>
+                            <g fill="#0B1F38">
+                                <circle class="ms-cp-wh" cx="92" cy="334" r="18"/>
+                                <circle class="ms-cp-wh" cx="140" cy="334" r="18"/>
+                                <circle class="ms-cp-wh" cx="340" cy="334" r="18"/>
+                            </g>
+                            <g fill="#C5D0DB">
+                                <circle cx="92" cy="334" r="7"/><circle cx="140" cy="334" r="7"/><circle cx="340" cy="334" r="7"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- Section Tabs -->
-        <div class="cp-nav-tabs">
-            <a href="#reviews" class="cp-nav-tab active">Reviews ({{ $heroCount }})</a>
-            <a href="#overview" class="cp-nav-tab">Overview</a>
-            <a href="#services" class="cp-nav-tab">Services</a>
-            <a href="#compliance" class="cp-nav-tab">Safety & Licenses</a>
-            <a href="#faq" class="cp-nav-tab">FAQ</a>
+    {{-- Floating dock under hero --}}
+    <div class="ms-cp-dock-wrap">
+        <div class="container">
+            <div class="ms-cp-dock">
+                <div class="ms-cp-dock-score">
+                    <span class="ms-cp-dock-num">{{ $heroRating }}</span>
+                    <div class="ms-cp-dock-score-meta">
+                        <div class="ms-cp-stars" aria-hidden="true">
+                            @for($i = 1; $i <= 5; $i++)
+                                <i class="{{ $heroRating >= $i ? 'fas' : 'far' }} fa-star"></i>
+                            @endfor
+                        </div>
+                        <p>{{ $ratingLabel }} · <a href="#reviews">{{ $heroCount }} reviews</a></p>
+                    </div>
+                </div>
+                <ul class="ms-cp-dock-facts">
+                    <li>
+                        <i class="fas fa-id-card" aria-hidden="true"></i>
+                        <div>
+                            <b>{{ $company->dot_number ? 'USDOT ' . $company->dot_number : 'USDOT not listed' }}</b>
+                            <span>{{ $company->dot_number ? 'Registration on file' : 'Confirm with mover' }}</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <div>
+                            <b>{{ $displayFullAddress ?: ($cityStateStr ?: 'Address on file') }}</b>
+                            <span>
+                                @if($company->email)
+                                    <!--email_off--><a href="mailto:{{ $company->email }}">{{ $company->email }}</a><!--/email_off-->
+                                @else
+                                    Primary location
+                                @endif
+                            </span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-{{ $company->phone ? 'phone' : 'shield-alt' }}" aria-hidden="true"></i>
+                        <div>
+                            @if($company->phone)
+                                <b><a href="tel:{{ preg_replace('/\D+/', '', $company->phone) }}">{{ $company->phone }}</a></b>
+                                <span>Call this mover</span>
+                            @else
+                                <b>{{ ($company->dot_number || $company->mc_number) ? 'Licensed signals' : 'Verify licenses' }}</b>
+                                <span>{{ $company->mc_number ? 'MC ' . $company->mc_number : 'Ask for current authority' }}</span>
+                            @endif
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- ============================== HORIZONTAL QUOTE CALCULATOR ============================== -->
-<div class="cp-quote-strip">
     <div class="container">
-        <form action="{{ route('front.contact-mover', $company->slug) }}" method="GET" id="quote-form">
+        <div class="ms-cp-main">
+            <div class="ms-cp-content">
 
-            <!-- Step 1: Route Info with ZIP Autocomplete -->
-            <div class="cp-quote-inner" id="quote-step-1">
-                <div class="cp-quote-label-area">
-                    <h3><i class="fas fa-calculator" style="color: var(--cp-accent); margin-right: 6px;"></i> Get a Free Estimate</h3>
-                    <p>No-obligation quote from <strong>{{ $company->name }}</strong></p>
-                </div>
-                <div class="cp-quote-fields">
-                    <div class="cp-quote-field">
-                        <label>From ZIP</label>
-                        <div class="field-wrap">
-                            <i class="fas fa-map-marker-alt field-icon"></i>
-                            <input type="text" name="zip_from" id="q-zip-from" placeholder="e.g. 90210" required autocomplete="off" maxlength="5">
-                            <div class="zip-suggestions" id="sug-zip-from"></div>
+                <nav class="ms-cp-jump" aria-label="On this page">
+                    <span>Jump to</span>
+                    <a href="#reviews" class="cp-nav-tab active">Reviews</a>
+                    <a href="#licenses" class="cp-nav-tab">Licensing</a>
+                    <a href="#services" class="cp-nav-tab">Services</a>
+                    <a href="#overview" class="cp-nav-tab">Overview</a>
+                    <a href="#faq" class="cp-nav-tab">FAQ</a>
+                </nav>
+
+                <section class="ms-cp-block cp-section" id="reviews">
+                    <header class="ms-cp-block-head">
+                        <div class="ms-cp-block-title">
+                            <span class="ms-cp-num">01</span>
+                            <h2>Reviews</h2>
                         </div>
-                        <div class="zip-resolved" id="resolved-zip-from"></div>
-                    </div>
-                    <div class="cp-quote-field">
-                        <label>To ZIP</label>
-                        <div class="field-wrap">
-                            <i class="fas fa-flag-checkered field-icon"></i>
-                            <input type="text" name="zip_to" id="q-zip-to" placeholder="e.g. 10001" required autocomplete="off" maxlength="5">
-                            <div class="zip-suggestions" id="sug-zip-to"></div>
+                    </header>
+                    <div class="ms-cp-sum">
+                        <div>
+                            <b>{{ $heroRating }}</b>
+                            <span>out of 5 · {{ $ratingLabel }}</span>
                         </div>
-                        <div class="zip-resolved" id="resolved-zip-to"></div>
-                    </div>
-                </div>
-                <div class="cp-quote-submit">
-                    <button type="button" class="cp-btn-quote" id="btn-quote-next">
-                        Continue <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="cp-secure-note">
-                <i class="fas fa-lock"></i> Your information is secure & encrypted
-            </div>
-        </form>
-    </div>
-</div>
-
-
-
-<!-- ============================== BODY CONTENT ============================== -->
-<div class="cp-body">
-    <div class="container">
-        <div class="row g-5">
-            <!-- ===== LEFT MAIN COLUMN ===== -->
-            <div class="col-lg-8">
-
-                <!-- REVIEWS SECTION (First — right after calculator) -->
-                @php
-                    $fiveStarCount = $approvedReviews->where('rating', '>=', 4.5)->count();
-                    $fourStarCount = $approvedReviews->where('rating', '>=', 3.5)->where('rating', '<', 4.5)->count();
-                    $threeStarCount = $approvedReviews->where('rating', '>=', 2.5)->where('rating', '<', 3.5)->count();
-                    $twoStarCount = $approvedReviews->where('rating', '>=', 1.5)->where('rating', '<', 2.5)->count();
-                    $oneStarCount = $approvedReviews->where('rating', '<', 1.5)->count();
-                    $totalApproved = $approvedReviews->count() ?: 1;
-
-                    $fiveStarPercent = round(($fiveStarCount / $totalApproved) * 100);
-                    $fourStarPercent = round(($fourStarCount / $totalApproved) * 100);
-                    $threeStarPercent = round(($threeStarCount / $totalApproved) * 100);
-                    $twoStarPercent = round(($twoStarCount / $totalApproved) * 100);
-                    $oneStarPercent = round(($oneStarCount / $totalApproved) * 100);
-                @endphp
-                <div id="reviews" class="cp-section">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-                        <h2 class="cp-section-title mb-0"><i class="fas fa-star"></i> Customer Reviews</h2>
-                        <span style="background: var(--cp-primary); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 50px;">
-                            {{ $approvedReviews->count() }} Verified Reviews
-                        </span>
-                    </div>
-
-                    <div class="cp-rating-overview">
-                        <div class="cp-rating-big">
-                            <div class="num">{{ number_format($approvedReviews->avg('rating') ?: 0.0, 1) }}</div>
-                            <div class="stars-display">
-                                @php $ratingAvg = number_format($approvedReviews->avg('rating') ?: 0.0, 1); @endphp
-                                @for($i = 1; $i <= 5; $i++)
-                                    @if($ratingAvg >= $i)
-                                        <i class="fas fa-star"></i>
-                                    @elseif($ratingAvg >= ($i - 0.5))
-                                        <i class="fas fa-star-half-alt"></i>
-                                    @else
-                                        <i class="far fa-star"></i>
-                                    @endif
-                                @endfor
-                            </div>
-                            <div class="sub">Out of 5.0 Stars</div>
-                        </div>
-
-                        <div class="cp-rating-bars">
-                            <div class="cp-bar-row">
-                                <span class="cp-bar-label">5 Star</span>
-                                <div class="cp-bar-track"><div class="cp-bar-fill" style="width: {{ $fiveStarPercent }}%"></div></div>
-                                <span class="cp-bar-count">{{ $fiveStarCount }}</span>
-                            </div>
-                            <div class="cp-bar-row">
-                                <span class="cp-bar-label">4 Star</span>
-                                <div class="cp-bar-track"><div class="cp-bar-fill" style="width: {{ $fourStarPercent }}%"></div></div>
-                                <span class="cp-bar-count">{{ $fourStarCount }}</span>
-                            </div>
-                            <div class="cp-bar-row">
-                                <span class="cp-bar-label">3 Star</span>
-                                <div class="cp-bar-track"><div class="cp-bar-fill" style="width: {{ $threeStarPercent }}%"></div></div>
-                                <span class="cp-bar-count">{{ $threeStarCount }}</span>
-                            </div>
-                            <div class="cp-bar-row">
-                                <span class="cp-bar-label">2 Star</span>
-                                <div class="cp-bar-track"><div class="cp-bar-fill" style="width: {{ $twoStarPercent }}%"></div></div>
-                                <span class="cp-bar-count">{{ $twoStarCount }}</span>
-                            </div>
-                            <div class="cp-bar-row">
-                                <span class="cp-bar-label">1 Star</span>
-                                <div class="cp-bar-track"><div class="cp-bar-fill" style="width: {{ $oneStarPercent }}%"></div></div>
-                                <span class="cp-bar-count">{{ $oneStarCount }}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p style="font-size: 0.82rem; color: var(--cp-text-muted); margin-bottom: 24px;">
-                        <i class="fas fa-check-double" style="color: var(--cp-success); margin-right: 6px;"></i>
-                        <strong>100% Verified feedback:</strong> All reviews are collected from customers who completed relocations with this mover.
-                    </p>
-
-                    <div class="cp-reviews-list">
-                        @forelse($approvedReviews as $review)
-                            <div class="cp-review-item">
-                                <div class="d-flex gap-3 align-items-start">
-                                    <div class="cp-review-avatar">{{ strtoupper(substr($review->name ?: 'V', 0, 1)) }}</div>
-                                    <div class="flex-grow-1">
-                                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                            <span class="cp-review-name">{{ $review->name ?: 'Verified Customer' }}</span>
-                                            <span class="cp-review-verified"><i class="fas fa-check-circle"></i> Verified</span>
-                                        </div>
-                                        <div class="d-flex flex-wrap align-items-center gap-3">
-                                            <span class="cp-review-stars">
-                                                @for($i = 1; $i <= 5; $i++)
-                                                    @if($review->rating >= $i)
-                                                        <i class="fas fa-star"></i>
-                                                    @elseif($review->rating >= ($i - 0.5))
-                                                        <i class="fas fa-star-half-alt"></i>
-                                                    @else
-                                                        <i class="far fa-star" style="opacity: 0.3;"></i>
-                                                    @endif
-                                                @endfor
-                                            </span>
-                                            <span class="cp-review-date"><i class="fas fa-calendar-alt me-1"></i> {{ $review->created_at->format('M d, Y') }}</span>
-                                        </div>
-                                        <div class="cp-review-title">"{{ $review->title }}"</div>
-                                        <p class="cp-review-text">{{ $review->comment }}</p>
-                                    </div>
+                        <div class="ms-cp-bars">
+                            @foreach([5=>$fiveStarPercent,4=>$fourStarPercent,3=>$threeStarPercent,2=>$twoStarPercent,1=>$oneStarPercent] as $star=>$pct)
+                                @php
+                                    $cnt = match($star) {
+                                        5 => $fiveStarCount, 4 => $fourStarCount, 3 => $threeStarCount, 2 => $twoStarCount, default => $oneStarCount,
+                                    };
+                                @endphp
+                                <div>
+                                    <span>{{ $star }}★</span>
+                                    <i style="--w: {{ $pct }}%"></i>
+                                    <span>{{ $cnt }}</span>
                                 </div>
-                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    @php
+                        $moveSizeLabels = [
+                            'studio' => 'Studio',
+                            '1br' => '1 bedroom',
+                            '2br' => '2 bedroom',
+                            '3br' => '3 bedroom',
+                            '4br+' => '4+ bedroom',
+                            'office' => 'Office / commercial',
+                        ];
+                        $moveTypeLabels = [
+                            'local' => 'Local move',
+                            'interstate' => 'Long-distance',
+                            'commercial' => 'Commercial',
+                            'specialty' => 'Specialty',
+                        ];
+                    @endphp
+
+                    <div class="ms-cp-rv-list">
+                        @forelse($approvedReviews as $review)
+                            @php
+                                $rvName = $review->name ?: 'Verified customer';
+                                $rvInitials = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $rvName) ?: 'VC', 0, 2));
+                                $sizeKey = (string) ($review->move_size ?: '');
+                                $typeKey = (string) ($review->move_type ?: '');
+                                $sizeLabel = $moveSizeLabels[$sizeKey] ?? ($sizeKey !== '' ? $sizeKey : null);
+                                $typeLabel = $moveTypeLabels[$typeKey] ?? ($typeKey !== '' ? $typeKey : null);
+                                $from = trim(($review->pickup_city ?: '') . (($review->pickupState->name ?? false) ? ', ' . $review->pickupState->name : ''));
+                                $to = trim(($review->delivery_city ?: '') . (($review->deliveryState->name ?? false) ? ', ' . $review->deliveryState->name : ''));
+                                $routeLabel = ($from && $to) ? ($from . ' → ' . $to) : ($from ?: $to ?: null);
+                                $facts = array_values(array_filter([
+                                    $sizeLabel,
+                                    $typeLabel,
+                                    $routeLabel,
+                                    $review->move_date ? \Carbon\Carbon::parse($review->move_date)->format('M Y') : null,
+                                ]));
+                            @endphp
+                            <article class="ms-cp-rv">
+                                <div class="ms-cp-rv-av" aria-hidden="true">{{ $rvInitials }}</div>
+                                <div class="ms-cp-rv-main">
+                                    <div class="ms-cp-rv-meta">
+                                        <div class="ms-cp-rv-who">
+                                            <strong>{{ $rvName }}</strong>
+                                            @if($review->would_recommend)
+                                                <span class="ms-cp-rv-rec"><i class="fas fa-thumbs-up" aria-hidden="true"></i> Recommends</span>
+                                            @endif
+                                        </div>
+                                        <div class="ms-cp-rv-score" title="{{ number_format((float) $review->rating, 1) }} out of 5">
+                                            <b>{{ number_format((float) $review->rating, 1) }}</b>
+                                            <div class="ms-cp-stars" aria-hidden="true">
+                                                @for($i = 1; $i <= 5; $i++)
+                                                    <i class="{{ $review->rating >= $i ? 'fas' : 'far' }} fa-star"></i>
+                                                @endfor
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if($review->title)
+                                        <h3 class="ms-cp-rv-title">{{ $review->title }}</h3>
+                                    @endif
+                                    <p class="ms-cp-rv-text">{{ $review->comment }}</p>
+                                    @if(count($facts))
+                                        <p class="ms-cp-rv-facts">
+                                            @foreach($facts as $i => $fact)
+                                                @if($i > 0)<span class="ms-cp-rv-dot" aria-hidden="true">·</span>@endif
+                                                <span>{{ $fact }}</span>
+                                            @endforeach
+                                        </p>
+                                    @endif
+                                    <time class="ms-cp-rv-date" datetime="{{ $review->created_at->toDateString() }}">Reviewed {{ $review->created_at->format('M d, Y') }}</time>
+                                </div>
+                            </article>
                         @empty
-                            <div class="cp-empty-reviews">
-                                <i class="fas fa-comments d-block"></i>
-                                <p>No customer reviews have been published yet for {{ $company->name }}.</p>
-                                <a href="{{ route('front.review.form', $company->slug) }}" class="cp-btn-quote" style="font-size: 0.82rem; padding: 8px 20px;">Be the first to review!</a>
+                            <div class="ms-cp-empty">
+                                <p>No published reviews yet for {{ $company->name }}.</p>
                             </div>
                         @endforelse
                     </div>
-                </div>
 
-                <!-- OVERVIEW SECTION -->
-                <div id="overview" class="cp-section">
-                    <h2 class="cp-section-title"><i class="fas fa-building"></i> About {{ $company->name }}</h2>
-                    <div class="cp-section-subtitle">
-                        @if($company->description)
-                            {!! $company->description !!}
-                        @else
-                            @php
-                                $cityStateStr = $company->city . ', ' . ($company->state->name ?? '');
-                                $servicesArray = [];
-                                foreach(explode(',', $company->service_type ?: 'local,long_distance') as $srv) {
-                                    $srv = trim($srv);
-                                    if ($srv === 'local') $servicesArray[] = 'local moving';
-                                    elseif ($srv === 'long_distance') $servicesArray[] = 'long-distance shifting';
-                                    elseif ($srv === 'commercial') $servicesArray[] = 'office relocations';
-                                    elseif ($srv === 'packing') $servicesArray[] = 'professional packing';
-                                    elseif ($srv === 'storage') $servicesArray[] = 'climate-controlled storage';
-                                    elseif ($srv === 'residential') $servicesArray[] = 'household transfers';
-                                }
-                                $servicesStr = count($servicesArray) > 0 ? implode(', ', $servicesArray) : 'local and residential shifting';
-                                $overviewRating = number_format($company->reviews()->where('status', 'approved')->avg('rating') ?: 0.0, 1);
-                                $overviewReviewCount = $company->reviews()->where('status', 'approved')->count();
-                            @endphp
-                            <p><strong>{{ $company->name }}</strong> is a fully verified and licensed moving company offering premium relocation services in <strong>{{ $cityStateStr }}</strong> and surrounding regions. They are specialized in {{ $servicesStr }}, ensuring that residential and commercial cargo is packed, transported, and dispatched under strict safety standards.</p>
-
-                            @if($company->dot_number)
-                                <p>For absolute transport security and regulatory compliance, {{ $company->name }} is registered with the Federal Motor Carrier Safety Administration (FMCSA) under <strong>USDOT #: {{ $company->dot_number }}</strong>. This allows them to operate legally as an authorized carrier of household goods.</p>
-                            @endif
-
-                            @if($overviewReviewCount > 0)
-                                <p>They currently maintain an exceptional customer satisfaction rating of <strong>{{ $overviewRating }} out of 5.0 stars</strong> based on {{ $overviewReviewCount }} real customer reviews on our platform.</p>
-                            @else
-                                <p>As a verified partner of the Move Smooth network, {{ $company->name }} is fully locked under our customer satisfaction safety guarantee, providing transparent hourly estimates with no hidden fees.</p>
-                            @endif
-                        @endif
-                    </div>
-
-                    <!-- Quick Stats -->
-                    <div class="cp-stats-row">
-                        <div class="cp-stat-item">
-                            <div class="cp-stat-icon"><i class="fas fa-truck-moving"></i></div>
-                            <div class="cp-stat-label">Service Scope</div>
-                            <div class="cp-stat-value">Local & Interstate</div>
+                    <aside class="ms-cp-review-invite">
+                        <div class="ms-cp-review-invite-icon" aria-hidden="true">
+                            <i class="fas fa-comment-dots"></i>
                         </div>
-                        <div class="cp-stat-item">
-                            <div class="cp-stat-icon"><i class="fas fa-shield-alt"></i></div>
-                            <div class="cp-stat-label">Protection</div>
-                            <div class="cp-stat-value">Fully Insured</div>
+                        <div class="ms-cp-review-invite-copy">
+                            <strong>Been a customer?</strong>
+                            <p>Your review helps others choose with more confidence.</p>
                         </div>
-                        <div class="cp-stat-item">
-                            <div class="cp-stat-icon"><i class="fas fa-check-double" style="color: var(--cp-success);"></i></div>
-                            <div class="cp-stat-label">Status</div>
-                            <div class="cp-stat-value" style="color: var(--cp-success);"><span class="cp-pulse"></span> Active</div>
-                        </div>
-                        <div class="cp-stat-item">
-                            <div class="cp-stat-icon"><i class="fas fa-bolt" style="color: var(--cp-warning);"></i></div>
-                            <div class="cp-stat-label">Response</div>
-                            <div class="cp-stat-value">Under 15 Min</div>
-                        </div>
-                        <div class="cp-stat-item">
-                            <div class="cp-stat-icon"><i class="fas fa-users" style="color: var(--cp-primary);"></i></div>
-                            <div class="cp-stat-label">Crew</div>
-                            <div class="cp-stat-value">Professional</div>
-                        </div>
-                        <div class="cp-stat-item">
-                            <div class="cp-stat-icon"><i class="fas fa-lock" style="color: #6366f1;"></i></div>
-                            <div class="cp-stat-label">Transit</div>
-                            <div class="cp-stat-value">Tracked Goods</div>
-                        </div>
-                    </div>
-                </div>
+                        <a class="ms-cp-review-invite-btn" href="{{ route('front.review.form', $company->slug) }}">
+                            Write a review
+                        </a>
+                    </aside>
+                </section>
 
-                <!-- SERVICES SECTION -->
-                @php
-                    $services = explode(',', $company->service_type ?: 'local,long_distance');
-                @endphp
-                <div id="services" class="cp-section">
-                    <h2 class="cp-section-title"><i class="fas fa-box-open"></i> Moving Services Offered</h2>
-                    <p class="cp-section-subtitle">This verified professional offers the following selectable moving configurations.</p>
-                    <div class="cp-services-grid">
-                        @foreach($services as $srv)
-                            @php $srv = trim($srv); @endphp
-                            @if($srv === 'local')
-                                <div class="cp-service-item"><i class="fas fa-map-marker-alt"></i> Local Moving & Relocation</div>
-                            @elseif($srv === 'long_distance')
-                                <div class="cp-service-item"><i class="fas fa-route"></i> Long Distance & Interstate Moving</div>
-                            @elseif($srv === 'commercial')
-                                <div class="cp-service-item"><i class="fas fa-building"></i> Commercial & Office Moving</div>
-                            @elseif($srv === 'packing')
-                                <div class="cp-service-item"><i class="fas fa-box"></i> Packing & Crating Services</div>
-                            @elseif($srv === 'storage')
-                                <div class="cp-service-item"><i class="fas fa-warehouse"></i> Secured Storage Units</div>
-                            @elseif($srv === 'residential')
-                                <div class="cp-service-item"><i class="fas fa-home"></i> Residential Home Moving</div>
-                            @endif
-                        @endforeach
-                    </div>
-                </div>
-
-                <!-- SAFETY & COMPLIANCE SECTION -->
-                <div id="compliance" class="cp-section">
-                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-                        <div>
-                            <h2 class="cp-section-title"><i class="fas fa-shield-alt"></i> Safety & Regulatory Compliance</h2>
-                            <p class="cp-section-subtitle mb-0">Federal and state licensing credentials verified by FMCSA records.</p>
-                        </div>
-                        <span style="display: inline-flex; align-items: center; gap: 6px; background: var(--cp-success-bg); color: var(--cp-success); font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 50px; border: 1px solid rgba(5,150,105,0.15);">
-                            <span class="cp-pulse"></span> FMCSA Active
-                        </span>
-                    </div>
-
-                    <div class="cp-compliance-badge">
-                        <div class="cp-compliance-badge-icon"><i class="fas fa-shield-alt"></i></div>
-                        <div class="text-start">
-                            <div class="fw-bold" style="font-size: 1.05rem; color: var(--cp-primary); margin-bottom: 4px;">FMCSA Certification Seal</div>
-                            <p>This operator maintains an <strong>Active Status</strong> under federal carrier licensing protocols. Authorized to transport household goods across interstate corridors.</p>
-                        </div>
-                    </div>
-
-                    <div class="cp-license-grid">
-                        <div class="cp-license-cell">
-                            <div class="lbl">USDOT License</div>
-                            <div class="val">{{ $company->dot_number ?: 'Active/Pending' }}</div>
-                        </div>
-                        <div class="cp-license-cell">
-                            <div class="lbl">ICC MC Number</div>
-                            <div class="val">{{ $company->mc_number ?: 'N/A' }}</div>
-                        </div>
-                        <div class="cp-license-cell">
-                            <div class="lbl">Insurance Status</div>
-                            <div class="val green">Active Coverage</div>
-                        </div>
-                    </div>
-
-                    <ul class="cp-compliance-list">
-                        <li>
-                            <span class="cl-label">Carrier Status</span>
-                            <span class="cl-value success"><i class="fas fa-check-circle me-1"></i> Authorized to Operate</span>
-                        </li>
-                        <li>
-                            <span class="cl-label">State License Info</span>
-                            <span class="cl-value">{{ $company->license_number ?: 'Active (Standard)' }}</span>
-                        </li>
-                        <li>
-                            <span class="cl-label">Service Authorization</span>
-                            <span class="cl-value">Household Goods Carrier</span>
-                        </li>
-                        <li>
-                            <span class="cl-label">Operations</span>
-                            <span class="cl-value">Interstate & Local</span>
-                        </li>
-                    </ul>
-                </div>
-
-
-                <!-- FAQ SECTION -->
-                <div id="faq" class="cp-section">
-                    <h2 class="cp-section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
-                    <p class="cp-section-subtitle">Common questions about {{ $company->name }} moving services.</p>
-
-                    <div class="cp-faq-list">
-                        @foreach($profileFaqs as $faq)
-                        <div class="cp-faq-item {{ $loop->first ? 'open' : '' }}">
-                            <button class="cp-faq-question" type="button" onclick="toggleFaq(this)">
-                                <span>{{ $faq['q'] }}</span>
-                                <i class="fas fa-chevron-down faq-arrow"></i>
-                            </button>
-                            <div class="cp-faq-answer">
-                                <p>{{ $faq['a'] }}</p>
+                <section class="ms-cp-block cp-section ms-cp-v50-sec" id="licenses">
+                    <header class="ms-cp-v50-head">
+                        <div class="ms-cp-v50-title">
+                            <span class="ms-cp-v50-ico" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+                            <div>
+                                <span class="ms-cp-v50-kicker">Section 02</span>
+                                <h2>Licensing &amp; Credentials</h2>
                             </div>
                         </div>
+                        @if($company->dot_number || $company->mc_number)
+                            <span class="ms-cp-v50-pill is-verified">
+                                <i class="fas fa-circle-check" aria-hidden="true"></i> Registration on file
+                            </span>
+                        @endif
+                    </header>
+
+                    <p class="ms-cp-v50-sub">
+                        Public carrier signals for <strong>{{ $company->name }}</strong> — always confirm active operating authority and insurance certificates before booking.
+                    </p>
+
+                    <div class="ms-cp-v50-lic-grid">
+                        <div class="ms-cp-v50-lic-card {{ $company->dot_number ? 'is-active' : '' }}">
+                            <div class="ms-cp-v50-lic-top">
+                                <span class="ms-cp-v50-lic-lbl">USDOT Number</span>
+                                <i class="fas fa-id-card" aria-hidden="true"></i>
+                            </div>
+                            <strong class="ms-cp-v50-lic-val">{{ $company->dot_number ?: 'Not Listed' }}</strong>
+                            <span class="ms-cp-v50-status {{ $company->dot_number ? 'is-ok' : 'is-muted' }}">
+                                <i class="fas {{ $company->dot_number ? 'fa-circle-check' : 'fa-circle-minus' }}" aria-hidden="true"></i>
+                                {{ $company->dot_number ? 'On file' : 'Unverified' }}
+                            </span>
+                        </div>
+
+                        <div class="ms-cp-v50-lic-card {{ $company->mc_number ? 'is-active' : '' }}">
+                            <div class="ms-cp-v50-lic-top">
+                                <span class="ms-cp-v50-lic-lbl">MC Authority</span>
+                                <i class="fas fa-file-shield" aria-hidden="true"></i>
+                            </div>
+                            <strong class="ms-cp-v50-lic-val">{{ $company->mc_number ?: 'Not Listed' }}</strong>
+                            <span class="ms-cp-v50-status {{ $company->mc_number ? 'is-ok' : 'is-muted' }}">
+                                <i class="fas {{ $company->mc_number ? 'fa-circle-check' : 'fa-circle-minus' }}" aria-hidden="true"></i>
+                                {{ $company->mc_number ? 'On file' : 'Unverified' }}
+                            </span>
+                        </div>
+
+                        <div class="ms-cp-v50-lic-card {{ $company->license_number ? 'is-active' : '' }}">
+                            <div class="ms-cp-v50-lic-top">
+                                <span class="ms-cp-v50-lic-lbl">State License</span>
+                                <i class="fas fa-stamp" aria-hidden="true"></i>
+                            </div>
+                            <strong class="ms-cp-v50-lic-val">{{ $company->license_number ?: 'Not Listed' }}</strong>
+                            <span class="ms-cp-v50-status {{ $company->license_number ? 'is-ok' : 'is-muted' }}">
+                                <i class="fas {{ $company->license_number ? 'fa-circle-check' : 'fa-circle-minus' }}" aria-hidden="true"></i>
+                                {{ $company->license_number ? 'On file' : 'Unverified' }}
+                            </span>
+                        </div>
+
+                        <div class="ms-cp-v50-lic-card">
+                            <div class="ms-cp-v50-lic-top">
+                                <span class="ms-cp-v50-lic-lbl">Cargo Insurance</span>
+                                <i class="fas fa-umbrella" aria-hidden="true"></i>
+                            </div>
+                            <strong class="ms-cp-v50-lic-val">Ask Carrier</strong>
+                            <span class="ms-cp-v50-status is-warn">
+                                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                Confirm certificate
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                @php
+                    $serviceIcons = [
+                        'local' => 'fa-house-chimney',
+                        'long_distance' => 'fa-route',
+                        'commercial' => 'fa-building',
+                        'packing' => 'fa-box-open',
+                        'storage' => 'fa-warehouse',
+                        'residential' => 'fa-couch',
+                    ];
+                @endphp
+                <section class="ms-cp-block cp-section ms-cp-v50-sec" id="services">
+                    <header class="ms-cp-v50-head">
+                        <div class="ms-cp-v50-title">
+                            <span class="ms-cp-v50-ico" aria-hidden="true"><i class="fas fa-truck-fast"></i></span>
+                            <div>
+                                <span class="ms-cp-v50-kicker">Section 03</span>
+                                <h2>Moving Services</h2>
+                            </div>
+                        </div>
+                    </header>
+                    <p class="ms-cp-v50-sub">Relocation services listed by {{ $company->name }} for {{ $cityStateStr ?: 'their service area' }}.</p>
+
+                    <div class="ms-cp-v50-svc-grid">
+                        @forelse($services as $srv)
+                            @if(isset($serviceLabels[$srv]))
+                                <div class="ms-cp-v50-svc-card">
+                                    <span class="ms-cp-v50-svc-ico" aria-hidden="true">
+                                        <i class="fas {{ $serviceIcons[$srv] ?? 'fa-truck-moving' }}"></i>
+                                    </span>
+                                    <div class="ms-cp-v50-svc-copy">
+                                        <strong>{{ $serviceLabels[$srv] }}</strong>
+                                        <span>Available in {{ $cityStateStr ?: 'service area' }}</span>
+                                    </div>
+                                    <i class="fas fa-circle-check ms-cp-v50-svc-chk" aria-hidden="true"></i>
+                                </div>
+                            @endif
+                        @empty
+                            <div class="ms-cp-v50-svc-empty">
+                                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                <span>Contact {{ $company->name }} directly to confirm available moving services.</span>
+                            </div>
+                        @endforelse
+                    </div>
+                </section>
+
+                <section class="ms-cp-block cp-section ms-cp-v50-sec" id="overview">
+                    <header class="ms-cp-v50-head">
+                        <div class="ms-cp-v50-title">
+                            <span class="ms-cp-v50-ico" aria-hidden="true"><i class="fas fa-building"></i></span>
+                            <div>
+                                <span class="ms-cp-v50-kicker">Section 04</span>
+                                <h2>Company Overview</h2>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="ms-cp-v50-ov-card">
+                        <div class="ms-cp-v50-ov-top">
+                            <span class="ms-cp-v50-ov-lbl">About {{ $company->name }}</span>
+                            @if($cityStateStr)
+                                <span class="ms-cp-v50-ov-loc"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ $cityStateStr }}</span>
+                            @endif
+                        </div>
+
+                        <div class="ms-cp-v50-ov-body">
+                            @if($company->description)
+                                {!! $company->description !!}
+                            @else
+                                <p>{{ $company->name }} is listed on Move Smooth{{ $cityStateStr ? ' serving customers in ' . $cityStateStr : '' }}. Review their licensing credentials, service coverage, and customer feedback before requesting a binding estimate.</p>
+                            @endif
+                        </div>
+
+                        <div class="ms-cp-v50-ov-foot">
+                            <div>
+                                <small>Primary Area</small>
+                                <strong>{{ $cityStateStr ?: 'Regional Coverage' }}</strong>
+                            </div>
+                            <div>
+                                <small>Services Listed</small>
+                                <strong>{{ count($services) > 0 ? count($services) . ' Core Services' : 'Full Relocation' }}</strong>
+                            </div>
+                            <div>
+                                <small>Profile Status</small>
+                                <strong class="is-green"><i class="fas fa-circle-check" aria-hidden="true"></i> Active Listing</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ms-cp-block cp-section" id="faq">
+                    <header class="ms-cp-block-head">
+                        <div class="ms-cp-block-title">
+                            <span class="ms-cp-num">05</span>
+                            <h2>FAQ</h2>
+                        </div>
+                    </header>
+                    <div class="ms-cp-faq">
+                        @foreach($profileFaqs as $faq)
+                            <div class="cp-faq-item ms-cp-faq-item {{ $loop->first ? 'open' : '' }}">
+                                <button class="cp-faq-question ms-cp-faq-q" type="button" onclick="toggleFaq(this)">
+                                    <span class="ms-cp-faq-ix">Q{{ $loop->iteration }}</span>
+                                    <span class="ms-cp-faq-text">{{ $faq['q'] }}</span>
+                                    <i class="fas fa-plus" aria-hidden="true"></i>
+                                </button>
+                                <div class="cp-faq-answer ms-cp-faq-a">
+                                    <p>{{ $faq['a'] }}</p>
+                                </div>
+                            </div>
                         @endforeach
                     </div>
-                </div>
-
+                </section>
             </div>
 
-            <!-- ===== RIGHT SIDEBAR ===== -->
-            <div class="col-lg-4">
-                <div class="cp-trust-sidebar">
+            <aside class="ms-cp-side">
+                <div class="ms-cp-quote-slot" id="ms-cp-quote-slot">
+                    <div class="ms-cp-quote" id="ms-cp-quote">
+                        <div class="ms-cp-quote-head">
+                            <span class="ms-cp-quote-badge"><i class="fas fa-bolt" aria-hidden="true"></i> Instant Estimate</span>
+                            <h3>Request a free quote</h3>
+                            <p>Direct to <strong>{{ $company->name }}</strong></p>
+                        </div>
 
-                    <!-- Trust Card -->
-                    <div class="cp-trust-card">
-                        <div class="cp-trust-icon"><i class="fas fa-user-shield"></i></div>
-                        <div class="fw-bold" style="font-size: 1.05rem; color: var(--cp-primary); margin-bottom: 6px;">Move Smooth Quality Lock</div>
-                        <p>This operator is fully covered under our customer satisfaction safety guarantee.</p>
+                        <form class="ms-cp-quote-form" action="{{ route('front.contact-mover', $company->slug) }}" method="GET" id="quote-form">
+                            <div id="quote-step-1">
+                                <div class="ms-cp-quote-route">
+                                    <div class="ms-cp-quote-field">
+                                        <label for="q-zip-from">Moving from</label>
+                                        <div class="field-wrap">
+                                            <span class="ms-cp-pin ms-cp-pin-from" aria-hidden="true">A</span>
+                                            <input type="text" name="zip_from" id="q-zip-from" placeholder="Origin ZIP code" required autocomplete="off" maxlength="5" inputmode="numeric">
+                                            <div class="zip-suggestions" id="sug-zip-from"></div>
+                                        </div>
+                                        <div class="zip-resolved" id="resolved-zip-from"></div>
+                                    </div>
+
+                                    <div class="ms-cp-quote-field">
+                                        <label for="q-zip-to">Moving to</label>
+                                        <div class="field-wrap">
+                                            <span class="ms-cp-pin ms-cp-pin-to" aria-hidden="true">B</span>
+                                            <input type="text" name="zip_to" id="q-zip-to" placeholder="Destination ZIP code" required autocomplete="off" maxlength="5" inputmode="numeric">
+                                            <div class="zip-suggestions" id="sug-zip-to"></div>
+                                        </div>
+                                        <div class="zip-resolved" id="resolved-zip-to"></div>
+                                    </div>
+                                </div>
+
+                                <button class="ms-cp-quote-submit" type="button" id="btn-quote-next">
+                                    Get free estimate <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <p class="ms-cp-fine"><i class="fas fa-lock" aria-hidden="true"></i> Free &amp; no obligation. Details stay with this request.</p>
+                            </div>
+                        </form>
+
+                        <div class="ms-cp-quote-foot">
+                            @if($company->phone)
+                                <a class="ms-cp-quote-call" href="tel:{{ preg_replace('/\D+/', '', $company->phone) }}">
+                                    <i class="fas fa-phone" aria-hidden="true"></i>
+                                    <span>{{ $company->phone }}</span>
+                                </a>
+                            @endif
+                            <a class="ms-cp-quote-review" href="{{ route('front.review.form', $company->slug) }}">
+                                <i class="fas fa-star" aria-hidden="true"></i> Write a review
+                            </a>
+                        </div>
                     </div>
-
-                    <!-- Contact Card -->
-                    <div class="cp-contact-card">
-                        <h3 style="font-weight: 700; font-size: 0.95rem; color: var(--cp-primary); margin-bottom: 12px;">
-                            <i class="fas fa-address-card" style="color: var(--cp-accent); margin-right: 6px;"></i> Company Details
-                        </h3>
-                        <div class="cp-contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>{{ $displayFullAddress ?: (($company->city ?: '') . ($company->state->name ? ', ' . $company->state->name : '')) }}</span>
-                        </div>
-                        @if($company->phone)
-                        <div class="cp-contact-item">
-                            <i class="fas fa-phone-alt"></i>
-                            <span>{{ $company->phone }}</span>
-                        </div>
-                        @endif
-                        @if($company->dot_number)
-                        <div class="cp-contact-item">
-                            <i class="fas fa-id-card"></i>
-                            <span>USDOT: {{ $company->dot_number }}</span>
-                        </div>
-                        @endif
-                        @if($company->mc_number)
-                        <div class="cp-contact-item">
-                            <i class="fas fa-file-alt"></i>
-                            <span>MC: {{ $company->mc_number }}</span>
-                        </div>
-                        @endif
-                        <div class="cp-contact-item" style="border-bottom: none;">
-                            <i class="fas fa-check-circle" style="color: var(--cp-success) !important; background: var(--cp-success-bg);"></i>
-                            <span><span class="cp-pulse"></span> <strong style="color: var(--cp-success);">Verified Active</strong></span>
-                        </div>
-                    </div>
-
                 </div>
-            </div>
+            </aside>
         </div>
     </div>
-</div>
 
+    <div class="ms-cp-mob">
+        @if($company->phone)
+            <a class="ms-cp-btn-o" href="tel:{{ preg_replace('/\D+/', '', $company->phone) }}">Call</a>
+        @endif
+        <a class="ms-cp-btn" href="#ms-cp-quote">Free estimate</a>
+    </div>
+
+</div>
 <!-- ============================== SCRIPTS ============================== -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -1468,6 +852,59 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    /* ==========================================================
+       1b. QUOTE STICKY (JS — CSS sticky broken by overflow-x)
+       Stays visible through FAQ; only releases after column ends.
+       ========================================================== */
+    const quoteEl = document.getElementById('ms-cp-quote');
+    const quoteSlot = document.getElementById('ms-cp-quote-slot');
+    const quoteTopGap = 104;
+
+    function clearQuoteSticky() {
+        if (!quoteEl || !quoteSlot) return;
+        quoteEl.classList.remove('is-fixed');
+        quoteEl.style.left = '';
+        quoteEl.style.width = '';
+        quoteEl.style.top = '';
+    }
+
+    function syncQuoteSticky() {
+        if (!quoteEl || !quoteSlot) return;
+
+        if (window.innerWidth <= 980) {
+            clearQuoteSticky();
+            return;
+        }
+
+        const quoteH = quoteEl.offsetHeight;
+        const slotRect = quoteSlot.getBoundingClientRect();
+        const maxTop = slotRect.bottom - quoteH - 16;
+
+        // Still above stick point
+        if (slotRect.top > quoteTopGap) {
+            clearQuoteSticky();
+            return;
+        }
+
+        // Column fully past viewport
+        if (slotRect.bottom <= 0 || maxTop + quoteH <= 0) {
+            clearQuoteSticky();
+            return;
+        }
+
+        // Stick under header, then ride up with column end (keeps form on FAQ)
+        const top = Math.min(quoteTopGap, maxTop);
+
+        quoteEl.classList.add('is-fixed');
+        quoteEl.style.width = quoteSlot.offsetWidth + 'px';
+        quoteEl.style.left = slotRect.left + 'px';
+        quoteEl.style.top = top + 'px';
+    }
+
+    window.addEventListener('scroll', syncQuoteSticky, { passive: true });
+    window.addEventListener('resize', syncQuoteSticky);
+    syncQuoteSticky();
 
     /* ==========================================================
        2. ZIP CODE AUTOCOMPLETE WITH SUGGESTIONS

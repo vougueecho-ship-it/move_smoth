@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Best Residential Moving Companies | Home & Apartment')
-@section('meta_description', 'Compare the best residential moving companies and home relocators. Get free quotes for stress-free house, condo, and apartment moving.')
+@section('title', 'Best Residential Movers 2026 | Home & Apartment')
+@section('meta_description', 'Compare the best residential moving companies for homes, condos, and apartments. Verified reviews and free quotes from trusted household movers.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -150,8 +150,8 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Residential Moving</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Compare the Best Residential Moving Companies</h1>
-        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare customer reviews, ratings, and free moving estimates from the best household and residential movers near you.</p>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Residential Movers for Homes & Apartments</h1>
+        <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare the best residential moving companies on reviews, ratings, and free estimates for house, condo, and apartment moves.</p>
     </div>
 </section>
 

@@ -32,7 +32,14 @@ class SiteController extends Controller
             ->get();
 
         $featuredCompanies = Company::where('is_active', true)
-            ->with(['reviews', 'state'])
+            ->with([
+                'state',
+                'reviews' => fn($q) => $q->where('status', 'approved')
+                    ->whereNotNull('review')
+                    ->where('review', '!=', '')
+                    ->latest()
+                    ->limit(1),
+            ])
             ->withAvg('reviews', 'rating')
             ->withCount('reviews')
             ->orderByDesc('created_at')
@@ -46,23 +53,60 @@ class SiteController extends Controller
 
     public function movers(Request $request)
     {
-        $q = trim((string)$request->get('q')) ?: null;
         $companies = Company::where('is_active', true)
             ->with(['state'])
-            ->withAvg('reviews','rating')
+            ->withAvg('reviews', 'rating')
             ->withCount('reviews')
-            ->when($q, function($query) use ($q) {
-                $query->where(function($qq) use ($q) {
-                    $qq->where('name','LIKE',"%$q%")
-                       ->orWhere('city','LIKE',"%$q%")
-                       ->orWhereHas('state', fn($s) => $s->where('name','LIKE',"%$q%")->orWhere('code','LIKE',"%$q%"));
-                });
-            })
             ->orderBy('name')
-            ->paginate(12)
-            ->appends($request->query());
+            ->get();
 
-        return view('pages.movers', compact('companies','q'));
+        $moversJson = $companies->map(function ($c) {
+            $services = array_values(array_filter(array_map('trim', explode(',', (string) ($c->service_type ?: '')))));
+            $labelMap = [
+                'local' => 'Local',
+                'long_distance' => 'Long distance',
+                'interstate' => 'Long distance',
+                'commercial' => 'Commercial',
+                'packing' => 'Packing',
+                'storage' => 'Storage',
+                'residential' => 'Residential',
+                'auto' => 'Auto shipping',
+            ];
+            $tags = array_values(array_unique(array_map(
+                fn ($s) => $labelMap[strtolower($s)] ?? ucfirst(str_replace('_', ' ', $s)),
+                $services
+            )));
+            if (empty($tags)) {
+                $tags = ['Local', 'Long distance'];
+            }
+
+            $city = trim((string) ($c->city_name ?? $c->city ?? ''));
+            $stateCode = strtoupper((string) ($c->state->code ?? ''));
+            // Strip trailing state code from demo city names like "Metro City CA"
+            if ($stateCode !== '' && preg_match('/\s+' . preg_quote($stateCode, '/') . '$/i', $city)) {
+                $city = trim(preg_replace('/\s+' . preg_quote($stateCode, '/') . '$/i', '', $city));
+            }
+
+            return [
+                'n' => $c->name,
+                'slug' => $c->slug,
+                'c' => $city !== '' ? $city : 'USA',
+                's' => $stateCode,
+                'sn' => $c->state->name ?? '',
+                'r' => round((float) ($c->reviews_avg_rating ?? 0), 1),
+                'v' => (int) ($c->reviews_count ?? 0),
+                'ver' => true,
+                'u' => $c->dot_number ?: null,
+                't' => $tags,
+                'logo' => $c->logo ? asset('storage/' . $c->logo) : null,
+                'profile' => route('front.company.profile', $c->slug),
+            ];
+        })->values();
+
+        return view('pages.movers', [
+            'moversJson' => $moversJson,
+            'moversTotal' => $moversJson->count(),
+        ]);
     }
 
     public function moversDirectory()
@@ -260,6 +304,24 @@ class SiteController extends Controller
             return redirect()->route('front.state.movers', strtolower($stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name)), 301);
         }
 
+        $cityName = $cityModel->name;
+        $stateName = $stateModel->name;
+
+        $stateCompaniesQuery = Company::where('state_id', $stateModel->id)
+            ->where('is_active', true)
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating');
+
+        $cityMatchedQuery = (clone $stateCompaniesQuery)->where(function ($q) use ($cityName) {
+            $q->where('city', $cityName)
+                ->orWhere('city', 'like', $cityName . ' %')
+                ->orWhere('city', 'like', $cityName . ',%');
+            if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'city_name')) {
+                $q->orWhere('city_name', $cityName)
+                    ->orWhere('city_name', 'like', $cityName . '%');
+            }
+        });
+
         $topMovers = collect();
         if (\Illuminate\Support\Facades\Schema::hasTable('top_movers')) {
             $topMoversList = \App\Models\TopMover::whereHas('cities', function($q) use ($cityModel) {
@@ -275,6 +337,27 @@ class SiteController extends Controller
                 $comp->mover_heading_3 = $tm->heading_3;
                 $comp->mover_badge = $tm->badge;
                 $comp->is_custom_mover = true;
+                return $comp;
+            });
+        }
+
+        if ($topMovers->isEmpty()) {
+            $fallbackTop = (clone $cityMatchedQuery)
+                ->orderByDesc('reviews_avg_rating')
+                ->take(3)
+                ->get();
+            if ($fallbackTop->isEmpty()) {
+                $fallbackTop = (clone $stateCompaniesQuery)
+                    ->orderByDesc('reviews_avg_rating')
+                    ->take(3)
+                    ->get();
+            }
+            $topMovers = $fallbackTop->map(function ($comp) {
+                $comp->mover_heading_1 = null;
+                $comp->mover_heading_2 = null;
+                $comp->mover_heading_3 = null;
+                $comp->mover_badge = null;
+                $comp->is_custom_mover = false;
                 return $comp;
             });
         }
@@ -295,14 +378,31 @@ class SiteController extends Controller
             });
         }
 
-        $companies = Company::where('state_id', $stateModel->id)
-            ->where('is_active', true)
-            ->withCount('reviews')
-            ->withAvg('reviews', 'rating')
-            ->paginate(10);
+        if ($bottomMovers->isEmpty()) {
+            $excludeIds = $topMovers->pluck('id')->filter()->all();
+            $fallbackBottom = (clone $cityMatchedQuery)
+                ->when(!empty($excludeIds), fn($q) => $q->whereNotIn('id', $excludeIds))
+                ->orderByDesc('reviews_avg_rating')
+                ->take(5)
+                ->get();
+            if ($fallbackBottom->isEmpty()) {
+                $fallbackBottom = (clone $stateCompaniesQuery)
+                    ->when(!empty($excludeIds), fn($q) => $q->whereNotIn('id', $excludeIds))
+                    ->orderByDesc('reviews_avg_rating')
+                    ->take(5)
+                    ->get();
+            }
+            $bottomMovers = $fallbackBottom->map(function ($comp) {
+                $comp->mover_content = null;
+                $comp->is_custom_mover = false;
+                return $comp;
+            });
+        }
 
-        $cityName = $cityModel->name;
-        $stateName = $stateModel->name;
+        $companies = (clone $cityMatchedQuery)->orderByDesc('reviews_avg_rating')->paginate(10);
+        if ($companies->total() === 0) {
+            $companies = (clone $stateCompaniesQuery)->orderByDesc('reviews_avg_rating')->paginate(10);
+        }
 
         return view('pages.city_movers', compact('stateModel', 'cityModel', 'companies', 'cityName', 'stateName', 'topMovers', 'bottomMovers'));
     }
@@ -505,33 +605,65 @@ class SiteController extends Controller
 
     public function zipSuggestions(Request $request)
     {
-        $q = trim((string)$request->get('q'));
+        $q = trim((string) $request->get('q'));
         if (strlen($q) < 2) {
             return response()->json([]);
         }
 
-        $cities = City::with('state')
-            ->where(function($query) use ($q) {
-                if (is_numeric($q)) {
-                    $query->where('zip_code', 'LIKE', "$q%");
-                } else {
-                    $query->where('name', 'LIKE', "%$q%")
-                          ->orWhereHas('state', function($sQuery) use ($q) {
-                              $sQuery->where('code', 'LIKE', "$q%")
-                                     ->orWhere('name', 'LIKE', "%$q%");
-                          });
-                }
-            })
-            ->limit(10)
-            ->get();
+        $numeric = (bool) preg_match('/^\d+$/', $q);
 
-        $suggestions = $cities->map(function($city) {
+        $build = function (callable $where) use ($q, $numeric) {
+            return City::with('state')
+                ->where($where)
+                ->when($numeric, function ($query) use ($q) {
+                    $query->orderByRaw('CASE WHEN zip_code LIKE ? THEN 0 ELSE 1 END', [$q . '%'])
+                        ->orderBy('zip_code');
+                }, function ($query) {
+                    $query->orderBy('name')->orderBy('zip_code');
+                })
+                ->limit(10)
+                ->get();
+        };
+
+        if ($numeric) {
+            $cities = $build(function ($query) use ($q) {
+                $query->where('zip_code', 'LIKE', $q . '%');
+            });
+
+            // If "7809" has no exact prefix yet, still show nearby 780xx results
+            if ($cities->isEmpty() && strlen($q) >= 3) {
+                $prefix = substr($q, 0, 3);
+                $cities = $build(function ($query) use ($prefix) {
+                    $query->where('zip_code', 'LIKE', $prefix . '%');
+                });
+            }
+        } else {
+            $cities = $build(function ($query) use ($q) {
+                $query->where(function ($inner) use ($q) {
+                    $inner->where('name', 'LIKE', $q . '%')
+                        ->orWhere('name', 'LIKE', '%' . $q . '%')
+                        ->orWhere('zip_code', 'LIKE', $q . '%')
+                        ->orWhereHas('state', function ($sQuery) use ($q) {
+                            $sQuery->where('code', 'LIKE', $q . '%')
+                                ->orWhere('name', 'LIKE', $q . '%');
+                        });
+                });
+            });
+        }
+
+        $suggestions = $cities->map(function ($city) {
+            $zip = preg_replace('/\D/', '', (string) $city->zip_code);
+            if ($zip !== '' && strlen($zip) < 5) {
+                $zip = str_pad($zip, 5, '0', STR_PAD_LEFT);
+            }
             return [
-                'zip_code' => $city->zip_code,
+                'zip_code' => $zip,
                 'city' => $city->name,
-                'state' => $city->state->code ?? ''
+                'state' => $city->state->code ?? '',
+                'latitude' => $city->latitude !== null && $city->latitude !== '' ? (float) $city->latitude : null,
+                'longitude' => $city->longitude !== null && $city->longitude !== '' ? (float) $city->longitude : null,
             ];
-        });
+        })->values();
 
         return response()->json($suggestions);
     }
@@ -575,7 +707,25 @@ class SiteController extends Controller
             ], 301);
         }
 
-        $relatedBlogs = Blog::with('category')->where('id','!=', $blog->id)->where('category_id', $blog->category_id)->where('status','published')->take(3)->get();
+        $relatedBlogs = Blog::with('category')
+            ->where('id', '!=', $blog->id)
+            ->where('category_id', $blog->category_id)
+            ->where('status', 'published')
+            ->latest()
+            ->take(3)
+            ->get();
+
+        if ($relatedBlogs->count() < 3) {
+            $excludeIds = $relatedBlogs->pluck('id')->push($blog->id)->all();
+            $moreBlogs = Blog::with('category')
+                ->whereNotIn('id', $excludeIds)
+                ->where('status', 'published')
+                ->latest()
+                ->take(3 - $relatedBlogs->count())
+                ->get();
+            $relatedBlogs = $relatedBlogs->concat($moreBlogs);
+        }
+
         return view('pages.blog_detail', compact('blog','relatedBlogs'));
     }
 
@@ -608,7 +758,12 @@ class SiteController extends Controller
             }
             abort(404);
         }
-        return view('pages.review_form', compact('company'));
+        $approvedQuery = $company->reviews()->where('status', 'approved');
+        $reviewCount = (clone $approvedQuery)->count();
+        $avgRating = number_format((clone $approvedQuery)->avg('rating') ?: 0, 1);
+        $recentReviews = (clone $approvedQuery)->latest()->take(5)->get();
+
+        return view('pages.review_form', compact('company', 'recentReviews', 'avgRating', 'reviewCount'));
     }
 
     public function reviewStore(Request $request, $slug)
@@ -633,6 +788,9 @@ class SiteController extends Controller
             'comment' => 'required|string|min:10',
             'move_date' => 'nullable|date',
             'move_type' => 'nullable|string|in:local,interstate,commercial,specialty',
+            'move_size' => 'nullable|string|max:100',
+            'pickup_city' => 'nullable|string|max:100',
+            'delivery_city' => 'nullable|string|max:100',
             'would_recommend' => 'required|boolean'
         ]);
 
@@ -683,71 +841,66 @@ class SiteController extends Controller
         return view('pages.compare_movers', compact('companies'));
     }
 
-    public function serviceLocal()
+    private function renderServicePage(string $serviceKey)
     {
-        $companies = Company::where('is_active', true)
+        $allServices = config('service_pages', []);
+        abort_unless(isset($allServices[$serviceKey]), 404);
+
+        $service = $allServices[$serviceKey];
+        $keyword = strtolower(trim((string) ($service['service_match'] ?? '')));
+
+        $baseQuery = Company::where('is_active', true)
             ->with(['state'])
             ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->orderBy('name')
-            ->paginate(10);
-        return view('pages.services.local-moving', compact('companies'));
+            ->withCount('reviews');
+
+        // Prefer companies tagged for this service page; if none are tagged yet, show all active DB companies.
+        $filteredQuery = clone $baseQuery;
+        if ($keyword !== '') {
+            $filteredQuery->whereRaw(
+                "FIND_IN_SET(?, REPLACE(LOWER(COALESCE(service_type, '')), ' ', '')) > 0",
+                [$keyword]
+            );
+        }
+
+        $hasTaggedMatches = (clone $filteredQuery)->exists();
+        $query = $hasTaggedMatches ? $filteredQuery : $baseQuery;
+
+        $hasFeaturedCol = \Illuminate\Support\Facades\Schema::hasColumn('companies', 'is_featured');
+
+        $orderedQuery = (clone $query)
+            ->when($hasFeaturedCol, fn($q) => $q->orderByDesc('is_featured'))
+            ->orderByDesc('reviews_avg_rating')
+            ->orderByDesc('reviews_count')
+            ->orderBy('name');
+
+        if ($hasFeaturedCol) {
+            $featuredPicks = (clone $query)
+                ->where('is_featured', true)
+                ->orderByDesc('reviews_avg_rating')
+                ->orderByDesc('reviews_count')
+                ->orderBy('name')
+                ->take(3)
+                ->get();
+
+            $topPicks = $featuredPicks->isNotEmpty()
+                ? $featuredPicks
+                : (clone $orderedQuery)->take(3)->get();
+        } else {
+            $topPicks = (clone $orderedQuery)->take(3)->get();
+        }
+
+        $companies = $orderedQuery->paginate(10);
+
+        return view('pages.services.show', compact('service', 'companies', 'topPicks', 'allServices', 'serviceKey'));
     }
 
-    public function serviceLongDistance()
-    {
-        $companies = Company::where('is_active', true)
-            ->with(['state'])
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->orderBy('name')
-            ->paginate(10);
-        return view('pages.services.long-distance-moving', compact('companies'));
-    }
-
-    public function serviceCommercial()
-    {
-        $companies = Company::where('is_active', true)
-            ->with(['state'])
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->orderBy('name')
-            ->paginate(10);
-        return view('pages.services.commercial-moving', compact('companies'));
-    }
-
-    public function servicePacking()
-    {
-        $companies = Company::where('is_active', true)
-            ->with(['state'])
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->orderBy('name')
-            ->paginate(10);
-        return view('pages.services.packing-services', compact('companies'));
-    }
-
-    public function serviceStorage()
-    {
-        $companies = Company::where('is_active', true)
-            ->with(['state'])
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->orderBy('name')
-            ->paginate(10);
-        return view('pages.services.storage-units', compact('companies'));
-    }
-
-    public function serviceResidential()
-    {
-        $companies = Company::where('is_active', true)
-            ->with(['state'])
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->orderBy('name')
-            ->paginate(10);
-        return view('pages.services.residential-moving', compact('companies'));
-    }
+    public function serviceLocal()        { return $this->renderServicePage('local'); }
+    public function serviceLongDistance() { return $this->renderServicePage('long_distance'); }
+    public function serviceCommercial()   { return $this->renderServicePage('commercial'); }
+    public function servicePacking()      { return $this->renderServicePage('packing'); }
+    public function serviceStorage()      { return $this->renderServicePage('storage'); }
+    public function serviceResidential()  { return $this->renderServicePage('residential'); }
     public function cookies() { return view('pages.cookies'); }
     public function disclaimer() { return view('pages.disclaimer'); }
 
@@ -1041,7 +1194,11 @@ Always respond in English only.";
 
     public function contactMover($slug)
     {
-        $company = \App\Models\Company::where('slug', $slug)->firstOrFail();
+        $company = \App\Models\Company::where('slug', $slug)
+            ->with(['state'])
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
+            ->firstOrFail();
         return view('pages.contact_mover', compact('company'));
     }
 

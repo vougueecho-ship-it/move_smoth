@@ -9,18 +9,8 @@
     "@@context": "https://schema.org",
     "@@type": "BreadcrumbList",
     "itemListElement": [
-        {
-            "@@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "{{ url('/') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 2,
-            "name": "Contact Us",
-            "item": "{{ url()->current() }}"
-        }
+        {"@@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url('/') }}"},
+        {"@@type": "ListItem", "position": 2, "name": "Contact Us", "item": "{{ url()->current() }}"}
     ]
 }
 </script>
@@ -44,143 +34,224 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/contact.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/pages/contact.css') }}?v=contact6" rel="stylesheet">
 @endsection
 
 @section('content')
-<!-- Hero Section -->
-<section class="contact-hero">
+<div class="ms-cu">
     <div class="container">
-        <h1 class="display-3 fw-800 mb-3 text-white animate__animated animate__fadeInDown">Contact Move Smooth</h1>
-        <p class="lead opacity-75 animate__animated animate__fadeInUp">Get a free moving consultation, resolve support queries, and connect with licensed movers.</p>
-    </div>
-</section>
 
-<!-- Contact Form and Information Grid -->
-<div class="container mb-5">
-    <div class="contact-card-wrapper">
-        <div class="row g-5">
-            <!-- Left Column: Contact Details & Info -->
-            <div class="col-lg-5">
-                <span class="badge bg-accent-light text-accent px-3 py-2 rounded-pill mb-3 fw-bold"><i class="fas fa-headset me-1"></i> Reach Out Anytime</span>
-                <h2 class="fw-800 text-primary mb-4">Let's Discuss Your Relocation</h2>
-                <p class="text-muted lh-lg mb-5">Ready to <strong>get moving quote</strong> details or need a professional <strong>moving consultation</strong>? Our team is available 24/7 to connect you with the most reliable local and interstate movers nationwide.</p>
+        <nav class="ms-cu-bc" aria-label="Breadcrumb">
+            <a href="{{ route('front.home') }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span class="is-active">Contact us</span>
+        </nav>
 
-                <!-- Phone -->
-                <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
-                    <div class="contact-info-text">
-                        <h5>Phone Number</h5>
-                        <a href="tel:+14065059198" class="fw-bold hover-primary">+1 (406) 505-9198</a>
-                    </div>
-                </div>
+        {{-- Intro + form shell --}}
+        <div class="ms-cu-shell">
+            <div class="ms-cu-intro">
+                <p class="ms-cu-kicker">Get in touch</p>
+                <h1>Contact Us</h1>
+                <p class="ms-cu-lead">Whether you need help comparing movers, clarifying costs, or fixing a listing issue — reach out and we’ll point you in the right direction.</p>
 
-                <!-- Email -->
-                <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                    <div class="contact-info-text">
-                        <h5>Email Address</h5>
-                        <!--email_off-->
-                        <a href="mailto:contact@movesmooth.com" class="fw-bold hover-primary">contact@movesmooth.com</a>
-                        <!--/email_off-->
-                    </div>
-                </div>
-
-                <!-- Address -->
-                <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div class="contact-info-text">
-                        <h5>Office Headquarters</h5>
-                        <p class="fw-semibold">5900 Balcones Drive STE 100, Austin, TX 78731</p>
-                    </div>
-                </div>
-
-                <!-- Business Hours -->
-                <div class="contact-info-item">
-                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
-                    <div class="contact-info-text">
-                        <h5>Business Hours</h5>
-                        <p class="small mb-1"><strong>Monday - Friday:</strong> 8:00 AM - 7:00 PM</p>
-                        <p class="small mb-1"><strong>Saturday:</strong> 9:00 AM - 5:00 PM</p>
-                        <p class="small"><strong>Sunday:</strong> Closed (Support Active)</p>
-                    </div>
-                </div>
-
-                <!-- Service Areas -->
-                <div class="contact-info-item mb-0">
-                    <div class="contact-icon"><i class="fas fa-globe"></i></div>
-                    <div class="contact-info-text">
-                        <h5>Service Areas</h5>
-                        <p class="small mb-0">Proudly providing licensed moving logistics across all 50 states, covering thousands of cities nationwide.</p>
-                    </div>
-                </div>
+                <ul class="ms-cu-channels">
+                    <li>
+                        <span class="ms-cu-ico"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>Call us</strong>
+                            <a href="tel:+14065059198">+1 (406) 505-9198</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="ms-cu-ico"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>Email us</strong>
+                            <!--email_off-->
+                            <a href="mailto:contact@movesmooth.com">contact@movesmooth.com</a>
+                            <!--/email_off-->
+                        </div>
+                    </li>
+                    <li>
+                        <span class="ms-cu-ico"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>Our office</strong>
+                            <p>5900 Balcones Drive STE 100, Austin, TX 78731</p>
+                        </div>
+                    </li>
+                </ul>
             </div>
 
-            <!-- Right Column: Interactive Contact Form -->
-            <div class="col-lg-7">
-                <div class="contact-form-box shadow-xs">
-                    <h3 class="fw-800 text-primary mb-3">Send a Message</h3>
-                    <p class="text-muted small mb-4">Feel free to write to us to register your company, request support, or get answers to your questions.</p>
+            <div class="ms-cu-formwrap">
+                <h2>Have a question?</h2>
+                <p class="ms-cu-form-sub">Send a short message and our team will get back to you.</p>
 
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 mb-4 p-3" role="alert" style="background-color: #f0fdf4; color: #166534;">
-                            <i class="fas fa-check-circle me-2"></i> <strong>Success!</strong> {{ session('success') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    @endif
+                @if(session('success'))
+                    <div class="ms-cu-alert is-ok" role="status">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        {{ session('success') }}
+                    </div>
+                @endif
 
-                    <form action="{{ route('front.contact.store') }}" method="POST">
-                        @csrf
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="name" class="form-label">Full Name</label>
-                                <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+                @if($errors->any())
+                    <div class="ms-cu-alert is-bad" role="alert">
+                        <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                        Please check the form and try again.
+                    </div>
+                @endif
+
+                <form action="{{ route('front.contact.store') }}" method="POST" class="ms-cu-form" id="ms-cu-form">
+                    @csrf
+
+                    <div class="ms-cu-row">
+                        <div class="ms-cu-field">
+                            <label for="name">Full name</label>
+                            <div class="ms-cu-inp">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Your name" required autocomplete="name">
                             </div>
-                            <div class="col-md-6">
-                                <label for="email" class="form-label">Email Address</label>
-                                <input type="email" class="form-control" id="email" name="email" placeholder="john@example.com" required>
-                            </div>
-                            <div class="col-12">
-                                <label for="subject" class="form-label">Subject</label>
-                                <input type="text" class="form-control" id="subject" name="subject" placeholder="Requesting a Moving Consultation" required>
-                            </div>
-                            <div class="col-12">
-                                <label for="message" class="form-label">Message</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" placeholder="How can we help you coordinate your upcoming relocation?" required></textarea>
-                            </div>
-                            <div class="col-12 mt-4">
-                                <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-800 rounded-pill shadow-sm">
-                                    SEND MESSAGE <i class="fas fa-paper-plane ms-2"></i>
-                                </button>
-                            </div>
+                            @error('name')<span class="ms-cu-err">{{ $message }}</span>@enderror
                         </div>
-                    </form>
-                </div>
+                        <div class="ms-cu-field">
+                            <label for="email">Email address</label>
+                            <div class="ms-cu-inp">
+                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="you@email.com" required autocomplete="email">
+                            </div>
+                            @error('email')<span class="ms-cu-err">{{ $message }}</span>@enderror
+                        </div>
+                    </div>
+
+                    <div class="ms-cu-field">
+                        <span class="ms-cu-lbl">What can we help with?</span>
+                        <div class="ms-cu-topics" role="radiogroup" aria-label="Inquiry type">
+                            <label class="ms-cu-topic">
+                                <input type="radio" name="topic_ui" value="General inquiry" checked>
+                                <span>General inquiry</span>
+                            </label>
+                            <label class="ms-cu-topic">
+                                <input type="radio" name="topic_ui" value="Listing or verification">
+                                <span>Listing help</span>
+                            </label>
+                            <label class="ms-cu-topic">
+                                <input type="radio" name="topic_ui" value="Platform support">
+                                <span>Platform support</span>
+                            </label>
+                            <label class="ms-cu-topic">
+                                <input type="radio" name="topic_ui" value="Feedback">
+                                <span>Feedback</span>
+                            </label>
+                        </div>
+                        <input type="hidden" name="subject" id="subject" value="{{ old('subject', 'General inquiry') }}">
+                        @error('subject')<span class="ms-cu-err">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="ms-cu-field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help…" required>{{ old('message') }}</textarea>
+                        @error('message')<span class="ms-cu-err">{{ $message }}</span>@enderror
+                    </div>
+
+                    <button type="submit" class="ms-cu-submit">
+                        Send message
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                </form>
             </div>
         </div>
+
+        {{-- Support focus — text columns, not chips --}}
+        <section class="ms-cu-help">
+            <div class="ms-cu-help-panel">
+                <div class="ms-cu-help-copy">
+                    <p class="ms-cu-kicker">Support focus</p>
+                    <h2>We handle the messy parts of planning a move</h2>
+                    <p>Mention the closest match in your message so we can reply with the right context.</p>
+                </div>
+
+                <div class="ms-cu-help-cols">
+                    <div>
+                        <h3>Planning help</h3>
+                        <p>General questions, cost confusion, and unclear quote responses.</p>
+                    </div>
+                    <div>
+                        <h3>Site &amp; listings</h3>
+                        <p>Platform problems, outdated company profiles, and listing concerns.</p>
+                    </div>
+                    <div>
+                        <h3>Ideas</h3>
+                        <p>Product feedback that would make tools or support clearer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- For movers — dark band + 2x2 tiles --}}
+        <section class="ms-cu-biz">
+            <div class="ms-cu-biz-band">
+                <header class="ms-cu-biz-head">
+                    <p class="ms-cu-kicker">For licensed movers</p>
+                    <h2>Carrier support starts with a clear request</h2>
+                    <p>If you represent a moving company, write in for listing access, lead issues, or profile updates.</p>
+                </header>
+
+                <div class="ms-cu-biz-tiles">
+                    <article>
+                        <h3>Verification</h3>
+                        <p>Listing status, credential checks, and going live.</p>
+                    </article>
+                    <article>
+                        <h3>Leads &amp; quotes</h3>
+                        <p>Inquiry delivery problems or mismatched customer requests.</p>
+                    </article>
+                    <article>
+                        <h3>Technical help</h3>
+                        <p>Errors that block you from managing your profile.</p>
+                    </article>
+                    <article>
+                        <h3>Account access</h3>
+                        <p>Ownership claims, profile edits, and login help.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        {{-- Map --}}
+        <section class="ms-cu-map">
+            <div class="ms-cu-map-head">
+                <p class="ms-cu-kicker">Headquarters</p>
+                <h2>Austin, Texas</h2>
+            </div>
+            <div class="ms-cu-map-frame">
+                <iframe
+                    title="Move Smooth office location map"
+                    src="https://maps.google.com/maps?q=5900%20Balcones%20Drive%20STE%20100,%20Austin,%20TX%2078731&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
     </div>
 </div>
+@endsection
 
-<!-- Google Map Section (Local SEO signals) -->
-<section class="section-padding bg-white border-top">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="badge bg-accent-light text-accent px-3 py-2 rounded-pill mb-3 fw-bold"><i class="fas fa-map me-1"></i> Interactive Map</span>
-            <h2 class="display-5 fw-800 text-primary">Find Us on the Map</h2>
-            <p class="text-muted lead">Visit our headquarters or coordinate a direct <strong>contact moving company</strong> session.</p>
-        </div>
-        <div class="map-container">
-            <!-- Leaflet/Google Map Responsive Iframe -->
-            <iframe 
-                src="https://maps.google.com/maps?q=5900%20Balcones%20Drive%20STE%20100,%20Austin,%20TX%2078731&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                width="100%" 
-                height="100%" 
-                style="border:0;" 
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </div>
-    </div>
-</section>
+@section('custom_scripts')
+<script>
+(function () {
+    var form = document.getElementById('ms-cu-form');
+    if (!form) return;
+    var subject = document.getElementById('subject');
+    form.querySelectorAll('input[name="topic_ui"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+            if (radio.checked) subject.value = radio.value;
+        });
+    });
+    var checked = form.querySelector('input[name="topic_ui"]:checked');
+    if (checked && subject && !subject.defaultValue) subject.value = checked.value;
+})();
+</script>
 @endsection
