@@ -219,7 +219,7 @@
       ? L.slice(0, f.lim)
           .map((m) => {
             const logo = m.logo
-              ? `<div class="logo"><img src="${m.logo}" alt=""></div>`
+              ? `<div class="logo has-logo"><img src="${m.logo}" alt=""></div>`
               : `<div class="logo">${initials(m.n)}</div>`;
             const loc = m.sn ? `${m.c}, ${m.sn}` : m.c + (m.s ? ', ' + m.s : '');
             const stars = [0, 1, 2, 3, 4]

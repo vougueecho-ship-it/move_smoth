@@ -409,25 +409,40 @@
 }
 
 .ms-find-page .logo {
-    width: 52px;
-    height: 52px;
+    width: 72px;
+    height: 72px;
     flex: none;
-    border-radius: 14px;
+    border-radius: 16px;
     background: var(--primary, #0F2B4C);
     color: #fff;
     display: grid;
     place-items: center;
     font: 700 18px Outfit, sans-serif;
     overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid rgba(15, 43, 76, 0.08);
+}
+
+.ms-find-page .logo:has(img),
+.ms-find-page .logo.has-logo {
+    background: #FFFFFF;
+    padding: 6px;
 }
 
 .ms-find-page .logo img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #fff;
-    padding: 6px;
+    object-position: center;
+    background: transparent;
+    padding: 0;
+    display: block;
+    transform-origin: center center;
 }
+
+.ms-find-page .logo img.is-fit-sm { transform: scale(1.08); }
+.ms-find-page .logo img.is-fit-md { transform: scale(1.32); }
+.ms-find-page .logo img.is-fit-lg { transform: scale(1.62); }
 
 .ms-find-page .nm {
     font: 700 17px/1.2 Outfit, sans-serif;

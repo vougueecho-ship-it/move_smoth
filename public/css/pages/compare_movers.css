@@ -178,6 +178,21 @@
     border-radius: 20px;
     box-shadow: 0 22px 50px -26px rgba(15, 43, 76, 0.28);
     transition: max-width 0.25s ease;
+    overflow: visible;
+}
+
+.cmp-select-list {
+    overflow: visible;
+}
+
+.cmp-dd-card {
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+}
+
+.cmp-dd-card:focus-within {
+    z-index: 40;
 }
 
 .cmp-select-bar[data-slots="3"] { max-width: 960px; }
@@ -223,20 +238,33 @@
 
 .cmp-dd-thumb {
     flex-shrink: 0;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     display: grid;
     place-items: center;
     overflow: hidden;
-    padding: 3px;
+    padding: 5px;
+    box-sizing: border-box;
     color: var(--brand);
     font-size: 0.9rem;
 }
 
-.cmp-dd-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cmp-dd-thumb img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transform-origin: center center;
+}
+.cmp-dd-thumb img.is-fit-sm { transform: scale(1.1); }
+.cmp-dd-thumb img.is-fit-md { transform: scale(1.4); }
+.cmp-dd-thumb img.is-fit-lg { transform: scale(1.75); }
 .cmp-dd-thumb span { font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--ink); }
 
 .cmp-dd-head-copy {
@@ -557,19 +585,35 @@
 .cmp-m-close:hover { background: #FEE2E2; color: #DC2626; }
 
 .cmp-m-logo {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     display: grid;
     place-items: center;
     overflow: hidden;
-    padding: 4px;
-    margin-bottom: 12px;
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0 auto 14px;
 }
 
-.cmp-m-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cmp-m-logo img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 16px;
+    background: #FFFFFF;
+}
+.cmp-m-logo img.is-fit-sm,
+.cmp-m-logo img.is-fit-md,
+.cmp-m-logo img.is-fit-lg {
+    transform: none;
+}
 .cmp-m-logo span { font-family: 'Outfit', sans-serif; font-size: 0.96rem; font-weight: 800; color: var(--ink); }
 
 .cmp-m-name {

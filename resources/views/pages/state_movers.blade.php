@@ -132,7 +132,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm10" rel="stylesheet">
+    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm13" rel="stylesheet">
 @endsection
 
 @section('content')

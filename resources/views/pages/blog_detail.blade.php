@@ -76,7 +76,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/blog_detail.css') }}?v=bd9" rel="stylesheet">
+    <link href="{{ asset('css/pages/blog_detail.css') }}?v=bd16" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -275,9 +275,53 @@
                         </p>
                     </div>
                 </footer>
+
             </article>
         </div>
     </section>
+
+    {{-- ========== PREVIOUS / NEXT BLOG NAVIGATION ========== --}}
+    @php
+        $previousBlog = $previousBlog ?? null;
+        $nextBlog = $nextBlog ?? null;
+    @endphp
+    @if($previousBlog || $nextBlog)
+        <section class="bd-post-nav-sec">
+            <div class="container">
+                <nav class="bd-post-nav" aria-label="Previous and next guides">
+                    @if($previousBlog)
+                        @php
+                            $prevUrl = route('front.blog.detail', [
+                                'category_slug' => $previousBlog->category->slug ?? 'moving',
+                                'slug' => $previousBlog->slug,
+                            ]);
+                        @endphp
+                        <a href="{{ $prevUrl }}" class="bd-post-nav-btn is-prev" title="{{ $previousBlog->title }}">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                            <span>Previous</span>
+                        </a>
+                    @else
+                        <span class="bd-post-nav-btn is-empty" aria-hidden="true"></span>
+                    @endif
+
+                    @if($nextBlog)
+                        @php
+                            $nextUrl = route('front.blog.detail', [
+                                'category_slug' => $nextBlog->category->slug ?? 'moving',
+                                'slug' => $nextBlog->slug,
+                            ]);
+                        @endphp
+                        <a href="{{ $nextUrl }}" class="bd-post-nav-btn is-next" title="{{ $nextBlog->title }}">
+                            <span>Next</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    @else
+                        <span class="bd-post-nav-btn is-empty" aria-hidden="true"></span>
+                    @endif
+                </nav>
+            </div>
+        </section>
+    @endif
 
     {{-- ========== 4. RELATED MOVING GUIDES (3-COLUMN MAGAZINE GRID) ========== --}}
     @if($relatedBlogs->count() > 0)

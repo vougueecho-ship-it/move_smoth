@@ -40,7 +40,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/blog.css') }}?v=blg2" rel="stylesheet">
+    <link href="{{ asset('css/pages/blog.css') }}?v=blg13" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -181,11 +181,11 @@
                         @endphp
                         <article class="blg-card">
                             <a href="{{ $postUrl }}" class="blg-card-media">
-                                <span class="blg-card-cat">{{ $blog->category->name ?? 'Relocation' }}</span>
                                 <img src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" loading="lazy">
                             </a>
 
                             <div class="blg-card-body">
+                                <span class="blg-card-cat">{{ $blog->category->name ?? 'Relocation' }}</span>
                                 <div class="blg-card-meta">
                                     <span>{{ $postDate }}</span>
                                     <span aria-hidden="true">·</span>

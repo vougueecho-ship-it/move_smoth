@@ -157,7 +157,21 @@
     overflow: hidden;
 }
 
-.cm-comp-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-comp-logo { padding: 0; box-sizing: border-box; }
+.cm-comp-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+.cm-comp-logo img.is-fit-sm,
+.cm-comp-logo img.is-fit-md,
+.cm-comp-logo img.is-fit-lg {
+    transform: none;
+}
 
 .cm-comp-body {
     padding: 36px 22px 22px;

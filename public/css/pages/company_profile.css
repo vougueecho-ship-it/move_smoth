@@ -110,22 +110,25 @@
 }
 
 .ms-cp-mark.has-img {
-    padding: 0;
+    padding: 8px;
     background: #fff;
+    box-sizing: border-box;
 }
 
-/* Fill the exact box — no side gaps */
 .ms-cp-mark img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: fill !important;
-    object-position: center !important;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
     display: block;
-    transform: none !important;
-    border-radius: 14px !important;
+    transform-origin: center center;
+    border-radius: 10px;
 }
+.ms-cp-mark img.is-fit-sm { transform: scale(1.08); }
+.ms-cp-mark img.is-fit-md { transform: scale(1.28); }
+.ms-cp-mark img.is-fit-lg { transform: scale(1.5); }
 
 .ms-cp-vt {
     display: inline-flex;

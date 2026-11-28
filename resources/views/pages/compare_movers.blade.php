@@ -89,7 +89,7 @@
 @endsection
 
 @section('custom_styles')
-<link href="{{ asset('css/pages/compare_movers.css') }}?v=cmp11" rel="stylesheet">
+<link href="{{ asset('css/pages/compare_movers.css') }}?v=cmp14" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -408,6 +408,7 @@
                             placeholder="Choose a mover..."
                             autocomplete="off"
                             onfocus="openDropdown(${i})"
+                            onclick="openDropdown(${i})"
                             oninput="filterDropdown(${i})"
                         >
                         ${mover
@@ -421,6 +422,7 @@
         }
         list.innerHTML = html;
         if (addBtn) addBtn.hidden = slotCount >= 4;
+        if (typeof window.MoveSmoothFitLogos === 'function') window.MoveSmoothFitLogos(list);
     }
 
     function openDropdown(idx) {
@@ -479,7 +481,10 @@
     }
 
     document.addEventListener('click', function(e) {
-        if (!e.target.closest('.cmp-dd-field')) closeAllDropdowns();
+        if (e.target.closest('.cmp-dd-field') || e.target.closest('.cmp-dropdown') || e.target.closest('.cmp-add-more')) {
+            return;
+        }
+        closeAllDropdowns();
     });
 
     function pickMover(idx, mover) {
@@ -499,8 +504,14 @@
         if (slotCount >= 4) return;
         slotCount++;
         renderSelectBar();
-        const nextInput = document.getElementById(`cmp-input-${slotCount - 1}`);
-        if (nextInput) nextInput.focus();
+        // Defer open so the Add button's click doesn't immediately close the new dropdown
+        const newIdx = slotCount - 1;
+        setTimeout(function () {
+            const nextInput = document.getElementById(`cmp-input-${newIdx}`);
+            if (!nextInput) return;
+            nextInput.focus();
+            openDropdown(newIdx);
+        }, 10);
     }
 
     function removeMoverSlot(idx) {
@@ -617,6 +628,7 @@
                 </article>
             `;
         }).join('');
+        if (typeof window.MoveSmoothFitLogos === 'function') window.MoveSmoothFitLogos(grid);
     }
 
     // Initialize dropdown bar + chapter guide switcher

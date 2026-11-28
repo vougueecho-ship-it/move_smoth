@@ -5,7 +5,7 @@
 
 @section('custom_styles')
     <link rel="preload" as="image" href="{{ asset('images/ms-hero-bg-v2.jpg') }}" fetchpriority="high">
-    <link href="{{ asset('css/pages/home.css') }}?v=hm17" rel="stylesheet">
+    <link href="{{ asset('css/pages/home.css') }}?v=hm23" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -153,9 +153,9 @@
                 <article class="ms-rev-card">
                     <header class="ms-rev-head">
                         <div class="ms-rev-brand">
-                            <div class="ms-rev-logo {{ $logoTone }}">
+                            <div class="ms-rev-logo {{ ($rev->company && $rev->company->logo) ? 'has-logo' : $logoTone }}">
                                 @if($rev->company && $rev->company->logo)
-                                    <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}">
+                                    <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
                                 @else
                                     <i class="fas fa-truck ms-rev-icon" aria-hidden="true"></i>
                                 @endif
@@ -303,9 +303,9 @@
                 </div>
 
                 <div class="ms-mover-body">
-                    <div class="ms-mover-logo">
+                    <div class="ms-mover-logo {{ $company->logo ? 'has-logo' : '' }}">
                         @if($company->logo)
-                            <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}">
+                            <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy" decoding="async">
                         @else
                             <span>{{ $initials }}</span>
                         @endif

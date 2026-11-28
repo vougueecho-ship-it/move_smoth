@@ -11,6 +11,7 @@ use App\Models\BlogCategory;
 use App\Models\QuoteRequest;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SiteController extends Controller
 {
@@ -726,7 +727,20 @@ class SiteController extends Controller
             $relatedBlogs = $relatedBlogs->concat($moreBlogs);
         }
 
-        return view('pages.blog_detail', compact('blog','relatedBlogs'));
+        // Navigate by publish order (fallback to created_at / id)
+        $previousBlog = Blog::with('category')
+            ->where('status', 'published')
+            ->where('id', '<', $blog->id)
+            ->orderByDesc('id')
+            ->first();
+
+        $nextBlog = Blog::with('category')
+            ->where('status', 'published')
+            ->where('id', '>', $blog->id)
+            ->orderBy('id')
+            ->first();
+
+        return view('pages.blog_detail', compact('blog', 'relatedBlogs', 'previousBlog', 'nextBlog'));
     }
 
     public function privacy() { return view('pages.privacy'); }
@@ -734,15 +748,144 @@ class SiteController extends Controller
 
     public function reviewCreate(Request $request)
     {
-        $q = $request->get('q');
-        $companies = Company::where('is_active', true)
-            ->when($q, function($query) use ($q) {
-                $query->where('name', 'LIKE', "%$q%");
-            })
-            ->orderBy('name')
-            ->paginate(20);
+        $q = trim((string) $request->get('q', ''));
+        $stateFilter = trim((string) $request->get('state', ''));
 
-        return view('pages.review_create', compact('companies', 'q'));
+        $companies = Company::with(['state'])
+            ->withCount(['reviews as approved_reviews_count' => function ($query) {
+                $query->where('status', 'approved');
+            }])
+            ->where('is_active', true)
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($inner) use ($q) {
+                    $inner->where('name', 'LIKE', "%{$q}%")
+                        ->orWhere('city', 'LIKE', "%{$q}%")
+                        ->orWhere('dot_number', 'LIKE', "%{$q}%");
+                });
+            })
+            ->when($stateFilter !== '', function ($query) use ($stateFilter) {
+                $query->whereHas('state', function ($sq) use ($stateFilter) {
+                    $sq->where('code', strtoupper($stateFilter))
+                       ->orWhere('name', 'LIKE', $stateFilter);
+                });
+            })
+            ->orderByDesc('rating')
+            ->orderBy('name')
+            ->paginate(12)
+            ->withQueryString();
+
+        $popularStates = State::withCount(['companies' => fn($cq) => $cq->where('is_active', true)])
+            ->orderByDesc('companies_count')
+            ->take(6)
+            ->get()
+            ->filter(fn($s) => ($s->companies_count ?? 0) > 0);
+
+        $cityGroups = Company::query()
+            ->select('city', 'state_id', DB::raw('COUNT(*) as mover_count'))
+            ->where('is_active', true)
+            ->whereNotNull('city')
+            ->where('city', '!=', '')
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($inner) use ($q) {
+                    $inner->where('name', 'LIKE', "%{$q}%")
+                        ->orWhere('city', 'LIKE', "%{$q}%")
+                        ->orWhere('dot_number', 'LIKE', "%{$q}%");
+                });
+            })
+            ->when($stateFilter !== '', function ($query) use ($stateFilter) {
+                $query->whereHas('state', function ($sq) use ($stateFilter) {
+                    $sq->where('code', strtoupper($stateFilter))
+                       ->orWhere('name', 'LIKE', $stateFilter);
+                });
+            })
+            ->groupBy('city', 'state_id')
+            ->get();
+
+        $stateCentroids = [
+            'AL' => [32.8, -86.8], 'AK' => [64.2, -153.5], 'AZ' => [34.3, -111.7], 'AR' => [34.9, -92.4],
+            'CA' => [37.2, -119.5], 'CO' => [39.0, -105.5], 'CT' => [41.6, -72.7], 'DE' => [39.0, -75.5],
+            'FL' => [28.1, -81.7], 'GA' => [32.7, -83.2], 'HI' => [20.5, -156.4], 'ID' => [44.4, -114.6],
+            'IL' => [40.0, -89.3], 'IN' => [39.9, -86.3], 'IA' => [42.0, -93.4], 'KS' => [38.5, -98.3],
+            'KY' => [37.5, -85.3], 'LA' => [31.0, -92.0], 'ME' => [45.3, -69.2], 'MD' => [39.0, -76.7],
+            'MA' => [42.3, -71.8], 'MI' => [44.3, -85.4], 'MN' => [46.3, -94.3], 'MS' => [32.7, -89.7],
+            'MO' => [38.4, -92.5], 'MT' => [47.0, -110.0], 'NE' => [41.5, -99.8], 'NV' => [39.3, -116.6],
+            'NH' => [43.7, -71.6], 'NJ' => [40.2, -74.7], 'NM' => [34.4, -106.1], 'NY' => [42.9, -75.5],
+            'NC' => [35.6, -79.4], 'ND' => [47.5, -100.5], 'OH' => [40.3, -82.8], 'OK' => [35.6, -97.5],
+            'OR' => [43.9, -120.6], 'PA' => [40.9, -77.8], 'RI' => [41.7, -71.6], 'SC' => [33.9, -80.9],
+            'SD' => [44.4, -100.2], 'TN' => [35.8, -86.3], 'TX' => [31.5, -99.3], 'UT' => [39.3, -111.7],
+            'VT' => [44.1, -72.7], 'VA' => [37.5, -78.8], 'WA' => [47.4, -120.5], 'WV' => [38.6, -80.6],
+            'WI' => [44.6, -89.8], 'WY' => [43.0, -107.6],
+        ];
+
+        $cityCoords = DB::table('cities')
+            ->select('name', 'latitude', 'longitude')
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->where('latitude', '!=', '')
+            ->where('longitude', '!=', '')
+            ->get()
+            ->groupBy(fn ($row) => strtolower(trim($row->name)));
+
+        $statesById = State::query()->get(['id', 'code', 'name'])->keyBy('id');
+
+        $mapPoints = [];
+        foreach ($cityGroups as $group) {
+            $candidates = $cityCoords->get(strtolower(trim($group->city)));
+            if (!$candidates || $candidates->isEmpty()) {
+                continue;
+            }
+
+            $state = $statesById->get($group->state_id);
+            $code = $state->code ?? null;
+            $center = $code && isset($stateCentroids[$code]) ? $stateCentroids[$code] : null;
+
+            $best = null;
+            $bestDist = INF;
+            foreach ($candidates as $row) {
+                $lat = (float) $row->latitude;
+                $lng = (float) $row->longitude;
+                $dist = $center ? (abs($lat - $center[0]) + abs($lng - $center[1])) : 0;
+                if ($dist < $bestDist) {
+                    $bestDist = $dist;
+                    $best = [$lat, $lng];
+                }
+            }
+
+            if (!$best) {
+                continue;
+            }
+
+            $mapPoints[] = [
+                'lat' => $best[0],
+                'lng' => $best[1],
+                'count' => (int) $group->mover_count,
+                'city' => $group->city,
+                'state' => $state->code ?? ($state->name ?? ''),
+                'label' => trim($group->city . ($state ? ', ' . ($state->code ?? $state->name) : '')),
+            ];
+        }
+
+        $mapLocationCount = count($mapPoints);
+
+        if ($request->ajax() || $request->boolean('ajax')) {
+            return response()->json([
+                'html' => view('pages.partials.review_create_grid', compact('companies'))->render(),
+                'total' => $companies->total(),
+                'q' => $q,
+                'state' => $stateFilter,
+                'mapPoints' => $mapPoints,
+                'mapLocationCount' => $mapLocationCount,
+            ]);
+        }
+
+        return view('pages.review_create', compact(
+            'companies',
+            'q',
+            'stateFilter',
+            'popularStates',
+            'mapPoints',
+            'mapLocationCount'
+        ));
     }
 
     public function reviewForm($slug)

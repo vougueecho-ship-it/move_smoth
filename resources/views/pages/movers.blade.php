@@ -17,7 +17,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/movers.css') }}?v=find5" rel="stylesheet">
+    <link href="{{ asset('css/pages/movers.css') }}?v=find6" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -89,5 +89,5 @@
 window.MS_FIND_MOVERS = @json($moversJson);
 </script>
 <script src="{{ asset('js/find-movers-map-data.js') }}?v=find1"></script>
-<script src="{{ asset('js/find-movers.js') }}?v=find5"></script>
+<script src="{{ asset('js/find-movers.js') }}?v=find6"></script>
 @endsection

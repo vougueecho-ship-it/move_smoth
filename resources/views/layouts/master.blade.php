@@ -91,7 +91,7 @@
     <noscript><link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css" rel="stylesheet"></noscript>
 
     <!-- Custom CSS -->
-    <link href="{{ asset('css/app.css') }}?v=app6" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=app9" rel="stylesheet">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -1486,5 +1486,6 @@
     </script>
 
     @yield('custom_scripts')
+    <script src="{{ asset('js/logo-fit.js') }}?v=lf3" defer></script>
 </body>
 </html>

@@ -139,7 +139,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/city_movers.css') }}?v=cty2" rel="stylesheet">
+    <link href="{{ asset('css/pages/city_movers.css') }}?v=cty5" rel="stylesheet">
 @endsection
 
 @section('content')

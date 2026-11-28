@@ -45,7 +45,7 @@
 @endsection
 
 @section('custom_styles')
-<link href="{{ asset('css/pages/service-resource.css') }}?v=sr8" rel="stylesheet">
+<link href="{{ asset('css/pages/service-resource.css') }}?v=sr11" rel="stylesheet">
 @endsection
 
 @section('content')
