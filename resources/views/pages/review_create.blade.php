@@ -5,7 +5,7 @@
 
 @section('custom_styles')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link href="{{ asset('css/pages/review_create.css') }}?v=rc21" rel="stylesheet">
+    <link href="{{ asset('css/pages/review_create.css') }}?v=rc22" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -179,9 +179,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mapEl && typeof L !== 'undefined') {
         map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false }).setView([39.5, -98.35], 4);
         L.control.zoom({ position: 'topright' }).addTo(map);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            subdomains: 'abcd',
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
             maxZoom: 18
         }).addTo(map);
         markersLayer = L.layerGroup().addTo(map);
