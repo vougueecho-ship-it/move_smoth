@@ -57,10 +57,6 @@
                         </div>
                     @endauth
 
-                    <a href="tel:+14065059198" class="ms-header-phone d-none d-xl-inline-flex">
-                        <i class="fas fa-phone"></i>
-                        +1 406 505 9198
-                    </a>
                     <a href="{{ route('front.review.create') }}" class="ms-header-cta">Write a Review</a>
                 </div>
             </div>

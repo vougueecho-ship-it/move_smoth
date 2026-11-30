@@ -17,7 +17,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/movers.css') }}?v=find6" rel="stylesheet">
+    <link href="{{ asset('css/pages/movers.css') }}?v=find7" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -77,7 +77,6 @@
                 </select>
             </div>
         </div>
-        <div class="chips" id="chips" role="group" aria-label="Quick filters"></div>
         <div class="grid" id="grid"></div>
         <button type="button" class="lm" id="lm" hidden></button>
     </div>
@@ -89,5 +88,5 @@
 window.MS_FIND_MOVERS = @json($moversJson);
 </script>
 <script src="{{ asset('js/find-movers-map-data.js') }}?v=find1"></script>
-<script src="{{ asset('js/find-movers.js') }}?v=find6"></script>
+<script src="{{ asset('js/find-movers.js') }}?v=find7"></script>
 @endsection

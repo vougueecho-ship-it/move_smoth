@@ -183,7 +183,7 @@
                     </div>
                     <h3 class="fw-800 text-primary mb-3">Same-Day Availability</h3>
                     <p class="text-body small mb-4">Need to relocate immediately? We coordinate same-day and next-day local moving services when schedules allow. Contact us as early as possible to secure last-minute slots!</p>
-                    <a href="tel:+14065059198" class="btn btn-primary w-100 py-3 rounded-pill fw-bold"><i class="fas fa-phone-alt me-2"></i> Call +1 (406) 505-9198</a>
+                    <a href="{{ route('front.contact') }}" class="btn btn-primary w-100 py-3 rounded-pill fw-bold">Contact Us</a>
                 </div>
             </div>
         </div>

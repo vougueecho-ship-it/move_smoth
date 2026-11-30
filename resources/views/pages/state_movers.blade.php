@@ -1281,36 +1281,8 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const dist = data.distance || 150;
-                    let base = 500;
-                    if (scMoveSize === '2 - 3 Bedroom') base = 1000;
-                    else if (scMoveSize === '4+ Bedroom') base = 1800;
-
-                    let packCharge = 0;
-                    if (scPacking === 'Partial Packing') packCharge = 250;
-                    else if (scPacking === 'Full Packing') packCharge = 500;
-
-                    let storCharge = scStorage === 'Storage Required' ? 300 : 0;
-
-                    let minP = base + (dist * 1.25) + packCharge + storCharge;
-                    let maxP = base + (dist * 1.75) + 120 + packCharge + storCharge;
-
-                    document.getElementById('sc-result-price').textContent = '$' + Math.round(minP) + ' – $' + Math.round(maxP);
-                    document.getElementById('sc-result-sub').textContent = 'Based on ' + dist + ' miles transit distance';
-                    document.getElementById('sc-sum-from').textContent = formData.get('zip_from');
-                    document.getElementById('sc-sum-to').textContent = formData.get('zip_to');
-                    document.getElementById('sc-sum-size').textContent = scMoveSize;
-                    document.getElementById('sc-sum-dist').textContent = dist + ' miles';
-                    document.getElementById('sc-sum-pack').textContent = scPacking;
-                    document.getElementById('sc-sum-stor').textContent = scStorage;
-
-                    document.querySelectorAll('.state-calc-step').forEach(el => el.classList.remove('active'));
-                    document.getElementById('sc-step-5').classList.add('active');
-                    for (let i = 1; i <= 4; i++) {
-                        const bar = document.getElementById('prog-' + i);
-                        if (bar) { bar.classList.remove('active'); bar.classList.add('done'); }
-                    }
-                    currentStep = 5;
+                    window.location.href = data.redirect || '{{ route("front.thankyou") }}';
+                    return;
                 } else {
                     alert('There was a problem calculating your estimate. Please check your inputs and try again.');
                 }

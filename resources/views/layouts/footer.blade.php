@@ -7,7 +7,6 @@
                 </a>
                 <p class="ms-ft-tag">Local & long-distance movers, verified reviews, and free estimates.</p>
                 <div class="ms-ft-contact">
-                    <a href="tel:+14065059198">(406) 505-9198</a>
                     <a href="mailto:contact@movesmooth.com">contact@movesmooth.com</a>
                 </div>
             </div>

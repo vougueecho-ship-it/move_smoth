@@ -31,10 +31,18 @@
 /* ==========================================================================
    1. COMPACT TOP BREADCRUMB BAR
    ========================================================================== */
+html, body {
+    overflow-x: clip !important;
+}
+
 .cm-topbar {
+    position: sticky;
+    top: 92px;
+    z-index: 1020;
     background: #FFFFFF;
     border-bottom: 1px solid var(--cm-border);
     padding: 13px 0;
+    box-shadow: 0 4px 14px rgba(15, 43, 76, 0.04);
 }
 
 .cm-topbar-inner {
@@ -89,7 +97,7 @@
 /* Left Moving Photo + Verified Company Card */
 .cm-left {
     position: sticky;
-    top: 88px;
+    top: 158px;
 }
 
 .cm-comp-card {

@@ -16,9 +16,6 @@
                 </div>
 
                 <div class="ms-cta-meta">
-                    <a href="tel:+14065059198" class="ms-cta-phone">
-                        <i class="fas fa-phone" aria-hidden="true"></i> (406) 505-9198
-                    </a>
                     <span><i class="fas fa-circle-check" aria-hidden="true"></i> Free quotes</span>
                     <span><i class="fas fa-shield-halved" aria-hidden="true"></i> USDOT checked</span>
                 </div>

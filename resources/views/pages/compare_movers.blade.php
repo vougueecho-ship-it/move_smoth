@@ -89,7 +89,7 @@
 @endsection
 
 @section('custom_styles')
-<link href="{{ asset('css/pages/compare_movers.css') }}?v=cmp14" rel="stylesheet">
+<link href="{{ asset('css/pages/compare_movers.css') }}?v=cmp23" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -172,132 +172,214 @@
         </div>
     </section>
 
-    {{-- ========== INTERACTIVE CHAPTER GUIDE ========== --}}
+    {{-- ========== COMPARISON GUIDE (simple) ========== --}}
     <section class="cmp-guide-sec" id="comparison-guide">
         <div class="container">
-            <header class="cmp-sec-head">
+            <header class="cmp-guide-hero">
                 <p class="cmp-kicker">Comparison Guide</p>
                 <h2>How to Compare Moving Companies the Right Way</h2>
                 <p>Relocating your household, apartment, or business is a major project. Use this step-by-step guide to vet licenses, decode estimates, spot red flags, and compare quotes with confidence.</p>
             </header>
 
-            <div class="cmp-guide-shell" id="cmpGuideShell">
-                <nav class="cmp-chapter-nav" role="tablist" aria-label="Comparison guide chapters">
-                    <button type="button" class="cmp-chapter-btn is-active" data-ch-tab="0" role="tab" aria-selected="true"><span>01</span> Licensing &amp; FMCSA</button>
-                    <button type="button" class="cmp-chapter-btn" data-ch-tab="1" role="tab" aria-selected="false"><span>02</span> Estimate Types</button>
-                    <button type="button" class="cmp-chapter-btn" data-ch-tab="2" role="tab" aria-selected="false"><span>03</span> Service Models</button>
-                    <button type="button" class="cmp-chapter-btn" data-ch-tab="3" role="tab" aria-selected="false"><span>04</span> Spotting Red Flags</button>
-                    <button type="button" class="cmp-chapter-btn" data-ch-tab="4" role="tab" aria-selected="false"><span>05</span> Average Moving Costs</button>
-                    <button type="button" class="cmp-chapter-btn" data-ch-tab="5" role="tab" aria-selected="false"><span>06</span> 10 Questions to Ask</button>
-                </nav>
-
-                <div class="cmp-chapter-stage">
-                    <article class="cmp-chapter-panel is-active" data-ch-panel="0">
-                        <h3>1. Vetting Licensing and Insurance (USDOT &amp; FMCSA Requirements)</h3>
-                        <p>Licensing and regulatory compliance represent the absolute baseline of security when selecting a relocation partner. You should never hire an unlicensed team, regardless of how attractive their pricing quote seems. Interstate moves (crossing state lines) and local intrastate moves (within the same state borders) operate under distinct federal and local jurisdictions.</p>
-                        <ul>
-                            <li><strong>Interstate Moving Regulations:</strong> Any company crossing state lines must hold active operational authority granted by the <strong>Federal Motor Carrier Safety Administration (FMCSA)</strong>. They are required to have a registered <strong>USDOT Number</strong> and a valid <strong>MC (Motor Carrier) Number</strong>. You can verify a company's registration history, operating status, and safety history by checking their USDOT number on the official FMCSA safety portal.</li>
-                            <li><strong>Intrastate Moving Regulations:</strong> Local moves are regulated by state-specific agencies, such as a state Department of Transportation, Public Utilities Commission, or consumer protection bureau. Licensing requirements range from specific state permits to simple business registration. Make sure you check local authority licenses for same-city moving services.</li>
-                            <li><strong>Insurance Coverages:</strong> Standard consumer protection mandates two types of cargo protection. The standard plan is <strong>Released Value Protection</strong>, which is free and covers cargo at a minimal rate (typically $0.60 per pound per item). The premium option is <strong>Full Value Protection</strong>, which holds the mover liable for the replacement value of lost or broken items. Ensure your provider offers clear terms for these coverages.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cmp-chapter-panel" data-ch-panel="1">
-                        <h3>2. Understanding Moving Estimates: Binding, Non-Binding, and Binding-Not-to-Exceed</h3>
-                        <p>When you receive quotes from multiple companies, the estimates will fall under three standard categories. Understanding the legal difference between them protects you from unexpected price hikes when the truck arrives at your new home.</p>
-                        <p>A <strong>Non-Binding Estimate</strong> is a preliminary cost estimate based on the projected weight of your shipment and any ancillary services requested. It is not a contract, and the final price can be higher or lower depending on the actual weight of the shipment on moving day. By federal law, movers cannot demand more than 110% of the non-binding estimate at delivery, but they can bill you for the remaining balance later.</p>
-                        <p>A <strong>Binding Estimate</strong> is a firm agreement that guarantees the total moving cost based on the exact inventory list compiled during the walkthrough. If you add items on moving day, the company can write a new estimate, but otherwise, the price cannot change. This is ideal for fixed budgeting.</p>
-                        <p>A <strong>Binding-Not-to-Exceed Estimate</strong> (sometimes called a guaranteed price plan) represents the most consumer-friendly option. It sets a maximum ceiling price for the relocation based on your inventory. If your shipment weighs less than estimated, you pay a lower amount, but if it weighs more, you do not pay extra.</p>
-                    </article>
-
-                    <article class="cmp-chapter-panel" data-ch-panel="2">
-                        <h3>3. Service Type Analysis: Full-Service vs. Self-Service vs. Container Shipping</h3>
-                        <p>Choosing the correct logistics framework depends on your budget, timeframe, and physical capacity. Vetting service models helps align expectation with reality:</p>
-                        <ul>
-                            <li><strong>Full-Service Movers:</strong> The company handles the heavy lifting, packing, loading, transport, unloading, and furniture assembly. This is the most stress-free option, ideal for families and busy professionals.</li>
-                            <li><strong>Self-Service / Rental Trucks:</strong> You rent a moving truck (e.g. U-Haul) and handle the loading, driving, and unloading yourself, or hire labor-only crews. This is highly budget-friendly but requires significant labor and risk management.</li>
-                            <li><strong>Container Moving:</strong> You rent portable storage containers (like PODS or U-Pack) that are dropped off at your house. You load them, and the container company transports them to your destination. This provides flexible timelines and intermediate storage.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cmp-chapter-panel" data-ch-panel="3">
-                        <h3>4. Spotting Rogue Movers and Red Flags</h3>
-                        <p>The FMCSA receives thousands of consumer complaints yearly regarding rogue operators who hold goods hostage or demand cash to release cargo. Watch out for these standard warnings during the comparison process:</p>
-                        <ul>
-                            <li><strong>No Physical Survey:</strong> Refusing to perform a virtual or physical inspection of your inventory before giving a binding estimate is a major warning sign. Online quotes given solely based on square footage are rarely binding.</li>
-                            <li><strong>High Upfront Deposits:</strong> Reputable moving companies do not demand large cash deposits before the move. Payments are usually made upon delivery or split with standard credit card systems.</li>
-                            <li><strong>Unmarked Rental Trucks:</strong> Vetted professional movers arrive in clean, branded company vehicles. If a crew shows up in a generic rented truck without uniform, double-check their credentials.</li>
-                            <li><strong>Generic Phone Greetings:</strong> When calling, listen for generic answers like "Movers" instead of the registered company name. Professional agencies use consistent branding.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cmp-chapter-panel" data-ch-panel="4">
-                        <h3>5. Moving Cost Factors &amp; Average Distance Pricing Structure</h3>
-                        <p>Understanding standard cost averages helps evaluate if a received quote is realistic or suspiciously cheap. The table below represents estimated national average pricing categories:</p>
-                        <table class="cmp-cost-tbl">
-                            <thead>
-                                <tr>
-                                    <th>Home Size</th>
-                                    <th>Local Move (Under 100 Miles)</th>
-                                    <th>Long-Distance Move (1,000+ Miles)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1 Bedroom Apartment</td>
-                                    <td>$300 – $600</td>
-                                    <td>$1,500 – $3,200</td>
-                                </tr>
-                                <tr>
-                                    <td>2–3 Bedroom House</td>
-                                    <td>$800 – $1,600</td>
-                                    <td>$3,500 – $6,500</td>
-                                </tr>
-                                <tr>
-                                    <td>4+ Bedroom House</td>
-                                    <td>$1,800 – $3,500</td>
-                                    <td>$6,000 – $10,500+</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <p>Additional cost variables include time of year (summer peak season represents higher demand), accessibility factors (walk-up stairs, long-carry distances), special item handling (pianos, pool tables), and packing material supply costs.</p>
-                    </article>
-
-                    <article class="cmp-chapter-panel" data-ch-panel="5">
-                        <h3>6. 10 Questions to Ask Before Hiring a Moving Company</h3>
-                        <p>Ensure you conduct a final interview with your selected relocation provider using these questions:</p>
-                        <ol>
-                            <li>Are you a licensed moving carrier or an independent broker? (Brokers do not own trucks; they outsource to local crews).</li>
-                            <li>What is your USDOT number and MC registration number?</li>
-                            <li>Is the quote you provided binding, non-binding, or binding-not-to-exceed?</li>
-                            <li>What standard valuation coverage is included, and how much does it cost to upgrade to full value protection?</li>
-                            <li>Do you charge extra for stairs, long carries, elevator access, or narrow street shuttle services?</li>
-                            <li>What is your delivery timeframe window, and what are the penalties if my cargo arrives late?</li>
-                            <li>Do you use sub-contracted labor, or are all crew members direct, background-checked employees?</li>
-                            <li>What payment methods do you accept, and what is your deposit and cancellation policy?</li>
-                            <li>Are there any potential fuel surcharges or travel fees not written in this estimate?</li>
-                            <li>How do you handle dispute resolution and damage claims?</li>
-                        </ol>
-                    </article>
-
-                    <div class="cmp-chapter-foot">
-                        <button type="button" class="cmp-ch-pager" id="cmpChPrev"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous</button>
-                        <button type="button" class="cmp-ch-pager" id="cmpChNext">Next chapter <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            {{-- 01 Licensing — 3 text columns --}}
+            <article class="cg" id="guide-licensing">
+                <header class="cg-head">
+                    <span class="cg-num">01</span>
+                    <div>
+                        <p class="cg-eye">Licensing &amp; FMCSA</p>
+                        <h3>Vetting licensing and insurance</h3>
+                        <p class="cg-lead">Never hire an unlicensed team — no matter how good the quote looks. Interstate and local moves follow different rules.</p>
+                    </div>
+                </header>
+                <div class="cg-cols3">
+                    <div class="cg-col">
+                        <h4>Interstate</h4>
+                        <p>Needs FMCSA authority, a <strong>USDOT</strong> number, and an <strong>MC</strong> number. Verify on the FMCSA safety portal before you book.</p>
+                    </div>
+                    <div class="cg-col">
+                        <h4>Intrastate</h4>
+                        <p>Local moves follow state DOT / PUC rules — from special permits to basic business registration. Always confirm local licensing.</p>
+                    </div>
+                    <div class="cg-col">
+                        <h4>Insurance</h4>
+                        <p><strong>Released Value</strong> (~$0.60/lb) is free. <strong>Full Value</strong> covers replacement — get clear written terms before moving day.</p>
                     </div>
                 </div>
-            </div>
+            </article>
+
+            {{-- 02 Estimates — 3 plain columns --}}
+            <article class="cg" id="guide-estimates">
+                <header class="cg-head">
+                    <span class="cg-num">02</span>
+                    <div>
+                        <p class="cg-eye">Estimate Types</p>
+                        <h3>Know what your quote really means</h3>
+                        <p class="cg-lead">Three estimate styles. Pick the wrong one and the price can jump on delivery day.</p>
+                    </div>
+                </header>
+                <div class="cg-cols3">
+                    <div class="cg-col">
+                        <h4>Non-Binding</h4>
+                        <p>Projected from estimated weight. Final cost can change. By federal rules, movers can’t demand more than 110% at delivery.</p>
+                    </div>
+                    <div class="cg-col">
+                        <h4>Binding</h4>
+                        <p>Firm total from your walkthrough inventory. Stays fixed unless you add items and get a new written estimate.</p>
+                    </div>
+                    <div class="cg-col is-accent">
+                        <h4>Not-to-Exceed</h4>
+                        <p>Sets a ceiling. Weigh less → pay less. Weigh more → you still don’t go above the cap. Most customer-friendly option.</p>
+                    </div>
+                </div>
+            </article>
+
+            {{-- 03 Services — numbered row --}}
+            <article class="cg" id="guide-services">
+                <header class="cg-head">
+                    <span class="cg-num">03</span>
+                    <div>
+                        <p class="cg-eye">Service Models</p>
+                        <h3>Match the move style to your life</h3>
+                    </div>
+                </header>
+                <div class="cg-steps">
+                    <div class="cg-step">
+                        <span>01</span>
+                        <h4>Full-Service</h4>
+                        <p>Crew packs, loads, hauls, unloads, and reassembles. Lowest stress for busy families.</p>
+                    </div>
+                    <div class="cg-step">
+                        <span>02</span>
+                        <h4>Self-Service</h4>
+                        <p>You rent the truck and handle labor (or hire labor-only). Lowest cost, most effort.</p>
+                    </div>
+                    <div class="cg-step">
+                        <span>03</span>
+                        <h4>Container</h4>
+                        <p>Load a portable unit at home; the company hauls it. Flexible timing and mid-move storage.</p>
+                    </div>
+                </div>
+            </article>
+
+            {{-- 04 Red flags — open numbered list --}}
+            <article class="cg" id="guide-red-flags">
+                <header class="cg-head">
+                    <span class="cg-num">04</span>
+                    <div>
+                        <p class="cg-eye">Spotting Red Flags</p>
+                        <h3>Walk away if you see these</h3>
+                        <p class="cg-lead">FMCSA logs thousands of complaints about operators who hold goods or demand cash on delivery.</p>
+                    </div>
+                </header>
+                <ol class="cg-flags">
+                    <li>
+                        <em>01</em>
+                        <div>
+                            <strong>No survey</strong>
+                            <p>Quotes based only on square footage rarely stick on moving day.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <em>02</em>
+                        <div>
+                            <strong>Big cash deposit</strong>
+                            <p>Reputable movers bill on delivery — not large cash upfront.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <em>03</em>
+                        <div>
+                            <strong>Unmarked truck</strong>
+                            <p>Professional crews arrive in branded vehicles and uniforms.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <em>04</em>
+                        <div>
+                            <strong>Generic greeting</strong>
+                            <p>Answers like “Movers” instead of the company name often signal a broker desk.</p>
+                        </div>
+                    </li>
+                </ol>
+            </article>
+
+            {{-- 05 Costs — clean table --}}
+            <article class="cg" id="guide-costs">
+                <header class="cg-head">
+                    <span class="cg-num">05</span>
+                    <div>
+                        <p class="cg-eye">Average Moving Costs</p>
+                        <h3>Typical price ranges</h3>
+                        <p class="cg-lead">National averages — use them to spot quotes that are realistic or suspiciously cheap.</p>
+                    </div>
+                </header>
+                <div class="cg-table-wrap">
+                    <table class="cmp-cost-tbl">
+                        <thead>
+                            <tr>
+                                <th>Home Size</th>
+                                <th>Local (&lt; 100 mi)</th>
+                                <th>Long-Distance (1,000+ mi)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1 Bedroom</td>
+                                <td>$300 – $600</td>
+                                <td>$1,500 – $3,200</td>
+                            </tr>
+                            <tr>
+                                <td>2–3 Bedroom</td>
+                                <td>$800 – $1,600</td>
+                                <td>$3,500 – $6,500</td>
+                            </tr>
+                            <tr>
+                                <td>4+ Bedroom</td>
+                                <td>$1,800 – $3,500</td>
+                                <td>$6,000 – $10,500+</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="cg-note">Extra factors: summer peak · stairs / long-carry · pianos &amp; specialty items</p>
+            </article>
+
+            {{-- 06 Questions — 2-col numbered list --}}
+            <article class="cg" id="guide-questions">
+                <header class="cg-head">
+                    <span class="cg-num">06</span>
+                    <div>
+                        <p class="cg-eye">Questions to Ask</p>
+                        <h3>Your pre-hire interview</h3>
+                        <p class="cg-lead">Ask every mover the same list, then compare answers side by side.</p>
+                    </div>
+                </header>
+                <ol class="cg-qs">
+                    <li><em>01</em> Licensed carrier or broker who outsources crews?</li>
+                    <li><em>02</em> USDOT and MC registration numbers?</li>
+                    <li><em>03</em> Binding, non-binding, or not-to-exceed quote?</li>
+                    <li><em>04</em> What’s included in valuation — and full-value cost?</li>
+                    <li><em>05</em> Fees for stairs, long carries, elevators, shuttles?</li>
+                    <li><em>06</em> Delivery window — and late-delivery penalties?</li>
+                    <li><em>07</em> Employees or subcontracted labor?</li>
+                    <li><em>08</em> Payment methods and cancellation policy?</li>
+                    <li><em>09</em> Fuel or travel fees outside this estimate?</li>
+                    <li><em>10</em> How damage claims get resolved?</li>
+                </ol>
+            </article>
         </div>
     </section>
 
     {{-- ========== FAQs ========== --}}
     <section class="cmp-faq-sec" id="compare-faqs">
         <div class="container">
-            <header class="cmp-sec-head">
+            <header class="cmp-guide-hero">
                 <p class="cmp-kicker">FAQs</p>
                 <h2>Frequently Asked Questions</h2>
+                <p>Quick answers before you request quotes or book a mover.</p>
             </header>
 
-            <div class="cmp-faq-grid">
+            <div class="cmp-faq-list">
                 <details class="cmp-faq-item" open>
                     <summary>
                         <span class="cmp-faq-num">01</span>
@@ -306,8 +388,7 @@
                     </summary>
                     <p>To compare quotes effectively, ensure all estimates are based on the same inventory list and service requirements. Request binding or binding-not-to-exceed estimates, verify the movers' USDOT and MC licensing numbers via the FMCSA, and read verified reviews detailing customer experiences.</p>
                 </details>
-
-                <details class="cmp-faq-item" open>
+                <details class="cmp-faq-item">
                     <summary>
                         <span class="cmp-faq-num">02</span>
                         <span class="cmp-faq-q">What is the difference between a binding and non-binding estimate?</span>
@@ -315,7 +396,6 @@
                     </summary>
                     <p>A binding estimate guarantees the final price of the move based on the estimated inventory. A non-binding estimate is a general projection; the final cost is calculated based on the actual weight of the shipment and hours worked on moving day. A binding-not-to-exceed estimate ensures you pay no more than the quote, and less if your cargo weighs less.</p>
                 </details>
-
                 <details class="cmp-faq-item">
                     <summary>
                         <span class="cmp-faq-num">03</span>
@@ -324,7 +404,6 @@
                     </summary>
                     <p>All interstate movers must register with the Federal Motor Carrier Safety Administration (FMCSA) and hold an active USDOT number. You can verify licensing, insurance certificates, and safety records by inputting the USDOT number into the official FMCSA Mover Search Portal.</p>
                 </details>
-
                 <details class="cmp-faq-item">
                     <summary>
                         <span class="cmp-faq-num">04</span>
@@ -333,7 +412,6 @@
                     </summary>
                     <p>Common red flags include movers refusing to conduct a physical or virtual walk-through of your inventory, requesting a large cash deposit upfront, using unmarked rental trucks, lack of a physical office address, and failing to provide the federal "Your Rights and Responsibilities When You Move" booklet.</p>
                 </details>
-
                 <details class="cmp-faq-item">
                     <summary>
                         <span class="cmp-faq-num">05</span>
@@ -345,6 +423,7 @@
             </div>
         </div>
     </section>
+
 
 </div>
 @endsection
@@ -582,10 +661,6 @@
             const webRow = (websiteUrl && websiteUrl !== '#')
                 ? `<div class="cmp-m-row"><dt>Website</dt><dd><a href="${escHtml(websiteUrl)}" target="_blank" rel="noopener">Visit <i class="fas fa-arrow-up-right-from-square"></i></a></dd></div>`
                 : '';
-            const phoneVal = mover.phone && mover.phone !== 'N/A'
-                ? `<a href="tel:${escHtml(mover.phone)}">${escHtml(mover.phone)}</a>`
-                : '<span class="text-muted">Not listed</span>';
-
             return `
                 <article class="cmp-match-col ${isTop ? 'is-winner' : ''}">
                     <div class="cmp-m-head">
@@ -610,10 +685,6 @@
                             <dt>USDOT</dt>
                             <dd><span class="cmp-m-usdot"><i class="fas fa-circle-check"></i> ${escHtml(mover.usdot)}</span></dd>
                         </div>
-                        <div class="cmp-m-row">
-                            <dt>Phone</dt>
-                            <dd>${phoneVal}</dd>
-                        </div>
                         ${webRow}
                         <div class="cmp-m-row cmp-m-row-srv">
                             <dt>Services</dt>
@@ -631,30 +702,9 @@
         if (typeof window.MoveSmoothFitLogos === 'function') window.MoveSmoothFitLogos(grid);
     }
 
-    // Initialize dropdown bar + chapter guide switcher
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         renderSelectBar();
-        const shell = document.getElementById('cmpGuideShell');
-        if (!shell) return;
-        const tabs = Array.from(shell.querySelectorAll('[data-ch-tab]'));
-        const panels = Array.from(shell.querySelectorAll('[data-ch-panel]'));
-        const prev = document.getElementById('cmpChPrev');
-        const next = document.getElementById('cmpChNext');
-        let idx = 0;
-
-        function setChapter(n) {
-            idx = (n + tabs.length) % tabs.length;
-            tabs.forEach((t, i) => {
-                const on = i === idx;
-                t.classList.toggle('is-active', on);
-                t.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-            panels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
-        }
-
-        tabs.forEach((t, i) => t.addEventListener('click', () => setChapter(i)));
-        if (prev) prev.addEventListener('click', () => setChapter(idx - 1));
-        if (next) next.addEventListener('click', () => setChapter(idx + 1));
     });
 </script>
+
 @endsection

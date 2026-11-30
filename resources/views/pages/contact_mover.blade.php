@@ -4,7 +4,7 @@
 @section('meta_description', 'Request a direct moving cost quote from ' . $company->name . ' in ' . $company->city . ', ' . ($company->state->code ?? $company->state->name ?? '') . '. Vetted and verified professional movers.')
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/contact_mover.css') }}?v=cm5" rel="stylesheet">
+    <link href="{{ asset('css/pages/contact_mover.css') }}?v=cm6" rel="stylesheet">
 @endsection
 
 @section('content')

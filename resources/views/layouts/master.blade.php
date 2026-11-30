@@ -91,7 +91,7 @@
     <noscript><link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css" rel="stylesheet"></noscript>
 
     <!-- Custom CSS -->
-    <link href="{{ asset('css/app.css') }}?v=app9" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=app10" rel="stylesheet">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -315,11 +315,6 @@
     <button class="sticky-quote-btn animate-pulse-glow" id="stickyQuoteBtn" data-bs-toggle="modal" data-bs-target="#quoteModal">
         <i class="fas fa-calculator"></i> Free Quote
     </button>
-
-    <!-- Click-to-Call (Mobile) -->
-    <a href="tel:+14065059198" class="click-to-call" title="Call Move Smooth">
-        <i class="fas fa-phone-alt"></i>
-    </a>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
@@ -1486,6 +1481,6 @@
     </script>
 
     @yield('custom_scripts')
-    <script src="{{ asset('js/logo-fit.js') }}?v=lf3" defer></script>
+    <script src="{{ asset('js/logo-fit.js') }}?v=lf4" defer></script>
 </body>
 </html>

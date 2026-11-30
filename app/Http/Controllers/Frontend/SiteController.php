@@ -430,7 +430,15 @@ class SiteController extends Controller
         return view('pages.company_profile', compact('company'));
     }
 
-    public function about() { return view('pages.about'); }
+    public function about()
+    {
+        $moversCount = Company::where('is_active', true)->count();
+        $statesCount = State::whereHas('companies', fn($q) => $q->where('is_active', true))->count();
+        $citiesCount = City::whereHas('content', fn($q) => $q->where('is_active', true))->count();
+        $reviewsCount = Review::where('status', 'approved')->count();
+
+        return view('pages.about', compact('moversCount', 'statesCount', 'citiesCount', 'reviewsCount'));
+    }
     public function contact() { return view('pages.contact'); }
 
     public function contactStore(Request $request)
@@ -442,7 +450,15 @@ class SiteController extends Controller
             'message' => 'required|string',
         ]);
         ContactMessage::create($data);
-        return back()->with('success', 'Message sent.');
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'redirect' => route('front.thankyou'),
+            ]);
+        }
+
+        return redirect()->route('front.thankyou')->with('success', 'Message sent.');
     }
 
 
@@ -590,17 +606,19 @@ class SiteController extends Controller
             \Illuminate\Support\Facades\Log::error("Failed to send new quote request email to admin: " . $e->getMessage());
         }
 
-        if ($request->ajax()) {
+        session(['quote_data' => $data]);
+
+        if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
                 'quote' => $quote,
                 'min_price' => $quote->min_price,
                 'max_price' => $quote->max_price,
-                'distance' => $quote->calculated_distance
+                'distance' => $quote->calculated_distance,
+                'redirect' => route('front.thankyou'),
             ]);
         }
 
-        session(['quote_data' => $data]);
         return redirect()->route('front.thankyou');
     }
 

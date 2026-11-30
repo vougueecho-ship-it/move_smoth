@@ -1080,40 +1080,8 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    distanceMiles = data.distance;
-
-                    let base = 500;
-                    if (moveSize === "Studio / 1BR") base = 500;
-                    else if (moveSize === "2 - 3 Bedroom") base = 1000;
-                    else if (moveSize === "4+ Bedroom") base = 1800;
-
-                    let roomMultiplier = 1.0;
-                    if (numRooms === "1-2 Rooms") roomMultiplier = 1.0;
-                    else if (numRooms === "3-4 Rooms") roomMultiplier = 1.35;
-                    else if (numRooms === "5+ Rooms") roomMultiplier = 1.7;
-
-                    let packingCharge = 0;
-                    if (packingService === "Partial Packing") packingCharge = 250;
-                    else if (packingService === "Full Packing") packingCharge = 500;
-
-                    let storageCharge = 0;
-                    if (storageOption === "Storage Required") storageCharge = 300;
-
-                    let minPrice = (base * roomMultiplier) + (distanceMiles * 1.25) + packingCharge + storageCharge;
-                    let maxPrice = (base * roomMultiplier) + (distanceMiles * 1.75) + 120 + packingCharge + storageCharge;
-
-                    document.getElementById('display-price-range').textContent = `$${Math.round(minPrice)} – $${Math.round(maxPrice)}`;
-                    document.getElementById('display-subtitle').textContent = `Based on average rates over ${distanceMiles} miles for a ${moveSize} move.`;
-
-                    document.getElementById('summary-from').textContent = formData.get('zip_from');
-                    document.getElementById('summary-to').textContent = formData.get('zip_to');
-                    document.getElementById('summary-size').textContent = moveSize;
-                    document.getElementById('summary-rooms').textContent = numRooms;
-                    document.getElementById('summary-packing').textContent = packingService;
-                    document.getElementById('summary-storage').textContent = storageOption;
-                    document.getElementById('summary-distance').textContent = distanceMiles;
-
-                    goToStep(5);
+                    window.location.href = data.redirect || '{{ route("front.thankyou") }}';
+                    return;
                 } else {
                     alert('There was a problem calculating your estimate. Please check inputs.');
                 }

@@ -786,21 +786,8 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const dist = data.distance || 150;
-                    let base = scMoveSize === '2 - 3 Bedroom' ? 1000 : (scMoveSize === '4+ Bedroom' ? 1800 : 500);
-                    let packCharge = scPacking === 'Partial Packing' ? 250 : (scPacking === 'Full Packing' ? 500 : 0);
-                    let storCharge = scStorage === 'Storage Required' ? 300 : 0;
-                    let minP = base + (dist * 1.25) + packCharge + storCharge;
-                    let maxP = base + (dist * 1.75) + 120 + packCharge + storCharge;
-
-                    document.getElementById('sc-result-price').textContent = '$' + Math.round(minP) + ' – $' + Math.round(maxP);
-                    document.getElementById('sc-result-sub').textContent = 'Based on ' + dist + ' miles';
-                    document.getElementById('sc-sum-from').textContent = formData.get('zip_from');
-                    document.getElementById('sc-sum-to').textContent = formData.get('zip_to');
-                    document.getElementById('sc-sum-size').textContent = scMoveSize;
-                    document.getElementById('sc-sum-dist').textContent = dist + ' miles';
-
-                    scGoTo(5);
+                    window.location.href = data.redirect || '{{ route("front.thankyou") }}';
+                    return;
                 } else {
                     alert('Could not calculate estimate. Please check your inputs.');
                 }

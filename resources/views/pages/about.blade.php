@@ -76,10 +76,10 @@
         <div class="ms-about-hero-bar">
             <div class="container">
                 <ul class="ms-about-hero-stats">
-                    <li><strong>2021</strong><span>Founded</span></li>
-                    <li><strong>1,000+</strong><span>Movers listed</span></li>
-                    <li><strong>50</strong><span>States covered</span></li>
-                    <li><strong>FMCSA</strong><span>License checks</span></li>
+                    <li><strong>{{ number_format($moversCount ?? 0) }}</strong><span>Movers listed</span></li>
+                    <li><strong>{{ number_format($statesCount ?? 0) }}</strong><span>States covered</span></li>
+                    <li><strong>{{ number_format($citiesCount ?? 0) }}</strong><span>City guides</span></li>
+                    <li><strong>{{ number_format($reviewsCount ?? 0) }}</strong><span>Verified reviews</span></li>
                 </ul>
             </div>
         </div>
@@ -221,13 +221,6 @@
                         <span class="ms-about-meta-txt">
                             <small>Email</small>
                             <strong>contact@movesmooth.com</strong>
-                        </span>
-                    </a>
-                    <a href="tel:+14065059198" class="ms-about-meta-row">
-                        <span class="ms-about-meta-ico"><i class="fas fa-phone" aria-hidden="true"></i></span>
-                        <span class="ms-about-meta-txt">
-                            <small>Phone</small>
-                            <strong>+1 (406) 505-9198</strong>
                         </span>
                     </a>
                     <div class="ms-about-meta-row is-static">

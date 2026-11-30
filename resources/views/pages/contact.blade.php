@@ -56,13 +56,6 @@
 
                 <ul class="ms-cu-channels">
                     <li>
-                        <span class="ms-cu-ico"><i class="fas fa-phone" aria-hidden="true"></i></span>
-                        <div>
-                            <strong>Call us</strong>
-                            <a href="tel:+14065059198">+1 (406) 505-9198</a>
-                        </div>
-                    </li>
-                    <li>
                         <span class="ms-cu-ico"><i class="fas fa-envelope" aria-hidden="true"></i></span>
                         <div>
                             <strong>Email us</strong>

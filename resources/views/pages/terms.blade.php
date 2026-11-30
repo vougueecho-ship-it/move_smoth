@@ -227,7 +227,6 @@
                         <ul class="list-unstyled mb-0 small">
                             <li><i class="fas fa-envelope text-primary me-2"></i> Email: <strong>contact@movesmooth.com</strong></li>
                             <li><i class="fas fa-map-marker-alt text-primary me-2"></i> Address: <strong>5900 Balcones Drive STE 100, Austin, TX 78731</strong></li>
-                            <li><i class="fas fa-phone-alt text-primary me-2"></i> Phone: <strong>+1 (406) 505-9198</strong></li>
                         </ul>
                     </div>
                 </div>

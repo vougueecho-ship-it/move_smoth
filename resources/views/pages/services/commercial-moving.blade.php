@@ -183,7 +183,7 @@
                     </div>
                     <h3 class="fw-800 text-primary mb-3">Nights & Weekends</h3>
                     <p class="text-body small mb-4">We minimize downtime by scheduling packing, disassembly, and loading sessions during off-peak commercial hours, including nights, weekends, and holidays.</p>
-                    <a href="tel:+14065059198" class="btn btn-primary w-100 py-3 rounded-pill fw-bold"><i class="fas fa-phone-alt me-2"></i> Call Corporate Desk</a>
+                    <a href="{{ route('front.contact') }}" class="btn btn-primary w-100 py-3 rounded-pill fw-bold">Contact Us</a>
                 </div>
             </div>
         </div>

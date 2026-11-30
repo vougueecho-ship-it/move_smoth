@@ -5,7 +5,7 @@
 
 @section('custom_styles')
     <link rel="preload" as="image" href="{{ asset('images/ms-hero-bg-v2.jpg') }}" fetchpriority="high">
-    <link href="{{ asset('css/pages/home.css') }}?v=hm23" rel="stylesheet">
+    <link href="{{ asset('css/pages/home.css') }}?v=hm24" rel="stylesheet">
 @endsection
 
 @section('content')

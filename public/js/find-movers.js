@@ -183,36 +183,38 @@
     });
 
     // chips
-    $('chips').innerHTML =
-      QC.map(([k, l]) => {
-        const on = k === 'ver' ? f.ver : k === 'min' ? !!f.min : f.sv.has(k);
-        return `<button type="button" class="ch" data-k="${k}" aria-pressed="${on}">${l}</button>`;
-      }).join('') +
-      (f.state
-        ? `<button type="button" class="ch geo" data-g="state">${SN[f.state] || f.state} ×</button>`
-        : '') +
-      (f.city
-        ? `<button type="button" class="ch geo" data-g="city">${f.city.replace('|', ', ')} ×</button>`
-        : '') +
-      `<span class="cnt"><b>${L.length}</b> movers</span>`;
+    if ($('chips')) {
+      $('chips').innerHTML =
+        QC.map(([k, l]) => {
+          const on = k === 'ver' ? f.ver : k === 'min' ? !!f.min : f.sv.has(k);
+          return `<button type="button" class="ch" data-k="${k}" aria-pressed="${on}">${l}</button>`;
+        }).join('') +
+        (f.state
+          ? `<button type="button" class="ch geo" data-g="state">${SN[f.state] || f.state} ×</button>`
+          : '') +
+        (f.city
+          ? `<button type="button" class="ch geo" data-g="city">${f.city.replace('|', ', ')} ×</button>`
+          : '') +
+        `<span class="cnt"><b>${L.length}</b> movers</span>`;
 
-    document.querySelectorAll('.ch[data-k]').forEach((c) => {
-      c.onclick = () => {
-        const k = c.dataset.k;
-        if (k === 'ver') f.ver = !f.ver;
-        else if (k === 'min') f.min = f.min ? 0 : 4;
-        else if (f.sv.has(k)) f.sv.delete(k);
-        else f.sv.add(k);
-        f.lim = 9;
-        render();
-      };
-    });
-    document.querySelectorAll('.ch[data-g]').forEach((c) => {
-      c.onclick = () => {
-        f[c.dataset.g] = '';
-        render();
-      };
-    });
+      document.querySelectorAll('.ch[data-k]').forEach((c) => {
+        c.onclick = () => {
+          const k = c.dataset.k;
+          if (k === 'ver') f.ver = !f.ver;
+          else if (k === 'min') f.min = f.min ? 0 : 4;
+          else if (f.sv.has(k)) f.sv.delete(k);
+          else f.sv.add(k);
+          f.lim = 9;
+          render();
+        };
+      });
+      document.querySelectorAll('.ch[data-g]').forEach((c) => {
+        c.onclick = () => {
+          f[c.dataset.g] = '';
+          render();
+        };
+      });
+    }
 
     // grid
     $('grid').innerHTML = L.length
