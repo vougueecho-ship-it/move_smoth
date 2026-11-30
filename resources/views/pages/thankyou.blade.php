@@ -2,7 +2,6 @@
 
 @section('title', 'Thank You — Quote Request Confirmed | Move Smooth')
 @section('meta_description', 'Your Move Smooth relocation quote request has been confirmed. Verified licensed movers are preparing your personalized moving estimates.')
-@section('meta_robots', 'noindex, nofollow')
 
 @section('custom_styles')
     <link href="{{ asset('css/pages/thankyou.css') }}?v=ty1" rel="stylesheet">

@@ -1,7 +1,6 @@
 @extends('layouts.master')
 
 @section('title', 'Rate ' . $company->name . ' | Leave a Review | MoveSmooth')
-@section('meta_robots', 'noindex, nofollow')
 
 @section('custom_styles')
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">

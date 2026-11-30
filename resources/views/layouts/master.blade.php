@@ -20,13 +20,7 @@
     <meta name="google-site-verification" content="w8JFych0DrhcP4fFP6YqOkq_VHRM0oQECvcqpjuU0Jg" />
     <title>@yield('title', 'Move Smooth | Local & Long Distance Moving Company')</title>
     <meta name="description" content="@yield('meta_description', 'Move Smooth offers affordable local and long-distance moving services with professional movers, fast quotes, and stress-free relocation solutions.')">
-    @php
-        $robots = 'index, follow';
-        if (request()->has('q') || request()->path() === 'movers/search') {
-            $robots = 'noindex, follow';
-        }
-    @endphp
-    <meta name="robots" content="@yield('meta_robots', $robots)">
+    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
     @php
         $canonicalHost = str_contains(request()->getHost(), 'localhost') || str_contains(request()->getHost(), '127.0.0.1')
             ? request()->getSchemeAndHttpHost()

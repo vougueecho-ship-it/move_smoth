@@ -1,7 +1,6 @@
 @extends('layouts.master')
 
 @section('title', 'Register | MoveSmooth')
-@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <section class="py-5 bg-light" style="min-height: 80vh; display: flex; align-items: center;">
