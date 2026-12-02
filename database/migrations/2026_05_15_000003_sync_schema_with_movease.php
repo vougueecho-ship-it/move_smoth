@@ -62,7 +62,7 @@ return new class extends Migration
                 $table->foreign('claimed_by_user_id')->references('id')->on('users')->onDelete('set null');
             }
 
-            // Remove extra fields from MoveSmooth
+            // Remove extra fields from MoveSmoth
             $extras = ['seo_title', 'seo_description', 'cover_image', 'years_in_business', 'employees_count', 'services', 'service_areas', 'is_verified', 'is_featured', 'subscription_plan', 'subscription_expires_at'];
             foreach ($extras as $extra) {
                 if (Schema::hasColumn('companies', $extra)) $table->dropColumn($extra);

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Lead Assigned | Move Smooth</title>
+    <title>New Lead Assigned | Move Smoth</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -127,7 +127,7 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>Move Smooth</h1>
+            <h1>Move Smoth</h1>
             <p>Certified Moving Network Partner</p>
         </div>
 
@@ -183,9 +183,9 @@
 
         <!-- Footer -->
         <div class="footer">
-            <p>This lead was dispatched by the <strong>Move Smooth</strong> administration.</p>
-            <p>&copy; {{ date('Y') }} Move Smooth. All rights reserved.</p>
-            <p>Need support? Contact us at <a href="mailto:contact@movesmooth.com">contact@movesmooth.com</a></p>
+            <p>This lead was dispatched by the <strong>Move Smoth</strong> administration.</p>
+            <p>&copy; {{ date('Y') }} Move Smoth. All rights reserved.</p>
+            <p>Need support? Contact us at <a href="mailto:contact@movesmoth.com">contact@movesmoth.com</a></p>
         </div>
     </div>
 </body>

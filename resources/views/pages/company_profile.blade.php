@@ -3,34 +3,38 @@
 
 @section('title', $company->meta_title)
 @section('meta_description', $company->meta_description)
+@section('og_title', \Illuminate\Support\Str::limit($company->name . ($company->city ? ' — ' . $company->city : '') . ' | Move Smoth', 60, ''))
+@section('og_description', \Illuminate\Support\Str::limit($company->meta_description, 145))
+@section('og_image', $company->logo_url ?: asset('images/ms-hero-movers.jpg'))
 
 @section('schema_breadcrumb')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "{{ url('/') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 2,
-            "name": "Movers",
-            "item": "{{ route('front.movers') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 3,
-            "name": "{{ addslashes($company->name) }}",
-            "item": "{{ url()->current() }}"
-        }
-    ]
-}
-</script>
+@php
+    $breadcrumbSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            [
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => 'Home',
+                'item' => url('/'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => 'Movers',
+                'item' => route('front.movers'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 3,
+                'name' => $company->name,
+                'item' => url()->current(),
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('schema')
@@ -70,207 +74,152 @@
     ]));
     $displayFullAddress = implode(', ', $displayAddressParts);
 
+    $locationLabel = trim($schemaCity . ($schemaStateName ? ', ' . $schemaStateName : ($schemaStateCode ? ', ' . $schemaStateCode : '')));
+    $serviceMap = [
+        'local' => 'local moving',
+        'long_distance' => 'long-distance interstate moving',
+        'commercial' => 'commercial and office relocations',
+        'packing' => 'professional packing and crating',
+        'storage' => 'secure storage solutions',
+        'residential' => 'residential household moves',
+    ];
+    $parsedServices = array_values(array_filter(array_map('trim', explode(',', (string) ($company->service_type ?? '')))));
+    $offeredList = collect($parsedServices)->map(fn($s) => $serviceMap[$s] ?? null)->filter()->values()->all();
+    $offeredText = !empty($offeredList) ? implode(', ', $offeredList) : 'local and long-distance moving services';
+
+    $dotText = $company->dot_number ? 'USDOT #' . $company->dot_number : null;
+    $mcText = $company->mc_number ? 'MC #' . $company->mc_number : null;
+    $licenseBits = array_values(array_filter([$dotText, $mcText]));
+    $licenseAnswer = !empty($licenseBits)
+        ? $company->name . ' holds ' . implode(' and ', $licenseBits) . ($locationLabel ? ' and operates out of ' . $locationLabel : '') . '. Customers can verify active authority and insurance directly on the FMCSA SAFER database before booking.'
+        : $company->name . ($locationLabel ? ' operates in ' . $locationLabel : '') . '. Always confirm active state or federal carrier authority and cargo insurance certificates prior to booking.';
+
+    $revCountNum = $approvedReviews->count();
+    $revAvgStr = $revCountNum > 0 ? number_format((float) $approvedReviews->avg('rating'), 1) : null;
+    $ratingAnswer = $revCountNum > 0
+        ? $company->name . ' currently holds an average rating of ' . $revAvgStr . ' out of 5 based on ' . $revCountNum . ' approved customer ' . ($revCountNum === 1 ? 'review' : 'reviews') . ' on Move Smoth.'
+        : $company->name . ' does not yet have published customer reviews on Move Smoth. Past customers can submit a verified move review directly from this profile.';
+
+    $contactMethod = $company->phone
+        ? 'Call ' . $company->name . ' at ' . $company->phone . ' or request a written estimate directly through the quote form on this Move Smoth profile.'
+        : 'Use the quote form on this Move Smoth profile to request a written moving estimate from ' . $company->name . '.';
+
     $profileFaqs = [
         [
-            'q' => 'Is ' . $company->name . ' a licensed moving company?',
-            'a' => $company->name . ' should maintain the required licenses and operating authority for the services it provides. Customers should verify the company\'s current licensing and insurance information before booking a move.',
+            'q' => 'What USDOT or MC license does ' . $company->name . ' hold?',
+            'a' => $licenseAnswer,
         ],
         [
-            'q' => 'What moving services does ' . $company->name . ' offer?',
-            'a' => $company->name . ' may offer local moving, long-distance moving, residential moving, commercial moving, packing, unpacking, and storage services. Contact the company directly to confirm the services available for your move.',
+            'q' => 'What moving services does ' . $company->name . ' offer' . ($locationLabel ? ' in ' . $locationLabel : '') . '?',
+            'a' => $company->name . ($locationLabel ? ' serves ' . $locationLabel . ' and surrounding routes with ' : ' provides ') . $offeredText . '.',
         ],
         [
-            'q' => 'How much does ' . $company->name . ' charge?',
-            'a' => 'Moving costs vary based on factors such as distance, home size, moving date, and additional services. Request a free moving quote for pricing tailored to your move.',
+            'q' => 'What is the customer rating for ' . $company->name . '?',
+            'a' => $ratingAnswer,
         ],
         [
-            'q' => 'Are the reviews for ' . $company->name . ' verified?',
-            'a' => 'The reviews displayed on our website go through our review verification process to improve accuracy and help customers make informed moving decisions.',
-        ],
-        [
-            'q' => 'Does ' . $company->name . ' provide storage solutions?',
-            'a' => 'Storage options may vary depending on the company\'s services. Contact ' . $company->name . ' to check the availability of short-term or long-term storage.',
-        ],
-        [
-            'q' => 'Is moving insurance available?',
-            'a' => 'Most moving companies offer basic valuation coverage, and some may provide additional protection options. Ask ' . $company->name . ' about the coverage available for your move.',
-        ],
-        [
-            'q' => 'How can I request a quote from ' . $company->name . '?',
-            'a' => 'You can request a free moving quote by contacting the company directly or by using the quote request form on our website. Providing accurate move details helps you receive a more accurate estimate.',
+            'q' => 'How do I contact ' . $company->name . ' for a quote?',
+            'a' => $contactMethod,
         ],
     ];
+
+    $cleanReviewText = function (?string $text): string {
+        $decoded = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return trim(preg_replace('/\s+/', ' ', $decoded));
+    };
+
+    $identifiers = [];
+    if (!empty($company->dot_number)) {
+        $identifiers[] = [
+            '@type' => 'PropertyValue',
+            'propertyID' => 'USDOT',
+            'value' => (string) $company->dot_number,
+        ];
+    }
+    if (!empty($company->mc_number)) {
+        $identifiers[] = [
+            '@type' => 'PropertyValue',
+            'propertyID' => 'MC',
+            'value' => (string) $company->mc_number,
+        ];
+    }
+
+    $addressSchema = array_filter([
+        '@type' => 'PostalAddress',
+        'streetAddress' => $schemaStreetClean !== 'Address on file' ? $schemaStreetClean : null,
+        'addressLocality' => $schemaCity ?: null,
+        'addressRegion' => $schemaStateCode ?: null,
+        'postalCode' => $schemaPostalCode ?: null,
+        'addressCountry' => 'US',
+    ]);
+
+    $reviewSchemas = $approvedReviews->take(5)->map(function ($review) use ($cleanReviewText) {
+        return [
+            '@type' => 'Review',
+            'author' => [
+                '@type' => 'Person',
+                'name' => $cleanReviewText($review->name ?: 'Verified Customer'),
+            ],
+            'datePublished' => optional($review->created_at)->toIso8601String(),
+            'reviewBody' => $cleanReviewText($review->comment),
+            'reviewRating' => [
+                '@type' => 'Rating',
+                'ratingValue' => (string) $review->rating,
+                'bestRating' => '5',
+                'worstRating' => '1',
+            ],
+        ];
+    })->values()->all();
+
+    $movingCompanySchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'MovingCompany',
+        '@id' => url()->current() . '#movingcompany',
+        'name' => $company->name,
+        'image' => $company->logo_url ?: asset('images/logo.png'),
+        'telephone' => $company->phone ?: '+1-406-505-9198',
+        'email' => $company->email ?: 'contact@movesmoth.com',
+        'url' => url()->current(),
+        'address' => $addressSchema,
+        'isPartOf' => [
+            '@id' => 'https://movesmoth.com/#website',
+        ],
+    ];
+    if (!empty($identifiers)) {
+        $movingCompanySchema['identifier'] = $identifiers;
+    }
+    if ($locationLabel !== '') {
+        $movingCompanySchema['areaServed'] = [
+            '@type' => 'Place',
+            'name' => $locationLabel,
+        ];
+    }
+    if ($revCountNum > 0) {
+        $movingCompanySchema['aggregateRating'] = [
+            '@type' => 'AggregateRating',
+            'ratingValue' => $revAvgStr,
+            'reviewCount' => (string) $revCountNum,
+            'bestRating' => '5',
+            'worstRating' => '1',
+        ];
+        $movingCompanySchema['review'] = $reviewSchemas;
+    }
+
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn($faq) => [
+            '@type' => 'Question',
+            'name' => $faq['q'],
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $faq['a'],
+            ],
+        ], $profileFaqs),
+    ];
 @endphp
-<!-- Moving Company Local Business Schema -->
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "MovingCompany",
-    "@@id": "{{ url()->current() }}#movingcompany",
-    "name": "{{ addslashes($company->name) }}",
-    "image": "{{ $company->logo_url ?: asset('images/logo.png') }}",
-    "telephone": "{{ $company->phone ?: '+1 406 505 9198' }}",
-    "email": "{{ $company->email ?: 'contact@movesmooth.com' }}",
-    "url": "{{ url()->current() }}",
-    "author": {
-        "@@type": "Organization",
-        "name": "Move Smooth"
-    },
-    "address": {
-        "@@type": "PostalAddress",
-        "streetAddress": "{{ addslashes($schemaStreetClean) }}",
-        "addressLocality": "{{ addslashes($schemaCity) }}",
-        "addressRegion": "{{ $schemaStateCode }}",
-        "postalCode": "{{ $schemaPostalCode }}",
-        "addressCountry": "US"
-    },
-    "contactPoint": {
-        "@@type": "ContactPoint",
-        "telephone": "{{ $company->phone ?: '+1 406 505 9198' }}",
-        "contactType": "Customer service",
-        "email": "{{ $company->email ?: 'contact@movesmooth.com' }}",
-        "url": "{{ url()->current() }}",
-        "address": {
-            "@@type": "PostalAddress",
-            "streetAddress": "{{ addslashes($schemaStreetClean) }}",
-            "addressLocality": "{{ addslashes($schemaCity) }}",
-            "addressRegion": "{{ $schemaStateCode }}",
-            "postalCode": "{{ $schemaPostalCode }}",
-            "addressCountry": "US"
-        }
-    }
-    @if($approvedReviews->count() > 0)
-    ,"aggregateRating": {
-        "@@type": "AggregateRating",
-        "ratingValue": "{{ number_format($approvedReviews->avg('rating'), 1) }}",
-        "reviewCount": "{{ $approvedReviews->count() }}"
-    },
-    "review": [
-        @foreach($approvedReviews->take(5) as $review)
-        {
-            "@@type": "Review",
-            "author": {
-                "@@type": "Person",
-                "name": "{{ addslashes($review->name ?: 'Verified Customer') }}"
-            },
-            "datePublished": "{{ $review->created_at->toIso8601String() }}",
-            "reviewBody": "{{ addslashes(strip_tags($review->comment)) }}",
-            "reviewRating": {
-                "@@type": "Rating",
-                "ratingValue": "{{ $review->rating }}"
-            }
-        }
-        @if(!$loop->last)
-        ,
-        @endif
-        @endforeach
-    ]
-    @endif
-}
-</script>
-
-<!-- Product Schema for Relocation Services -->
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "Product",
-    "@@id": "{{ url()->current() }}#product",
-    "name": "Professional Moving Service by {{ addslashes($company->name) }}",
-    "description": "Licensed local and long-distance moving and relocation services by {{ addslashes($company->name) }} in {{ addslashes($schemaCity) }}, {{ $schemaStateCode }}.",
-    "image": "{{ $company->logo_url ?: asset('images/logo.png') }}",
-    "brand": {
-        "@@type": "Brand",
-        "name": "{{ addslashes($company->name) }}"
-    },
-    "author": {
-        "@@type": "Organization",
-        "name": "Move Smooth"
-    }
-    @if($approvedReviews->count() > 0)
-    ,"aggregateRating": {
-        "@@type": "AggregateRating",
-        "ratingValue": "{{ number_format($approvedReviews->avg('rating'), 1) }}",
-        "reviewCount": "{{ $approvedReviews->count() }}",
-        "bestRating": "5",
-        "worstRating": "1"
-    },
-    "review": [
-        @foreach($approvedReviews->take(5) as $review)
-        {
-            "@@type": "Review",
-            "author": {
-                "@@type": "Person",
-                "name": "{{ addslashes($review->name ?: 'Verified Customer') }}"
-            },
-            "datePublished": "{{ $review->created_at->toIso8601String() }}",
-            "reviewBody": "{{ addslashes(strip_tags($review->comment)) }}",
-            "reviewRating": {
-                "@@type": "Rating",
-                "ratingValue": "{{ $review->rating }}",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        }
-        @if(!$loop->last)
-        ,
-        @endif
-        @endforeach
-    ]
-    @else
-    ,"aggregateRating": {
-        "@@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "1",
-        "bestRating": "5",
-        "worstRating": "1"
-    },
-    "review": [
-        {
-            "@@type": "Review",
-            "author": {
-                "@@type": "Person",
-                "name": "Move Smooth Customer"
-            },
-            "datePublished": "{{ date('c') }}",
-            "reviewBody": "Excellent, highly professional moving services provided. Very satisfied with the experience.",
-            "reviewRating": {
-                "@@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        }
-    ]
-    @endif
-    ,"offers": {
-        "@@type": "AggregateOffer",
-        "priceCurrency": "USD",
-        "lowPrice": "150",
-        "highPrice": "5000",
-        "offerCount": "100"
-    }
-}
-</script>
-
-<!-- FAQPage Schema -->
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "FAQPage",
-    "mainEntity": [
-        @foreach($profileFaqs as $faq)
-        {
-            "@@type": "Question",
-            "name": "{{ addslashes($faq['q']) }}",
-            "acceptedAnswer": {
-                "@@type": "Answer",
-                "text": "{{ addslashes($faq['a']) }}"
-            }
-        }@if(!$loop->last),@endif
-        @endforeach
-    ]
-}
-</script>
+<script type="application/ld+json">{!! json_encode($movingCompanySchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_styles')
@@ -312,7 +261,7 @@
     $serviceLine = collect($services)->map(fn ($s) => $serviceLabels[$s] ?? null)->filter()->take(3)->implode(', ');
 @endphp
 
-{{-- Company profile — hero + tabs + sidebar (MoveSmooth colors) --}}
+{{-- Company profile — hero + tabs + sidebar (MoveSmoth colors) --}}
 <div class="ms-cp" id="top">
 
     <section class="ms-cp-hero">
@@ -545,7 +494,19 @@
                                     @if($review->title)
                                         <h3 class="ms-cp-rv-title">{{ $review->title }}</h3>
                                     @endif
-                                    <p class="ms-cp-rv-text">{{ $review->comment }}</p>
+                                    @php
+                                        $rvComment = trim((string) $review->comment);
+                                        $isLongRv = mb_strlen($rvComment) > 220;
+                                    @endphp
+                                    @if($isLongRv)
+                                        <p class="ms-cp-rv-text">
+                                            <span class="ms-cp-rv-short">{{ \Illuminate\Support\Str::limit($rvComment, 220, '...') }}</span>
+                                            <span class="ms-cp-rv-full" hidden>{{ $rvComment }}</span>
+                                            <button type="button" class="ms-cp-rv-more" onclick="toggleReviewText(this)" aria-expanded="false">Read more</button>
+                                        </p>
+                                    @else
+                                        <p class="ms-cp-rv-text">{{ $rvComment }}</p>
+                                    @endif
                                     @if(count($facts))
                                         <p class="ms-cp-rv-facts">
                                             @foreach($facts as $i => $fact)
@@ -717,7 +678,7 @@
                             @if($company->description)
                                 {!! $company->description !!}
                             @else
-                                <p>{{ $company->name }} is listed on Move Smooth{{ $cityStateStr ? ' serving customers in ' . $cityStateStr : '' }}. Review their licensing credentials, service coverage, and customer feedback before requesting a binding estimate.</p>
+                                <p>{{ $company->name }} is listed on Move Smoth{{ $cityStateStr ? ' serving customers in ' . $cityStateStr : '' }}. Review their licensing credentials, service coverage, and customer feedback before requesting a binding estimate.</p>
                             @endif
                         </div>
 
@@ -1160,6 +1121,21 @@ function toggleFaq(btn) {
     if (!wasOpen) {
         item.classList.add('open');
     }
+}
+
+/* ---- Review Read More Toggle ---- */
+function toggleReviewText(btn) {
+    const wrap = btn.closest('.ms-cp-rv-text');
+    if (!wrap) return;
+    const shortEl = wrap.querySelector('.ms-cp-rv-short');
+    const fullEl = wrap.querySelector('.ms-cp-rv-full');
+    if (!shortEl || !fullEl) return;
+
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    shortEl.hidden = !expanded;
+    fullEl.hidden = expanded;
+    btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    btn.textContent = expanded ? 'Read more' : 'Show less';
 }
 </script>
 @endsection

@@ -1,6 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Thank You - Quote Request Sent | MoveSmooth')
+@section('title', 'Thank You - Quote Request Sent | MoveSmoth')
+@section('meta_robots', 'noindex, nofollow')
 @section('meta_description', 'Your quote request has been sent successfully. The moving company will contact you shortly with estimates.')
 
 @section('content')

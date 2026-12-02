@@ -54,7 +54,7 @@ class Company extends Model
     {
         $manualTitle = $this->getRawOriginal('meta_title');
         if (!empty($manualTitle)) {
-            return $manualTitle;
+            return Str::limit($manualTitle, 60, '');
         }
 
         $location = '';
@@ -73,28 +73,34 @@ class Company extends Model
         $pattern = $id % 3;
 
         if ($pattern === 0) {
-            if ($hasRating) {
-                return "{$this->name} - Movers in {$locationStr} | {$ratingVal} Star Reviews & Quotes";
-            }
-            return "{$this->name} - Movers in {$locationStr} | Free Moving Quotes";
+            $candidate = $hasRating
+                ? "{$this->name} ({$locationStr}) | {$ratingVal}★ Reviews"
+                : "{$this->name} - Movers in {$locationStr} | Move Smoth";
         } elseif ($pattern === 1) {
-            if ($hasRating) {
-                return "Best Movers in {$locationStr}: {$this->name} | Reviews & Pricing";
-            }
-            return "Top Movers in {$locationStr} | {$this->name} Relocation Services";
+            $candidate = $hasRating
+                ? "{$this->name} in {$locationStr} | Reviews & Quotes"
+                : "{$this->name} | {$locationStr} Movers | Move Smoth";
         } else {
-            if ($this->dot_number) {
-                return "{$this->name} | {$locationStr} Moving Services & USDOT #{$this->dot_number}";
-            }
-            return "{$this->name} | {$locationStr} Local & Long Distance Movers";
+            $candidate = $this->dot_number
+                ? "{$this->name} | {$locationStr} | USDOT #{$this->dot_number}"
+                : "{$this->name} | {$locationStr} Movers | Move Smoth";
         }
+
+        if (strlen($candidate) > 60) {
+            $candidate = Str::limit("{$this->name} | {$locationStr}", 47, '') . ' | Move Smoth';
+        }
+        if (strlen($candidate) > 60) {
+            $candidate = Str::limit($this->name, 47, '') . ' | Move Smoth';
+        }
+
+        return Str::limit($candidate, 60, '');
     }
 
     public function getMetaDescriptionAttribute(): string
     {
         $manualDesc = $this->getRawOriginal('meta_description');
         if (!empty($manualDesc)) {
-            return $manualDesc;
+            return Str::limit($manualDesc, 155, '');
         }
 
         $location = '';
@@ -102,44 +108,32 @@ class Company extends Model
             $location .= $this->city;
         }
         if ($this->state) {
-            $location .= ($location ? ', ' : '') . ($this->state->name ?? $this->state->code);
+            $location .= ($location ? ', ' : '') . ($this->state->code ?? $this->state->name);
         }
         $locationStr = $location ?: 'your area';
 
-        // Parse services
-        $services = [];
-        $serviceTypes = explode(',', $this->service_type ?: '');
-        foreach ($serviceTypes as $s) {
-            $s = trim($s);
-            if ($s === 'local') $services[] = 'local moving';
-            if ($s === 'long_distance') $services[] = 'long-distance relocation';
-            if ($s === 'commercial') $services[] = 'commercial office moves';
-            if ($s === 'storage') $services[] = 'storage solutions';
-        }
-        $servicesStr = !empty($services) ? implode(', ', $services) : 'professional relocation';
-
-        // Rating & reviews
         $reviewCount = $this->reviews->where('status', 'approved')->count();
         $ratingVal = (float)$this->rating;
         if ($ratingVal > 0 && $reviewCount > 0) {
-            $reviewsStr = "Rated {$ratingVal}/5 stars based on {$reviewCount} verified customer reviews.";
+            $reviewsStr = "Rated {$ratingVal}/5 across {$reviewCount} verified reviews.";
         } else {
-            $reviewsStr = "Read verified customer reviews, licensing details, and service info.";
+            $reviewsStr = "Compare services, USDOT licensing, and customer reviews.";
         }
 
         $dotStr = $this->dot_number ? " (USDOT #{$this->dot_number})" : "";
-        $licensingStr = $this->dot_number ? "licensed under USDOT #{$this->dot_number}" : "fully licensed and insured";
 
         $id = $this->id ?: 1;
         $pattern = $id % 3;
 
         if ($pattern === 0) {
-            return "Looking for trusted movers in {$locationStr}? {$reviewsStr} Get a free, no-obligation moving quote from {$this->name} today!";
+            $desc = "Read verified reviews for {$this->name} in {$locationStr}{$dotStr}. {$reviewsStr} Request a free quote on Move Smoth today.";
         } elseif ($pattern === 1) {
-            return "Get verified details for {$this->name} in {$locationStr}{$dotStr}. Check customer ratings, service options, and contact information. Fast, stress-free moving quotes!";
+            $desc = "Verified profile for {$this->name} in {$locationStr}{$dotStr}. {$reviewsStr} Compare movers and request free quotes on Move Smoth.";
         } else {
-            return "Hire professional movers from {$this->name} in {$locationStr}. Specializing in {$servicesStr}. Fully {$licensingStr} for a safe, smooth relocation. Request your free estimate now!";
+            $desc = "Need licensed movers in {$locationStr}? Check {$this->name}{$dotStr} ratings, services, and reviews—then request a free quote on Move Smoth.";
         }
+
+        return Str::limit(trim(preg_replace('/\s+/', ' ', $desc)), 155, '');
     }
 
     public function getLogoUrlAttribute(): ?string

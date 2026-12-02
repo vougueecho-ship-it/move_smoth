@@ -1,6 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Company Registration | MoveSmooth')
+@section('title', 'Company Registration | MoveSmoth')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('custom_styles')
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -292,7 +293,7 @@
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="terms" required>
                                     <label class="form-check-label text-muted small fw-semibold" for="terms">
-                                        I agree to the <a href="{{ route('front.terms') }}" target="_blank" class="text-primary text-decoration-underline">Terms and Conditions</a> and privacy policies of MoveSmooth.
+                                        I agree to the <a href="{{ route('front.terms') }}" target="_blank" class="text-primary text-decoration-underline">Terms and Conditions</a> and privacy policies of MoveSmoth.
                                     </label>
                                 </div>
                             </div>

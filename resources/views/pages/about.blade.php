@@ -1,7 +1,10 @@
 @extends('layouts.master')
 
-@section('title', 'About Move Smooth | Trusted Professional Movers')
-@section('meta_description', 'Discover the Move Smooth journey. Learn how our team of logistics and tech professionals is transforming the relocation industry through transparency, FMCSA licensing verification, and smart compare tools.')
+@section('title', 'About Move Smoth | Trusted Moving Company Directory')
+@section('meta_description', 'Learn how Move Smoth verifies FMCSA licensing, surfaces real customer reviews, and offers smart moving cost tools to help you book with confidence.')
+@section('og_title', 'About Move Smoth | FMCSA Verified Moving Directory')
+@section('og_description', 'See how Move Smoth verifies USDOT records and surfaces real customer reviews.')
+@section('og_image', asset('images/about-hero.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -17,29 +20,19 @@
 @endsection
 
 @section('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "AboutPage",
-    "@@id": "{{ url()->current() }}#aboutpage",
-    "url": "{{ url()->current() }}",
-    "name": "About Move Smooth | Trusted Professional Movers",
-    "description": "Discover the Move Smooth journey. Learn how our team of logistics and tech professionals is transforming the relocation industry through transparency, FMCSA licensing verification, and smart compare tools.",
-    "mainEntity": {
-        "@@type": "Organization",
-        "@@id": "{{ url('/') }}#organization",
-        "name": "Move Smooth",
-        "url": "{{ url('/') }}",
-        "logo": "{{ asset('images/logo.png') }}",
-        "contactPoint": {
-            "@@type": "ContactPoint",
-            "telephone": "+1-406-505-9198",
-            "contactType": "customer service",
-            "email": "contact@movesmooth.com"
-        }
-    }
-}
-</script>
+@php
+    $aboutSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'AboutPage',
+        '@id' => url()->current() . '#aboutpage',
+        'url' => url()->current(),
+        'name' => 'About Move Smoth | Trusted Moving Company Directory',
+        'description' => 'Learn how Move Smoth verifies FMCSA licensing, surfaces real customer reviews, and offers smart moving cost tools to help you book with confidence.',
+        'isPartOf' => ['@id' => 'https://movesmoth.com/#website'],
+        'mainEntity' => ['@id' => 'https://movesmoth.com/#organization'],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($aboutSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_styles')
@@ -63,7 +56,7 @@
                 <span>About</span>
             </nav>
 
-            <p class="ms-about-hero-brand">Move Smooth</p>
+            <p class="ms-about-hero-brand">Move Smoth</p>
             <h1>The clearer way to research movers before you book</h1>
             <p class="ms-about-hero-lead">We verify licensing signals, surface real reviews, and give you planning tools — so relocating starts with facts, not guesswork.</p>
 
@@ -91,8 +84,8 @@
             <p class="ms-about-label">Our origin</p>
             <h2>A platform born from relocation frustration</h2>
             <div class="ms-about-prose">
-                <p>Move Smooth started when developers and logistics managers on our founding team watched the same pattern repeat: families spent days comparing movers, then still could not tell which companies were fully licensed carriers and which were brokers or unverified operators.</p>
-                <p>Hidden fees, thin insurance coverage, and hard-to-check credentials made a normal household move feel like a gamble. We built Move Smooth to put verification, ratings, and comparison tools in one place so people can research first — then choose with clearer context.</p>
+                <p>Move Smoth started when developers and logistics managers on our founding team watched the same pattern repeat: families spent days comparing movers, then still could not tell which companies were fully licensed carriers and which were brokers or unverified operators.</p>
+                <p>Hidden fees, thin insurance coverage, and hard-to-check credentials made a normal household move feel like a gamble. We built Move Smoth to put verification, ratings, and comparison tools in one place so people can research first — then choose with clearer context.</p>
             </div>
         </div>
     </section>
@@ -176,7 +169,7 @@
         <div class="container">
             <div class="ms-about-tools-head">
                 <p class="ms-about-label">Platform tools</p>
-                <h2>What you can do on Move Smooth today</h2>
+                <h2>What you can do on Move Smoth today</h2>
             </div>
             <div class="ms-about-tools-grid">
                 <a href="{{ route('front.calculator') }}" class="ms-about-tool">
@@ -209,18 +202,25 @@
             <div class="ms-about-company-panel">
                 <div class="ms-about-company-main">
                     <p class="ms-about-label">Accountability</p>
-                    <h2>Who operates Move Smooth</h2>
-                    <p>Move Smooth is operated by <strong>LeadmotionX LLC</strong>, registered in Texas. We are not a moving carrier or freight broker, so we do not hold a USDOT or MC number of our own. Our role is to help consumers research licensed carriers and plan with clearer information.</p>
+                    <h2>Who operates Move Smoth</h2>
+                    <p>Move Smoth is operated by <strong>LeadmotionX LLC</strong>, registered in Texas. We are not a moving carrier or freight broker, so we do not hold a USDOT or MC number of our own. Our role is to help consumers research licensed carriers and plan with clearer information.</p>
                     <p>Licensed movers can claim a profile, update credentials, or report a listing issue through our mover relations team.</p>
                     <a href="{{ route('front.contact') }}" class="ms-about-link-plain">Contact the team →</a>
                 </div>
 
                 <div class="ms-about-company-meta">
-                    <a href="mailto:contact@movesmooth.com" class="ms-about-meta-row">
+                    <a href="mailto:contact@movesmoth.com" class="ms-about-meta-row">
                         <span class="ms-about-meta-ico"><i class="fas fa-envelope" aria-hidden="true"></i></span>
                         <span class="ms-about-meta-txt">
                             <small>Email</small>
-                            <strong>contact@movesmooth.com</strong>
+                            <strong>contact@movesmoth.com</strong>
+                        </span>
+                    </a>
+                    <a href="tel:+14065059198" class="ms-about-meta-row">
+                        <span class="ms-about-meta-ico"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                        <span class="ms-about-meta-txt">
+                            <small>National Support Line</small>
+                            <strong>+1 (406) 505-9198</strong>
                         </span>
                     </a>
                     <div class="ms-about-meta-row is-static">

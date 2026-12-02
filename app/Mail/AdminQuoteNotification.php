@@ -32,7 +32,7 @@ class AdminQuoteNotification extends Mailable
         $fromZip = $this->quote->zip_from;
         $toZip = $this->quote->zip_to;
         return new Envelope(
-            subject: "New Quote Request Received: {$moveSize} (From {$fromZip} to {$toZip}) | Move Smooth Admin",
+            subject: "New Quote Request Received: {$moveSize} (From {$fromZip} to {$toZip}) | Move Smoth Admin",
         );
     }
 

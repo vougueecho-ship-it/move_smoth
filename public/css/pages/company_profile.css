@@ -704,6 +704,22 @@
     color: #3A4658;
 }
 
+.ms-cp-rv-more {
+    border: 0;
+    background: none;
+    padding: 0;
+    margin-left: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #DE6834;
+    cursor: pointer;
+}
+
+.ms-cp-rv-more:hover {
+    text-decoration: underline;
+}
+
 .ms-cp-rv-facts {
     display: flex;
     flex-wrap: wrap;

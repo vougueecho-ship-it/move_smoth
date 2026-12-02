@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Admin Login | MoveSmooth')
+@section('title', 'Admin Login | MoveSmoth')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')

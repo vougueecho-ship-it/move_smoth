@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Quote Request Received | Move Smooth Admin</title>
+    <title>New Quote Request Received | Move Smoth Admin</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -122,7 +122,7 @@
     <div class="container">
         {{-- Header --}}
         <div class="header">
-            <h1>Move Smooth Admin</h1>
+            <h1>Move Smoth Admin</h1>
             <p>Notification Center</p>
         </div>
 
@@ -184,8 +184,8 @@
 
         {{-- Footer --}}
         <div class="footer">
-            <p>Sent automatically by Move Smooth Notification Center.</p>
-            <p>&copy; {{ date('Y') }} Move Smooth. All rights reserved.</p>
+            <p>Sent automatically by Move Smoth Notification Center.</p>
+            <p>&copy; {{ date('Y') }} Move Smoth. All rights reserved.</p>
         </div>
     </div>
 </body>

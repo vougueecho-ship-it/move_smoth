@@ -18,24 +18,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="w8JFych0DrhcP4fFP6YqOkq_VHRM0oQECvcqpjuU0Jg" />
-    <title>@yield('title', 'Move Smooth | Local & Long Distance Moving Company')</title>
-    <meta name="description" content="@yield('meta_description', 'Move Smooth offers affordable local and long-distance moving services with professional movers, fast quotes, and stress-free relocation solutions.')">
-    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
     @php
+        $pageTitle = trim($__env->yieldContent('title')) ?: 'Best Moving Companies 2026 | Move Smoth';
+        $pageDesc  = trim($__env->yieldContent('meta_description')) ?: 'Compare licensed local and long-distance moving companies near you. Read verified reviews and get free moving quotes with Move Smoth.';
+        $ogTitle   = trim($__env->yieldContent('og_title')) ?: $pageTitle;
+        $ogDesc    = trim($__env->yieldContent('og_description')) ?: $pageDesc;
+        $ogType    = trim($__env->yieldContent('og_type')) ?: 'website';
+
+        $robots = 'index, follow';
+        if (request()->hasAny(['q', 'search', 'category', 'state', 'sort']) || request()->path() === 'movers/search') {
+            $robots = 'noindex, follow';
+        }
+
         $canonicalHost = str_contains(request()->getHost(), 'localhost') || str_contains(request()->getHost(), '127.0.0.1')
             ? request()->getSchemeAndHttpHost()
             : 'https://movesmoth.com';
-        // Canonical stays on the clean path (no ?page=) so pagination does not dilute the primary URL.
-        $canonicalUrl = rtrim($canonicalHost, '/') . '/' . ltrim(request()->path() === '/' ? '' : request()->path(), '/');
+        $baseCanonical = rtrim($canonicalHost, '/') . (request()->path() === '/' ? '/' : '/' . ltrim(request()->path(), '/'));
+
+        $isFilterQuery = request()->hasAny(['q', 'search', 'category', 'state', 'sort']);
+        $pageNum = (int) request()->query('page', 1);
+        $canonicalUrl = (!$isFilterQuery && $pageNum > 1)
+            ? $baseCanonical . '?page=' . $pageNum
+            : $baseCanonical;
+
         $ogImage = trim($__env->yieldContent('og_image'));
         if ($ogImage === '') {
             $ogImage = rtrim($canonicalHost, '/') . '/images/ms-hero-movers.jpg';
         }
-        
-        // Hreflang should only be present on canonical pages (URLs without query strings / parameters)
-        // to prevent search crawlers from flagging mismatches or self-referential conflicts.
+
+        // Hreflang only on clean non-filtered canonical pages
         $showHreflang = empty(request()->query());
     @endphp
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDesc }}">
+    <meta name="robots" content="@yield('meta_robots', $robots)">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     
     @if($showHreflang)
@@ -46,15 +62,16 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/favicon.png') }}">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="@yield('title', 'Move Smooth | Local & Long Distance Moving Company')">
-    <meta property="og:description" content="@yield('meta_description', 'Move Smooth offers affordable local and long-distance moving services with professional movers, fast quotes, and stress-free relocation solutions.')">
-    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $ogTitle }}">
+    <meta property="og:description" content="{{ $ogDesc }}">
+    <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
-    <meta property="og:site_name" content="Move Smooth">
+    <meta property="og:site_name" content="Move Smoth">
     <meta property="og:image" content="{{ $ogImage }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'Move Smooth | Local & Long Distance Moving Company')">
-    <meta name="twitter:description" content="@yield('meta_description', 'Move Smooth offers affordable local and long-distance moving services with professional movers, fast quotes, and stress-free relocation solutions.')">
+    <meta name="twitter:site" content="@movesmoth">
+    <meta name="twitter:title" content="{{ $ogTitle }}">
+    <meta name="twitter:description" content="{{ $ogDesc }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
 
     <!-- Early Connection to CDNs (Preconnect) -->
@@ -93,57 +110,78 @@
     @yield('custom_styles')
 
     <!-- Global WebPage & Organization Schema (YMYL & Brand Entity) -->
-    <script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@@graph": [
-            {
-                "@@type": "Organization",
-                "@@id": "https://movesmoth.com/#organization",
-                "name": "Move Smoth",
-                "alternateName": "Move Smooth",
-                "url": "https://movesmoth.com",
-                "logo": {
-                    "@@type": "ImageObject",
-                    "url": "{{ asset('images/logo.png') }}",
-                    "caption": "Move Smoth Logo"
-                },
-                "description": "Move Smoth is a high-authority moving directory simplifying the relocation process through verified FMCSA/USDOT data and smart moving cost tools.",
-                "contactPoint": {
-                    "@@type": "ContactPoint",
-                    "telephone": "+1 406 505 9198",
-                    "contactType": "customer service",
-                    "email": "contact@movesmooth.com",
-                    "areaServed": "US",
-                    "availableLanguage": "en"
-                }
-            },
-            {
-                "@@type": "WebSite",
-                "@@id": "https://movesmoth.com/#website",
-                "url": "https://movesmoth.com",
-                "name": "Move Smoth",
-                "description": "Find top-rated, licensed, and verified moving companies across the United States.",
-                "publisher": {
-                    "@@id": "https://movesmoth.com/#organization"
-                }
-            },
-            {
-                "@@type": "WebPage",
-                "@@id": "{{ url()->current() }}#webpage",
-                "url": "{{ url()->current() }}",
-                "name": "@yield('title', 'Move Smooth | Local & Long Distance Moving Company')",
-                "description": "@yield('meta_description', 'Move Smooth offers affordable local and long-distance moving services with professional movers, fast quotes, and stress-free relocation solutions.')",
-                "isPartOf": {
-                    "@@id": "https://movesmoth.com/#website"
-                },
-                "about": {
-                    "@@id": "https://movesmoth.com/#organization"
-                }
-            }
-        ]
-    }
-    </script>
+    @php
+        $globalGraph = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    '@id' => 'https://movesmoth.com/#organization',
+                    'name' => 'Move Smoth',
+                    'url' => 'https://movesmoth.com/',
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => asset('images/logo.png'),
+                        'caption' => 'Move Smoth Logo',
+                    ],
+                    'description' => 'Move Smoth is an independent moving directory simplifying relocation through verified FMCSA/USDOT data, reviews, and cost tools.',
+                    'email' => 'contact@movesmoth.com',
+                    'telephone' => '+1-406-505-9198',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => '5900 Balcones Drive STE 100',
+                        'addressLocality' => 'Austin',
+                        'addressRegion' => 'TX',
+                        'postalCode' => '78731',
+                        'addressCountry' => 'US',
+                    ],
+                    'contactPoint' => [
+                        '@type' => 'ContactPoint',
+                        'telephone' => '+1-406-505-9198',
+                        'contactType' => 'customer service',
+                        'email' => 'contact@movesmoth.com',
+                        'areaServed' => 'US',
+                        'availableLanguage' => 'en',
+                    ],
+                    'sameAs' => [
+                        'https://www.instagram.com/movesmoth.official',
+                    ],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => 'https://movesmoth.com/#website',
+                    'url' => 'https://movesmoth.com/',
+                    'name' => 'Move Smoth',
+                    'description' => 'Find licensed and verified moving companies across the United States.',
+                    'publisher' => [
+                        '@id' => 'https://movesmoth.com/#organization',
+                    ],
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => [
+                            '@type' => 'EntryPoint',
+                            'urlTemplate' => 'https://movesmoth.com/movers?q={search_term_string}',
+                        ],
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+                [
+                    '@type' => 'WebPage',
+                    '@id' => $canonicalUrl . '#webpage',
+                    'url' => $canonicalUrl,
+                    'name' => $pageTitle,
+                    'description' => $pageDesc,
+                    'isPartOf' => [
+                        '@id' => 'https://movesmoth.com/#website',
+                    ],
+                    'about' => [
+                        '@id' => 'https://movesmoth.com/#organization',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($globalGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <!-- Breadcrumb Schema -->
     @yield('schema_breadcrumb')
@@ -309,6 +347,11 @@
     <button class="sticky-quote-btn animate-pulse-glow" id="stickyQuoteBtn" data-bs-toggle="modal" data-bs-target="#quoteModal">
         <i class="fas fa-calculator"></i> Free Quote
     </button>
+
+    <!-- Click-to-Call (Mobile) -->
+    <a href="tel:+14065059198" class="click-to-call" title="Call Move Smoth">
+        <i class="fas fa-phone-alt"></i>
+    </a>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
@@ -893,7 +936,7 @@
             right: auto !important;
         }
 
-        #movesmooth-chatbot-toggle {
+        #MoveSmoth-chatbot-toggle {
             position: fixed;
             bottom: 25px;
             right: 25px;
@@ -912,11 +955,11 @@
             border: none;
             outline: none;
         }
-        #movesmooth-chatbot-toggle:hover {
+        #MoveSmoth-chatbot-toggle:hover {
             transform: scale(1.1) rotate(5deg);
             box-shadow: 0 12px 30px rgba(242, 107, 58, 0.6);
         }
-        #movesmooth-chatbot-toggle i {
+        #MoveSmoth-chatbot-toggle i {
             font-size: 24px;
             color: white;
         }
@@ -936,7 +979,7 @@
             text-transform: uppercase;
         }
 
-        #movesmooth-chatbot-window {
+        #MoveSmoth-chatbot-window {
             position: fixed;
             bottom: 100px;
             right: 25px;
@@ -955,14 +998,14 @@
             transform: translateY(30px) scale(0.95);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
         }
-        #movesmooth-chatbot-window.active {
+        #MoveSmoth-chatbot-window.active {
             opacity: 1;
             visibility: visible;
             transform: translateY(0) scale(1);
         }
 
         /* Chat Header */
-        .movesmooth-chat-header {
+        .MoveSmoth-chat-header {
             background: linear-gradient(135deg, #0f2b4c 0%, #1e3a60 100%);
             padding: 16px 20px;
             display: flex;
@@ -970,12 +1013,12 @@
             justify-content: space-between;
             color: white;
         }
-        .movesmooth-chat-header-left {
+        .MoveSmoth-chat-header-left {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-        .movesmooth-chat-bot-av {
+        .MoveSmoth-chat-bot-av {
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -991,19 +1034,19 @@
             0%,100% { box-shadow: 0 0 0 3px rgba(242, 107, 58, 0.3); }
             50% { box-shadow: 0 0 0 7px rgba(242, 107, 58, 0.1); }
         }
-        .movesmooth-chat-bot-av img {
+        .MoveSmoth-chat-bot-av img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
-        .movesmooth-chat-header-text h3,
-        .movesmooth-chat-assistant-title {
+        .MoveSmoth-chat-header-text h3,
+        .MoveSmoth-chat-assistant-title {
             margin: 0;
             font-size: 0.95rem;
             font-weight: 700;
             color: white;
         }
-        .movesmooth-chat-header-text p {
+        .MoveSmoth-chat-header-text p {
             margin: 0;
             color: #f26b3a;
             font-size: 0.7rem;
@@ -1012,7 +1055,7 @@
             gap: 5px;
             font-weight: 600;
         }
-        .movesmooth-chat-live-dot {
+        .MoveSmoth-chat-live-dot {
             width: 6px;
             height: 6px;
             background-color: #4ade80;
@@ -1026,7 +1069,7 @@
         }
 
         /* Chat Messages */
-        .movesmooth-chat-messages {
+        .MoveSmoth-chat-messages {
             flex: 1;
             overflow-y: auto;
             padding: 20px 16px;
@@ -1036,15 +1079,15 @@
             gap: 12px;
             scroll-behavior: smooth;
         }
-        .movesmooth-chat-messages::-webkit-scrollbar {
+        .MoveSmoth-chat-messages::-webkit-scrollbar {
             width: 4px;
         }
-        .movesmooth-chat-messages::-webkit-scrollbar-thumb {
+        .MoveSmoth-chat-messages::-webkit-scrollbar-thumb {
             background: #cbd5e0;
             border-radius: 4px;
         }
 
-        .movesmooth-chat-msg {
+        .MoveSmoth-chat-msg {
             display: flex;
             gap: 10px;
             animation: chatMsgIn 0.3s ease both;
@@ -1054,10 +1097,10 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .movesmooth-chat-msg.user {
+        .MoveSmoth-chat-msg.user {
             flex-direction: row-reverse;
         }
-        .movesmooth-chat-av {
+        .MoveSmoth-chat-av {
             width: 28px;
             height: 28px;
             border-radius: 50%;
@@ -1067,16 +1110,16 @@
             font-size: 0.75rem;
             flex-shrink: 0;
         }
-        .movesmooth-chat-msg.bot .movesmooth-chat-av {
+        .MoveSmoth-chat-msg.bot .MoveSmoth-chat-av {
             background-color: #0f2b4c;
             color: #f26b3a;
         }
-        .movesmooth-chat-msg.user .movesmooth-chat-av {
+        .MoveSmoth-chat-msg.user .MoveSmoth-chat-av {
             background-color: #f26b3a;
             color: white;
         }
 
-        .movesmooth-chat-bub {
+        .MoveSmoth-chat-bub {
             max-width: 80%;
             padding: 10px 14px;
             border-radius: 16px;
@@ -1084,40 +1127,40 @@
             line-height: 1.5;
             color: #2d3748;
         }
-        .movesmooth-chat-msg.bot .movesmooth-chat-bub {
+        .MoveSmoth-chat-msg.bot .MoveSmoth-chat-bub {
             background-color: white;
             border-top-left-radius: 4px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.04);
         }
-        .movesmooth-chat-msg.user .movesmooth-chat-bub {
+        .MoveSmoth-chat-msg.user .MoveSmoth-chat-bub {
             background: linear-gradient(135deg, #0f2b4c 0%, #1e3a60 100%);
             color: white;
             border-top-right-radius: 4px;
         }
 
         /* Typing Indicator */
-        .movesmooth-chat-typing-bub {
+        .MoveSmoth-chat-typing-bub {
             display: flex;
             align-items: center;
             gap: 4px;
             padding: 12px 14px;
         }
-        .movesmooth-chat-typing-bub span {
+        .MoveSmoth-chat-typing-bub span {
             width: 6px;
             height: 6px;
             background: #cbd5e0;
             border-radius: 50%;
             animation: chatBounce 1.2s infinite;
         }
-        .movesmooth-chat-typing-bub span:nth-child(2) { animation-delay: 0.2s; }
-        .movesmooth-chat-typing-bub span:nth-child(3) { animation-delay: 0.4s; }
+        .MoveSmoth-chat-typing-bub span:nth-child(2) { animation-delay: 0.2s; }
+        .MoveSmoth-chat-typing-bub span:nth-child(3) { animation-delay: 0.4s; }
         @keyframes chatBounce {
             0%, 80%, 100% { transform: translateY(0); }
             40% { transform: translateY(-5px); }
         }
 
         /* Saved lead box */
-        .movesmooth-chat-lead-saved {
+        .MoveSmoth-chat-lead-saved {
             background: linear-gradient(135deg, #0f2b4c, #1e3a60);
             border-radius: 14px;
             padding: 14px;
@@ -1127,7 +1170,7 @@
             margin-top: 4px;
             width: 100%;
         }
-        .movesmooth-chat-lead-saved .title {
+        .MoveSmoth-chat-lead-saved .title {
             color: #f26b3a;
             font-weight: 800;
             font-size: 0.85rem;
@@ -1136,22 +1179,22 @@
             align-items: center;
             gap: 6px;
         }
-        .movesmooth-chat-lead-saved .row-info {
+        .MoveSmoth-chat-lead-saved .row-info {
             display: flex;
             justify-content: space-between;
             border-bottom: 1px solid rgba(255,255,255,0.06);
             padding: 2px 0;
         }
-        .movesmooth-chat-lead-saved .row-info:last-child {
+        .MoveSmoth-chat-lead-saved .row-info:last-child {
             border-bottom: none;
         }
-        .movesmooth-chat-lead-saved .lbl {
+        .MoveSmoth-chat-lead-saved .lbl {
             color: rgba(255, 255, 255, 0.5);
             font-weight: 600;
         }
 
         /* Chat Footer */
-        .movesmooth-chat-footer {
+        .MoveSmoth-chat-footer {
             padding: 12px 14px;
             background-color: white;
             border-top: 1px solid #edf2f7;
@@ -1159,7 +1202,7 @@
             gap: 8px;
             align-items: center;
         }
-        .movesmooth-chat-inp {
+        .MoveSmoth-chat-inp {
             flex: 1;
             padding: 10px 16px;
             border: 1.5px solid #e2e8f0;
@@ -1170,11 +1213,11 @@
             transition: all 0.2s ease;
             color: #2d3748;
         }
-        .movesmooth-chat-inp:focus {
+        .MoveSmoth-chat-inp:focus {
             border-color: #f26b3a;
             background-color: white;
         }
-        .movesmooth-chat-send {
+        .MoveSmoth-chat-send {
             width: 38px;
             height: 38px;
             background-color: #0f2b4c;
@@ -1188,17 +1231,17 @@
             transition: all 0.2s ease;
             flex-shrink: 0;
         }
-        .movesmooth-chat-send:hover {
+        .MoveSmoth-chat-send:hover {
             background-color: #f26b3a;
             transform: scale(1.05);
         }
-        .movesmooth-chat-send:disabled {
+        .MoveSmoth-chat-send:disabled {
             opacity: 0.4;
             cursor: not-allowed;
             transform: none;
         }
 
-        .movesmooth-chat-powered {
+        .MoveSmoth-chat-powered {
             text-align: center;
             font-size: 0.65rem;
             color: #a0aec0;
@@ -1211,7 +1254,7 @@
             .sticky-quote-btn {
                 display: none !important;
             }
-            #movesmooth-chatbot-window {
+            #MoveSmoth-chatbot-window {
                 bottom: 0;
                 right: 0;
                 left: auto;
@@ -1222,38 +1265,38 @@
         }
     </style>
 
-    <button id="movesmooth-chatbot-toggle">
+    <button id="MoveSmoth-chatbot-toggle">
         <i class="fas fa-comments"></i>
         <span class="chatbot-ai-badge">AI</span>
     </button>
 
-    <div id="movesmooth-chatbot-window">
-        <div class="movesmooth-chat-header">
-            <div class="movesmooth-chat-header-left">
-                <div class="movesmooth-chat-bot-av">
-                    <img src="{{ asset('images/favicon.png') }}" alt="MoveSmooth Icon">
+    <div id="MoveSmoth-chatbot-window">
+        <div class="MoveSmoth-chat-header">
+            <div class="MoveSmoth-chat-header-left">
+                <div class="MoveSmoth-chat-bot-av">
+                    <img src="{{ asset('images/favicon.png') }}" alt="MoveSmoth Icon">
                 </div>
-                <div class="movesmooth-chat-header-text">
-                    <div class="movesmooth-chat-assistant-title">Move Smooth Assistant</div>
-                    <p><span class="movesmooth-chat-live-dot"></span> Live AI Assistant</p>
+                <div class="MoveSmoth-chat-header-text">
+                    <div class="MoveSmoth-chat-assistant-title">Move Smoth Assistant</div>
+                    <p><span class="MoveSmoth-chat-live-dot"></span> Live AI Assistant</p>
                 </div>
             </div>
-            <div id="movesmooth-chatbot-close" style="cursor: pointer; padding: 5px;">
+            <div id="MoveSmoth-chatbot-close" style="cursor: pointer; padding: 5px;">
                 <i class="fas fa-times" style="font-size: 1.1rem; opacity: 0.8;"></i>
             </div>
         </div>
 
-        <div class="movesmooth-chat-messages" id="movesmooth-chat-messages">
+        <div class="MoveSmoth-chat-messages" id="MoveSmoth-chat-messages">
             <!-- Messages load dynamically -->
         </div>
 
-        <div class="movesmooth-chat-footer">
-            <input class="movesmooth-chat-inp" id="movesmooth-chat-inp" placeholder="Ask me anything about moving..." autocomplete="off" />
-            <button class="movesmooth-chat-send" id="movesmooth-chat-send">
+        <div class="MoveSmoth-chat-footer">
+            <input class="MoveSmoth-chat-inp" id="MoveSmoth-chat-inp" placeholder="Ask me anything about moving..." autocomplete="off" />
+            <button class="MoveSmoth-chat-send" id="MoveSmoth-chat-send">
                 <i class="fas fa-paper-plane"></i>
             </button>
         </div>
-        <div class="movesmooth-chat-powered">AI-powered by Move Smooth © 2026</div>
+        <div class="MoveSmoth-chat-powered">AI-powered by Move Smoth © 2026</div>
     </div>
 
     <script>
@@ -1262,12 +1305,12 @@
             let history = [];
             let leadSaved = false;
 
-            const msgsEl = document.getElementById('movesmooth-chat-messages');
-            const inpEl  = document.getElementById('movesmooth-chat-inp');
-            const btnEl  = document.getElementById('movesmooth-chat-send');
-            const toggleEl = document.getElementById('movesmooth-chatbot-toggle');
-            const windowEl = document.getElementById('movesmooth-chatbot-window');
-            const closeEl = document.getElementById('movesmooth-chatbot-close');
+            const msgsEl = document.getElementById('MoveSmoth-chat-messages');
+            const inpEl  = document.getElementById('MoveSmoth-chat-inp');
+            const btnEl  = document.getElementById('MoveSmoth-chat-send');
+            const toggleEl = document.getElementById('MoveSmoth-chatbot-toggle');
+            const windowEl = document.getElementById('MoveSmoth-chatbot-window');
+            const closeEl = document.getElementById('MoveSmoth-chatbot-close');
 
             function scrollBottom() {
                 if(msgsEl) msgsEl.scrollTop = msgsEl.scrollHeight;
@@ -1290,14 +1333,14 @@
             function addBubble(text, role) {
                 if (!msgsEl) return;
                 const wrap = document.createElement('div');
-                wrap.className = `movesmooth-chat-msg ${role}`;
+                wrap.className = `MoveSmoth-chat-msg ${role}`;
 
                 const av = document.createElement('div');
-                av.className = 'movesmooth-chat-av';
+                av.className = 'MoveSmoth-chat-av';
                 av.innerHTML = role === 'bot' ? '🤖' : '<i class="fas fa-user"></i>';
 
                 const bub = document.createElement('div');
-                bub.className = 'movesmooth-chat-bub';
+                bub.className = 'MoveSmoth-chat-bub';
                 bub.innerHTML = text
                     .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
                     .replace(/\n/g,'<br>');
@@ -1312,15 +1355,15 @@
             function showTyping() {
                 if (!msgsEl) return;
                 const wrap = document.createElement('div');
-                wrap.className = 'movesmooth-chat-msg bot';
-                wrap.id = 'movesmooth-chat-typing';
+                wrap.className = 'MoveSmoth-chat-msg bot';
+                wrap.id = 'MoveSmoth-chat-typing';
                 
                 const av = document.createElement('div');
-                av.className = 'movesmooth-chat-av';
+                av.className = 'MoveSmoth-chat-av';
                 av.innerHTML = '🤖';
                 
                 const bub = document.createElement('div');
-                bub.className = 'movesmooth-chat-bub movesmooth-chat-typing-bub';
+                bub.className = 'MoveSmoth-chat-bub MoveSmoth-chat-typing-bub';
                 bub.innerHTML = '<span></span><span></span><span></span>';
                 
                 wrap.appendChild(av);
@@ -1330,21 +1373,21 @@
             }
 
             function hideTyping() {
-                const t = document.getElementById('movesmooth-chat-typing');
+                const t = document.getElementById('MoveSmoth-chat-typing');
                 if(t) t.remove();
             }
 
             function showLeadCard(lead) {
                 if (!msgsEl) return;
                 const wrap = document.createElement('div');
-                wrap.className = 'movesmooth-chat-msg bot';
+                wrap.className = 'MoveSmoth-chat-msg bot';
                 
                 const av = document.createElement('div');
-                av.className = 'movesmooth-chat-av';
+                av.className = 'MoveSmoth-chat-av';
                 av.innerHTML = '🤖';
                 
                 const card = document.createElement('div');
-                card.className = 'movesmooth-chat-lead-saved';
+                card.className = 'MoveSmoth-chat-lead-saved';
                 card.innerHTML = `
                     <div class="title">✅ Quote Estimate Saved!</div>
                     <div class="row-info"><span class="lbl">Name</span><span>${lead.name||'—'}</span></div>
@@ -1449,13 +1492,13 @@
                     const data = await res.json();
                     hideTyping();
                     
-                    const text = data.content?.[0]?.text || "Hey there! 👋 Welcome to MoveSmooth! How can I help you plan your upcoming move today?";
+                    const text = data.content?.[0]?.text || "Hey there! 👋 Welcome to MoveSmoth! How can I help you plan your upcoming move today?";
                     const clean = cleanText(text);
                     addBubble(clean, 'bot');
                     history.push({role: 'assistant', content: text});
                 } catch(e) {
                     hideTyping();
-                    addBubble("Hey! 👋 Welcome to MoveSmooth! Planning a move or just have questions? I'm here to help!", 'bot');
+                    addBubble("Hey! 👋 Welcome to MoveSmoth! Planning a move or just have questions? I'm here to help!", 'bot');
                 }
             }
 

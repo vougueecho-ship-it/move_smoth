@@ -1,77 +1,92 @@
 @extends('layouts.master')
 
-@section('title', $blog->meta_title ?: ($blog->title . ' | Move Smooth Blog'))
-@section('meta_description', $blog->meta_description ?: Str::limit(strip_tags($blog->content), 160))
+@php
+    $blogTitleRaw = $blog->meta_title ?: ($blog->title . ' | Move Smoth');
+    $blogDescRaw = $blog->meta_description ?: \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($blog->content))), 152, '...');
+    $blogMetaTitle = \Illuminate\Support\Str::limit($blogTitleRaw, 60, '');
+    $blogMetaDesc = \Illuminate\Support\Str::limit($blogDescRaw, 155, '');
+    $cleanSchemaText = fn(?string $t) => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $t), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+@endphp
+
+@section('title', $blogMetaTitle)
+@section('meta_description', $blogMetaDesc)
+@section('og_type', 'article')
+@section('og_title', \Illuminate\Support\Str::limit($blog->title . ' | Move Smoth', 60, ''))
+@section('og_description', \Illuminate\Support\Str::limit($blogMetaDesc, 145, ''))
+@section('og_image', $blog->featured_image_url)
 
 @section('schema_breadcrumb')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "{{ url('/') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "{{ route('front.blog') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 3,
-            "name": "{{ addslashes($blog->title) }}",
-            "item": "{{ url()->current() }}"
-        }
-    ]
-}
-</script>
+@php
+    $blogBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            [
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => 'Home',
+                'item' => url('/'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => 'Blog',
+                'item' => route('front.blog'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 3,
+                'name' => $blog->title,
+                'item' => url()->current(),
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($blogBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "BlogPosting",
-    "@@id": "{{ url()->current() }}#post",
-    "headline": "{{ addslashes($blog->title) }}",
-    "description": "{{ addslashes($blog->meta_description ?: Str::limit(strip_tags($blog->content), 160)) }}",
-    "image": "{{ $blog->featured_image_url }}",
-    "datePublished": "{{ ($blog->published_at ?? $blog->created_at)->toIso8601String() }}",
-    "dateModified": "{{ $blog->updated_at->toIso8601String() }}",
-    "author": {
-        "@@type": "Organization",
-        "name": "Move Smooth Editorial"
-    },
-    "publisher": {
-        "@@type": "Organization",
-        "@@id": "{{ url('/') }}#organization"
-    }
-}
-</script>
+@php
+    $blogPostingSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        '@id' => url()->current() . '#post',
+        'headline' => $blog->title,
+        'description' => $blogMetaDesc,
+        'image' => $blog->featured_image_url,
+        'datePublished' => ($blog->published_at ?? $blog->created_at)->toIso8601String(),
+        'dateModified' => $blog->updated_at->toIso8601String(),
+        'author' => [
+            '@type' => 'Organization',
+            '@id' => 'https://movesmoth.com/#organization',
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            '@id' => 'https://movesmoth.com/#organization',
+        ],
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => url()->current() . '#webpage',
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($blogPostingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @if($blog->faqs && $blog->faqs->count() > 0)
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "FAQPage",
-    "mainEntity": [
-        @foreach($blog->faqs->sortBy('order') as $faq)
-        {
-            "@@type": "Question",
-            "name": "{{ addslashes($faq->question) }}",
-            "acceptedAnswer": {
-                "@@type": "Answer",
-                "text": "{{ addslashes(strip_tags($faq->answer)) }}"
-            }
-        }@if(!$loop->last),@endif
-        @endforeach
-    ]
-}
-</script>
+@php
+    $blogFaqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $blog->faqs->sortBy('order')->map(fn($faq) => [
+            '@type' => 'Question',
+            'name' => $cleanSchemaText($faq->question),
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $cleanSchemaText($faq->answer),
+            ],
+        ])->values()->all(),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($blogFaqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endif
 @endsection
 
@@ -124,7 +139,7 @@
                         <div class="bd-author">
                             <div class="bd-avatar" aria-hidden="true">MS</div>
                             <div class="bd-author-info">
-                                <strong>Move Smooth Editorial</strong>
+                                <strong>Move Smoth Editorial</strong>
                                 <span class="bd-author-sub">Updated {{ $pubDate }} &bull; {{ $readMins }} min read</span>
                             </div>
                         </div>
@@ -267,7 +282,7 @@
                     <div class="bd-signoff-badge" aria-hidden="true">MS</div>
                     <div class="bd-signoff-text">
                         <div class="bd-signoff-head">
-                            <strong>Move Smooth Editorial Team</strong>
+                            <strong>Move Smoth Editorial Team</strong>
                             <span><i class="fas fa-circle-check"></i> Verified Research</span>
                         </div>
                         <p>

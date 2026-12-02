@@ -1,24 +1,26 @@
-# MoveSmooth
+# Move Smoth
 
-> Modern and premium relocation services platform designed to offer stress-free local and long-distance moving solutions.
+> U.S. moving company directory and relocation planning platform offering FMCSA/USDOT carrier checks, verified customer reviews, and free moving cost estimates.
 
 ## Main Links
-- [Home](https://movesmooth.com/): Get free quotes and browse state-specific top movers.
-- [About Us](https://movesmooth.com/about): Learn more about the MoveSmooth team and relocate vetted expertise.
-- [Contact](https://movesmooth.com/contact): Get in touch with relocation advisors.
-- [Movers](https://movesmooth.com/movers): Direct access to top-rated vetted local and long-distance moving companies.
-- [Cost Calculator](https://movesmooth.com/moving-cost-calculator): High-precision dynamic moving cost calculator.
-- [Blog](https://movesmooth.com/blog): Relocation tips, guides, and packing checklists.
+- [Home](https://movesmoth.com/): Compare licensed movers, read verified reviews, and estimate moving costs.
+- [About Us](https://movesmoth.com/about): Learn how Move Smoth verifies carriers and supports relocation research.
+- [Contact](https://movesmoth.com/contact): Reach the Move Smoth team at contact@movesmoth.com or +1 (406) 505-9198.
+- [Movers Directory](https://movesmoth.com/movers): Browse licensed movers by state and city.
+- [Search Movers](https://movesmoth.com/movers/search): Search and filter verified moving companies across all 50 U.S. states.
+- [Cost Calculator](https://movesmoth.com/moving-cost-calculator): Free instant moving cost range estimator for local and long-distance moves.
+- [Compare Movers](https://movesmoth.com/compare-movers): Compare USDOT credentials, services, and ratings side-by-side.
+- [Blog](https://movesmoth.com/blogs): Relocation cost breakdowns, moving checklists, and state guides.
 
 ## Core Moving Services
-- [Local Moving](https://movesmooth.com/best-movers/local-moving-companies): Secure, vetted local movers in your city.
-- [Long Distance Moving](https://movesmooth.com/best-movers/long-distance-moving-companies): Insured cross-country moving solutions.
-- [Commercial Moving](https://movesmooth.com/best-movers/commercial-moving-companies): Efficient corporate and office relocation services.
-- [Packing Services](https://movesmooth.com/best-movers/packing-services-moving-companies): Full and partial professional packing and materials.
-- [Storage Units](https://movesmooth.com/best-movers/storage-units-moving-companies): Safe, climate-controlled temporary storage.
-- [Residential Moving](https://movesmooth.com/best-movers/residential-moving-companies): Hassle-free household and apartment moving assistance.
+- [Local Moving](https://movesmoth.com/best-movers/local-moving-companies): Vetted local movers for home and apartment moves.
+- [Long Distance Moving](https://movesmoth.com/best-movers/long-distance-moving-companies): FMCSA-licensed interstate and cross-country carriers.
+- [Commercial Moving](https://movesmoth.com/best-movers/commercial-moving-companies): Office and business relocation specialists.
+- [Packing Services](https://movesmoth.com/best-movers/packing-services-moving-companies): Full and fragile-only packing and crating services.
+- [Storage Units](https://movesmoth.com/best-movers/storage-units-moving-companies): Climate-controlled vault and Storage-in-Transit options.
+- [Residential Moving](https://movesmoth.com/best-movers/residential-moving-companies): Full-service household and apartment movers.
 
-## Key Features & Platform Strengths
-- **Vetted Directories:** Verified partner listings displaying FMCSA, BBB, and USDOT safety records alongside real customer reviews.
-- **Dynamic Quotes:** Real-time multi-step quotes matching users with trusted local relocation partners.
-- **Outfit Brand Aesthetics:** Designed with harmoniously tailored color systems, responsive cards, and premium Outfit typography.
+## Key Platform Facts
+- **Brand & Domain:** Move Smoth (`https://movesmoth.com/`)
+- **Carrier Checks:** Displays active USDOT and MC numbers alongside FMCSA registration context and customer reviews.
+- **Free Estimates:** Instant min/max cost planning ranges based on origin/destination distance and home size.

@@ -3,11 +3,11 @@
         <div class="ms-ft-top">
             <div class="ms-ft-brand">
                 <a href="{{ route('front.home') }}" class="ms-ft-logo">
-                    <img src="{{ asset('images/logo.png') }}" alt="Move Smooth" width="140" height="40">
+                    <img src="{{ asset('images/logo.png') }}" alt="Move Smoth" width="140" height="40">
                 </a>
                 <p class="ms-ft-tag">Local & long-distance movers, verified reviews, and free estimates.</p>
                 <div class="ms-ft-contact">
-                    <a href="mailto:contact@movesmooth.com">contact@movesmooth.com</a>
+                    <a href="mailto:contact@movesmoth.com">contact@movesmoth.com</a>
                 </div>
             </div>
 
@@ -44,7 +44,7 @@
         </div>
 
         <div class="ms-ft-bottom">
-            <p>&copy; {{ date('Y') }} Move Smooth. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Move Smoth. All rights reserved.</p>
             <div class="ms-ft-legal">
                 <a href="{{ route('front.privacy') }}">Privacy</a>
                 <a href="{{ route('front.terms') }}">Terms</a>

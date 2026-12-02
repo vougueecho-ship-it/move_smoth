@@ -1,7 +1,9 @@
 @extends('layouts.master')
 
-@section('title', 'Best Movers & Moving Companies 2026 | Free Quotes')
-@section('meta_description', 'Compare the best movers and moving companies near you. Licensed local & long-distance options, verified reviews, and free quotes—start your move with Move Smooth.')
+@section('title', 'Best Moving Companies 2026 | Free Quotes | Move Smoth')
+@section('meta_description', 'Compare licensed local and long-distance moving companies near you. Read verified reviews, compare prices, and get free quotes with Move Smoth.')
+@section('og_title', 'Compare Verified Movers & Free Quotes | Move Smoth')
+@section('og_description', 'Compare licensed local and interstate movers, check USDOT credentials, and estimate moving costs free with Move Smoth.')
 
 @section('custom_styles')
     <link rel="preload" as="image" href="{{ asset('images/ms-hero-bg-v2.jpg') }}" fetchpriority="high">
@@ -18,7 +20,7 @@
 
     <div class="container position-relative">
         <div class="ms-hero-intro">
-            <span class="ms-hero-brand">Move Smooth</span>
+            <span class="ms-hero-brand">Move Smoth</span>
             <h1 class="ms-hero-title">Compare movers. <em>See your price</em> before you book.</h1>
             <p class="ms-hero-subtitle">Enter your route and get a live estimate instantly.</p>
         </div>
@@ -81,52 +83,52 @@
 </section>
 
 <!-- Trust Bar -->
-<section class="trust-bar" aria-label="Verified industry standards">
+<section class="trust-bar" aria-label="Carrier verification standards">
     <div class="container">
-        <p class="ms-trust-label">Verified &amp; Trusted With</p>
+        <p class="ms-trust-label">How Move Smoth Vets Carriers</p>
         <div class="ms-trust-row">
-            <div class="ms-trust-badge">
+            <a href="https://safer.fmcsa.dot.gov/" target="_blank" rel="noopener noreferrer" class="ms-trust-badge text-decoration-none">
                 <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
                 <div class="ms-tb-text">
                     <strong>FMCSA</strong>
-                    <span>Federal Safety</span>
+                    <span>Authority Checked</span>
                 </div>
-            </div>
-            <div class="ms-trust-badge">
-                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-award"></i></span>
-                <div class="ms-tb-text">
-                    <strong>BBB</strong>
-                    <span>Accredited A+</span>
-                </div>
-            </div>
-            <div class="ms-trust-badge">
-                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-truck-moving"></i></span>
-                <div class="ms-tb-text">
-                    <strong>AMSA</strong>
-                    <span>ProMover Std.</span>
-                </div>
-            </div>
-            <div class="ms-trust-badge">
+            </a>
+            <a href="https://safer.fmcsa.dot.gov/" target="_blank" rel="noopener noreferrer" class="ms-trust-badge text-decoration-none">
                 <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-road"></i></span>
                 <div class="ms-tb-text">
                     <strong>USDOT</strong>
-                    <span>Carrier Registry</span>
+                    <span>Number Verified</span>
                 </div>
-            </div>
-            <div class="ms-trust-badge">
-                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-globe"></i></span>
+            </a>
+            <a href="{{ route('front.about') }}" class="ms-trust-badge text-decoration-none">
+                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-file-shield"></i></span>
                 <div class="ms-tb-text">
-                    <strong>IATA</strong>
-                    <span>Freight Verified</span>
+                    <strong>Insured</strong>
+                    <span>Coverage Screened</span>
                 </div>
-            </div>
-            <div class="ms-trust-badge">
-                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-compass"></i></span>
+            </a>
+            <a href="{{ route('front.review.create') }}" class="ms-trust-badge text-decoration-none">
+                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-star"></i></span>
                 <div class="ms-tb-text">
-                    <strong>ATLAS</strong>
-                    <span>Van Lines</span>
+                    <strong>Reviews</strong>
+                    <span>Customer Vetted</span>
                 </div>
-            </div>
+            </a>
+            <a href="{{ route('front.calculator') }}" class="ms-trust-badge text-decoration-none">
+                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+                <div class="ms-tb-text">
+                    <strong>Quotes</strong>
+                    <span>Free Estimates</span>
+                </div>
+            </a>
+            <a href="{{ route('front.compare-movers') }}" class="ms-trust-badge text-decoration-none">
+                <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-scale-balanced"></i></span>
+                <div class="ms-tb-text">
+                    <strong>50 States</strong>
+                    <span>Side-by-Side</span>
+                </div>
+            </a>
         </div>
     </div>
 </section>
@@ -153,13 +155,23 @@
                 <article class="ms-rev-card">
                     <header class="ms-rev-head">
                         <div class="ms-rev-brand">
-                            <div class="ms-rev-logo {{ ($rev->company && $rev->company->logo) ? 'has-logo' : $logoTone }}">
-                                @if($rev->company && $rev->company->logo)
-                                    <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
-                                @else
-                                    <i class="fas fa-truck ms-rev-icon" aria-hidden="true"></i>
-                                @endif
-                            </div>
+                            @if($rev->company && $rev->company->slug)
+                                <a href="{{ route('front.company.profile', $rev->company->slug) }}" class="ms-rev-logo text-decoration-none {{ ($rev->company && $rev->company->logo) ? 'has-logo' : $logoTone }}" aria-label="{{ $companyName }}">
+                                    @if($rev->company && $rev->company->logo)
+                                        <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
+                                    @else
+                                        <i class="fas fa-truck ms-rev-icon" aria-hidden="true"></i>
+                                    @endif
+                                </a>
+                            @else
+                                <div class="ms-rev-logo {{ ($rev->company && $rev->company->logo) ? 'has-logo' : $logoTone }}">
+                                    @if($rev->company && $rev->company->logo)
+                                        <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
+                                    @else
+                                        <i class="fas fa-truck ms-rev-icon" aria-hidden="true"></i>
+                                    @endif
+                                </div>
+                            @endif
                             <div>
                                 <h3 class="ms-rev-company">
                                     @if($rev->company && $rev->company->slug)
@@ -303,13 +315,13 @@
                 </div>
 
                 <div class="ms-mover-body">
-                    <div class="ms-mover-logo {{ $company->logo ? 'has-logo' : '' }}">
+                    <a href="{{ $profileUrl }}" class="ms-mover-logo text-decoration-none {{ $company->logo ? 'has-logo' : '' }}" aria-label="{{ $company->name }}">
                         @if($company->logo)
                             <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy" decoding="async">
                         @else
                             <span>{{ $initials }}</span>
                         @endif
-                    </div>
+                    </a>
 
                     <div class="ms-mover-nm">
                         <h3><a href="{{ $profileUrl }}">{{ $company->name }}</a></h3>
@@ -361,15 +373,15 @@
     </div>
 </section>
 
-<!-- Why Choose Move Smooth Section -->
+<!-- Why Choose Move Smoth Section -->
 <section class="section-padding ms-why-section bg-white border-top">
     <div class="container">
         <div class="ms-why-head">
             <div>
-                <span class="ms-guide-eyebrow">Why Move Smooth</span>
-                <h2 class="ms-why-title">Why Choose Move Smooth as Your Moving Partner</h2>
+                <span class="ms-guide-eyebrow">Why Move Smoth</span>
+                <h2 class="ms-why-title">Why Choose Move Smoth as Your Moving Partner</h2>
             </div>
-            <p class="ms-why-lead">Planning a relocation requires finding a <strong>reliable movers</strong> network that you can trust. At Move Smooth, we have vetted over 500+ local and interstate <strong>professional movers</strong> to ensure they maintain active registration, valid USDOT licenses, and robust insurance policies.</p>
+            <p class="ms-why-lead">Planning a relocation requires finding a <strong>reliable movers</strong> network that you can trust. At Move Smoth, we have vetted over 500+ local and interstate <strong>professional movers</strong> to ensure they maintain active registration, valid USDOT licenses, and robust insurance policies.</p>
         </div>
 
         <div class="ms-why-bento">
@@ -522,7 +534,10 @@
         <div class="ms-ct-grid">
             @forelse($footerCities as $city)
                 @if($city->state && $city->content)
-                    <a href="{{ route('front.city.movers', ['state' => strtolower($city->state->code), 'city' => $city->content->slug]) }}" class="ms-ct-card">
+                    @php
+                        $cityStateSlug = $city->state->slug ?: \Illuminate\Support\Str::slug($city->state->name);
+                    @endphp
+                    <a href="{{ route('front.city.movers', ['state' => $cityStateSlug, 'city' => $city->content->slug]) }}" class="ms-ct-card">
                         <span class="ms-ct-icon" aria-hidden="true">
                             <i class="fas {{ $loop->iteration % 2 === 0 ? 'fa-building' : 'fa-location-dot' }}"></i>
                         </span>
@@ -558,7 +573,7 @@
             <div class="ms-guide-visual">
                 <img src="{{ asset('images/about-story.jpg') }}" alt="Keys and home model representing a smooth home relocation" loading="lazy">
                 <div class="ms-guide-caption">
-                    <p>Relocating to a new home or office is a major milestone, but finding a reliable moving company to handle your transition can be challenging. With hundreds of local and long-distance moving services operating across the United States, Move Smooth simplifies your search with verified customer reviews, clear licensing data, and real-time cost estimations.</p>
+                    <p>Relocating to a new home or office is a major milestone, but finding a reliable moving company to handle your transition can be challenging. With hundreds of local and long-distance moving services operating across the United States, Move Smoth simplifies your search with verified customer reviews, clear licensing data, and real-time cost estimations.</p>
                 </div>
             </div>
 
@@ -574,13 +589,13 @@
                     <article class="ms-guide-panel is-active" data-guide-panel="0">
                         <span class="ms-guide-step">01 / 04</span>
                         <h3>Compare Moving Companies with Transparency</h3>
-                        <p>When planning a move, requesting multiple quotes is the single most effective way to guarantee fair pricing and avoid surprise fees. However, comparing moving quotes requires looking beyond the bottom-line price. It is essential to understand what is included in each estimate: does the price cover packing materials, fuel surcharges, assembly and disassembly, or liability protection? Vetted partners on Move Smooth provide transparent binding and non-binding estimates, ensuring you understand exactly where your moving budget goes before the truck arrives at your doorstep.</p>
+                        <p>When planning a move, requesting multiple quotes is the single most effective way to guarantee fair pricing and avoid surprise fees. However, comparing moving quotes requires looking beyond the bottom-line price. It is essential to understand what is included in each estimate: does the price cover packing materials, fuel surcharges, assembly and disassembly, or liability protection? Vetted partners on Move Smoth provide transparent binding and non-binding estimates, ensuring you understand exactly where your moving budget goes before the truck arrives at your doorstep.</p>
                     </article>
 
                     <article class="ms-guide-panel" data-guide-panel="1">
                         <span class="ms-guide-step">02 / 04</span>
                         <h3>Vetted and Licensed Movers You Can Trust</h3>
-                        <p>Your household items represent a lifetime of memories and investments. Entrusting them to a moving team requires absolute confidence. Move Smooth verifies every listed company's registration status. We check their credentials with the Federal Motor Carrier Safety Administration (FMCSA), ensuring they hold valid USDOT and MC numbers for interstate transport, alongside active cargo insurance policies. By working only with licensed professionals, you protect your move from rogue operators and ensure compliance with federal transport regulations.</p>
+                        <p>Your household items represent a lifetime of memories and investments. Entrusting them to a moving team requires absolute confidence. Move Smoth verifies every listed company's registration status. We check their credentials with the Federal Motor Carrier Safety Administration (FMCSA), ensuring they hold valid USDOT and MC numbers for interstate transport, alongside active cargo insurance policies. By working only with licensed professionals, you protect your move from rogue operators and ensure compliance with federal transport regulations.</p>
                     </article>
 
                     <article class="ms-guide-panel" data-guide-panel="2">
@@ -629,10 +644,10 @@
             <details class="ms-faq-card" open>
                 <summary>
                     <span class="ms-faq-idx">01</span>
-                    <span class="ms-faq-q">What is Move Smooth?</span>
+                    <span class="ms-faq-q">What is Move Smoth?</span>
                     <span class="ms-faq-toggle" aria-hidden="true"></span>
                 </summary>
-                <p>Move Smooth is a leading online moving directory in the United States. We connect individuals and businesses with top-rated, fully licensed, and verified professional moving companies, making your relocation process simple, smooth, and stress-free.</p>
+                <p>Move Smoth is a U.S. moving company directory and cost-planning platform. We verify FMCSA and USDOT licensing records, surface customer reviews, and help homeowners compare local and long-distance movers with free estimates.</p>
             </details>
 
             <details class="ms-faq-card" open>
@@ -641,7 +656,7 @@
                     <span class="ms-faq-q">Is it free to get a moving quote?</span>
                     <span class="ms-faq-toggle" aria-hidden="true"></span>
                 </summary>
-                <p>Yes, getting quotes through Move Smooth is 100% free with absolutely no obligation. Simply enter your moving details, and our system will calculate an estimated cost range based on standard rates and connect you with certified local and long-distance movers.</p>
+                <p>Yes, getting quotes through Move Smoth is 100% free with no obligation. Enter your origin, destination, and home size to see an estimated cost range and connect with licensed local or interstate movers.</p>
             </details>
 
             <details class="ms-faq-card">
@@ -650,7 +665,7 @@
                     <span class="ms-faq-q">Are the moving companies on your site licensed?</span>
                     <span class="ms-faq-toggle" aria-hidden="true"></span>
                 </summary>
-                <p>Absolutely. We prioritize safety and trust. Every moving company listed on Move Smooth must pass our verification checks, including confirming their active operating registration with the Federal Motor Carrier Safety Administration (FMCSA) and holding valid USDOT and MC numbers.</p>
+                <p>Yes. Every interstate moving company listed on Move Smoth is checked for active Federal Motor Carrier Safety Administration (FMCSA) operating authority, USDOT numbers, and MC registration details.</p>
             </details>
 
             <details class="ms-faq-card">
@@ -659,7 +674,7 @@
                     <span class="ms-faq-q">How does the moving cost calculator work?</span>
                     <span class="ms-faq-toggle" aria-hidden="true"></span>
                 </summary>
-                <p>Our calculator calculates the distance between your origin and destination zip codes and factors in standard US moving rates for different home sizes (e.g. Studio, 1 Bedroom, 2 Bedroom, etc.). It displays a reliable min/max range so you can budget for your move realistically.</p>
+                <p>Our calculator measures the distance between your origin and destination ZIP codes or cities and applies standard U.S. moving rates by home size to display a realistic min/max cost range.</p>
             </details>
         </div>
     </div>
@@ -694,105 +709,48 @@ document.addEventListener('DOMContentLoaded', function() {
 @endsection
 
 @section('schema')
-<!-- Organization Schema -->
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "Organization",
-    "@@id": "{{ url('/') }}#organization",
-    "name": "Move Smooth",
-    "legalName": "LeadmotionX LLC",
-    "parentOrganization": {
-        "@@type": "Organization",
-        "name": "LeadmotionX LLC"
-    },
-    "url": "{{ url('/') }}",
-    "logo": "{{ asset('images/logo.png') }}",
-    "address": {
-        "@@type": "PostalAddress",
-        "streetAddress": "5900 Balcones Drive STE 100",
-        "addressLocality": "Austin",
-        "addressRegion": "TX",
-        "postalCode": "78731",
-        "addressCountry": "US"
-    },
-    "telephone": "+1 406 505 9198",
-    "email": "contact@movesmooth.com",
-    "brand": {
-        "@@type": "Brand",
-        "name": "Move Smooth"
-    },
-    "contactPoint": {
-        "@@type": "ContactPoint",
-        "contactType": "customer support",
-        "email": "contact@movesmooth.com",
-        "telephone": "+1 406 505 9198",
-        "areaServed": "US"
-    },
-    "sameAs": []
-}
-</script>
-
-<!-- WebSite Schema with SearchAction -->
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org/",
-    "@@type": "WebSite",
-    "@@id": "{{ url('/') }}#website",
-    "name": "Move Smooth",
-    "url": "{{ url('/') }}",
-    "potentialAction": {
-        "@@type": "SearchAction",
-        "target": {
-            "@@type": "EntryPoint",
-            "urlTemplate": "{{ url('/movers') }}?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-    }
-}
-</script>
-
-<!-- Homepage FAQPage Schema -->
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@@type": "Question",
-            "name": "What is Move Smooth?",
-            "acceptedAnswer": {
-                "@@type": "Answer",
-                "text": "Move Smooth is a leading online moving directory in the United States. We connect individuals and businesses with top-rated, fully licensed, and verified professional moving companies, making your relocation process simple, smooth, and stress-free."
-            }
-        },
-        {
-            "@@type": "Question",
-            "name": "Is it free to get a moving quote?",
-            "acceptedAnswer": {
-                "@@type": "Answer",
-                "text": "Yes, getting quotes through Move Smooth is 100% free with absolutely no obligation. Simply enter your moving details, and our system will calculate an estimated cost range based on standard rates and connect you with certified local and long-distance movers."
-            }
-        },
-        {
-            "@@type": "Question",
-            "name": "Are the moving companies on your site licensed?",
-            "acceptedAnswer": {
-                "@@type": "Answer",
-                "text": "Absolutely. We prioritize safety and trust. Every moving company listed on Move Smooth must pass our verification checks, including confirming their active operating registration with the Federal Motor Carrier Safety Administration (FMCSA) and holding valid USDOT and MC numbers."
-            }
-        },
-        {
-            "@@type": "Question",
-            "name": "How does the moving cost calculator work?",
-            "acceptedAnswer": {
-                "@@type": "Answer",
-                "text": "Our calculator calculates the distance between your origin and destination zip codes and factors in standard US moving rates for different home sizes (e.g. Studio, 1 Bedroom, 2 Bedroom, etc.). It displays a reliable min/max range so you can budget for your move realistically."
-            }
-        }
-    ]
-}
-</script>
+{{-- Organization and WebSite schemas are emitted once in master.blade.php --}}
+@php
+    $homeFaqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            [
+                '@type' => 'Question',
+                'name' => 'What is Move Smoth?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Move Smoth is a U.S. moving company directory and cost-planning platform. We verify FMCSA and USDOT licensing records, surface customer reviews, and help homeowners compare local and long-distance movers with free estimates.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Is it free to get a moving quote?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes, getting quotes through Move Smoth is 100% free with no obligation. Enter your origin, destination, and home size to see an estimated cost range and connect with licensed local or interstate movers.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Are the moving companies on your site licensed?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes. Every interstate moving company listed on Move Smoth is checked for active Federal Motor Carrier Safety Administration (FMCSA) operating authority, USDOT numbers, and MC registration details.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'How does the moving cost calculator work?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Our calculator measures the distance between your origin and destination ZIP codes or cities and applies standard U.S. moving rates by home size to display a realistic min/max cost range.',
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($homeFaqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_scripts')

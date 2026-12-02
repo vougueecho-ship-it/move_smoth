@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/favicon.png') }}">
-    <title>Admin Dashboard | MoveSmooth</title>
+    <title>Admin Dashboard | MoveSmoth</title>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Bootstrap -->
@@ -134,7 +134,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <a href="{{ route('admin.dashboard') }}" class="sidebar-brand d-flex align-items-center justify-content-center py-4">
-            <img src="{{ asset('images/logo.png') }}" alt="MoveSmooth Logo" style="height: 38px; max-width: 90%; object-fit: contain;">
+            <img src="{{ asset('images/logo.png') }}" alt="MoveSmoth Logo" style="height: 38px; max-width: 90%; object-fit: contain;">
         </a>
         <ul class="sidebar-nav">
             <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="fas fa-home"></i> Dashboard</a></li>

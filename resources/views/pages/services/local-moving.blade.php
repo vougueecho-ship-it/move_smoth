@@ -162,7 +162,7 @@
             <div class="col-lg-7">
                 <span class="local-badge mb-3"><i class="fas fa-compass me-1"></i> Intrastate & Same-City Relocation</span>
                 <h2 class="fw-800 text-primary mb-4">Compare Licensed Local Movers in Your Area</h2>
-                <p class="text-body mb-4">Moving across town might seem like a simple project, but the physical labor of packing, loading heavy appliances, and navigating local traffic can turn it into an exhausting task. At <strong>Move Smooth</strong>, we connect you with verified local moving companies specializing in making your same-city transition as seamless as possible. Whether you are moving down the block or to a neighboring city within a 100-mile radius, our local partner network ensures your belongings are transported safely and efficiently.</p>
+                <p class="text-body mb-4">Moving across town might seem like a simple project, but the physical labor of packing, loading heavy appliances, and navigating local traffic can turn it into an exhausting task. At <strong>Move Smoth</strong>, we connect you with verified local moving companies specializing in making your same-city transition as seamless as possible. Whether you are moving down the block or to a neighboring city within a 100-mile radius, our local partner network ensures your belongings are transported safely and efficiently.</p>
                 <p class="text-body mb-4">Local moving services operate under a distinct pricing structure compared to cross-country relocations. Local moves are billed on an hourly rate basis, which covers the cost of a professional crew, a fully equipped moving truck, and basic protection supplies. This hourly model gives you complete control over your budget—you can choose a full-service package where the movers pack every item, or opt to pack yourself and hire our crews exclusively for the heavy loading and transportation.</p>
                 
                 <div class="d-flex flex-wrap gap-3 mt-4">
@@ -381,7 +381,7 @@
             <div class="col-lg-6">
                 <span class="local-badge mb-3"><i class="fas fa-house me-1"></i> Single-Family Residence Logistics</span>
                 <h2 class="fw-800 text-primary mb-4">Full-Service House Relocations</h2>
-                <p class="text-body mb-3">Moving a single-family home involves dealing with a larger volume of inventory spread across multiple floors, garages, attics, and outdoor patios. Move Smooth connects you with professional crews equipped with the heavy-duty gear required to handle large estates. We bring appropriate truck sizes (ranging from 16-foot box trucks to 26-foot moving vans), appliance dollies, protective runners, and toolkits for assembly.</p>
+                <p class="text-body mb-3">Moving a single-family home involves dealing with a larger volume of inventory spread across multiple floors, garages, attics, and outdoor patios. Move Smoth connects you with professional crews equipped with the heavy-duty gear required to handle large estates. We bring appropriate truck sizes (ranging from 16-foot box trucks to 26-foot moving vans), appliance dollies, protective runners, and toolkits for assembly.</p>
                 
                 <ul class="list-unstyled mb-4">
                     <li class="d-flex align-items-start gap-3 mb-3">
@@ -516,8 +516,8 @@
 <section class="section-padding bg-light border-top">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="local-badge mb-3"><i class="fas fa-star me-1"></i> The Move Smooth Quality Standard</span>
-            <h2 class="fw-800 text-primary">Why Compare Local Movers with Move Smooth?</h2>
+            <span class="local-badge mb-3"><i class="fas fa-star me-1"></i> The Move Smoth Quality Standard</span>
+            <h2 class="fw-800 text-primary">Why Compare Local Movers with Move Smoth?</h2>
             <p class="text-body col-lg-8 mx-auto">We verify regulatory credentials and customer ratings to ensure you work only with the most reliable local moving companies in your area.</p>
         </div>
         
@@ -552,7 +552,7 @@
         </div>
 
         <div class="text-center mt-5">
-            <p class="text-body">Want to learn more about our company values and satisfied customer stories? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">Learn More About Move Smooth <i class="fas fa-arrow-right ms-1"></i></a></p>
+            <p class="text-body">Want to learn more about our company values and satisfied customer stories? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">Learn More About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
         </div>
     </div>
 </section>
@@ -572,7 +572,7 @@
                         </h3>
                         <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                Local moves are typically charged by the hour. For a 2-bedroom home, you can expect to pay between $130 and $180 per hour depending on the crew size, distance, and complexity. Move Smooth provides free, no-obligation estimates so you know your costs upfront before moving day.
+                                Local moves are typically charged by the hour. For a 2-bedroom home, you can expect to pay between $130 and $180 per hour depending on the crew size, distance, and complexity. Move Smoth provides free, no-obligation estimates so you know your costs upfront before moving day.
                             </div>
                         </div>
                     </div>
@@ -584,7 +584,7 @@
                         </h3>
                         <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                We recommend booking at least 2 to 4 weeks in advance, especially during peak season (May through September) and at month-end. However, Move Smooth also offers same-day and next-day availability when schedules permit.
+                                We recommend booking at least 2 to 4 weeks in advance, especially during peak season (May through September) and at month-end. However, Move Smoth also offers same-day and next-day availability when schedules permit.
                             </div>
                         </div>
                     </div>
@@ -608,7 +608,7 @@
                         </h3>
                         <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                Absolutely. Every local move with Move Smooth includes basic valuation coverage at no extra charge. We also offer full-value protection plans that cover repair or replacement of any item damaged during transit. Ask your move coordinator about upgrade options.
+                                Absolutely. Every local move with Move Smoth includes basic valuation coverage at no extra charge. We also offer full-value protection plans that cover repair or replacement of any item damaged during transit. Ask your move coordinator about upgrade options.
                             </div>
                         </div>
                     </div>
@@ -632,7 +632,7 @@
                         </h3>
                         <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                A standard local move from Move Smooth includes a dedicated moving truck, a team of professional movers, furniture blankets and padding, basic disassembly and reassembly, and floor protection at both locations. Packing services and specialty item handling can be added as extras.
+                                A standard local move from Move Smoth includes a dedicated moving truck, a team of professional movers, furniture blankets and padding, basic disassembly and reassembly, and floor protection at both locations. Packing services and specialty item handling can be added as extras.
                             </div>
                         </div>
                     </div>

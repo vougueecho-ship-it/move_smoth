@@ -162,7 +162,7 @@
             <div class="col-lg-7">
                 <span class="residential-badge mb-3"><i class="fas fa-house-chimney me-1"></i> Household Relocations</span>
                 <h2 class="fw-800 text-primary mb-4">Making Your Next House Move Stress-Free</h2>
-                <p class="text-body mb-4">Your home is filled with more than just furniture—it contains your personal history, family memories, and most cherished belongings. At <strong>Move Smooth</strong>, we treat every residential relocation with the care, respect, and professionalism it deserves. Our vetted network of <strong>residential movers</strong> handles everything from packing fragile family heirlooms to loading large furniture, ensuring a seamless transition to your new home.</p>
+                <p class="text-body mb-4">Your home is filled with more than just furniture—it contains your personal history, family memories, and most cherished belongings. At <strong>Move Smoth</strong>, we treat every residential relocation with the care, respect, and professionalism it deserves. Our vetted network of <strong>residential movers</strong> handles everything from packing fragile family heirlooms to loading large furniture, ensuring a seamless transition to your new home.</p>
                 <p class="text-body mb-4">We cater to all forms of household moving, whether you are relocating from a multi-story family estate, a city townhouse, or a high-rise apartment. Our certified home movers provide clear upfront quotes, flexible scheduling, and dedicated moving coordinators to manage every detail of your move, making the transition as smooth as possible.</p>
                 
                 <div class="d-flex flex-wrap gap-3 mt-4">
@@ -412,7 +412,7 @@
 
                 <div class="cta-box-inline">
                     <h5 class="fw-bold"><i class="fas fa-face-smile text-accent me-2"></i> Want to Know Our Story?</h5>
-                    <p class="mb-0 small text-muted">Read about our national mission, trust values, and company history. <a href="{{ route('front.about') }}" class="fw-bold text-primary text-decoration-none">About Move Smooth <i class="fas fa-chevron-right ms-1"></i></a></p>
+                    <p class="mb-0 small text-muted">Read about our national mission, trust values, and company history. <a href="{{ route('front.about') }}" class="fw-bold text-primary text-decoration-none">About Move Smoth <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
             

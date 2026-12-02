@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Create Admin
-        User::updateOrCreate(['email' => 'admin@movesmooth.com'], [
+        User::updateOrCreate(['email' => 'admin@MoveSmoth.com'], [
             'name' => 'Admin User',
             'password' => Hash::make('password'),
             'is_admin' => true,

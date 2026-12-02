@@ -30,7 +30,7 @@ class UserContactMoverLeadEmail extends Mailable
     {
         $companyName = $this->lead->company ? $this->lead->company->name : 'your chosen mover';
         return new Envelope(
-            subject: "Quote Request Sent to {$companyName} | Move Smooth",
+            subject: "Quote Request Sent to {$companyName} | Move Smoth",
         );
     }
 

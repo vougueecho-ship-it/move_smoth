@@ -33,7 +33,7 @@ class LeadDispatched extends Mailable
         $moveSize = $this->lead->move_size;
         
         return new Envelope(
-            subject: "New Lead Assigned: {$moveSize} Move (From {$fromZip} to {$toZip}) | Move Smooth",
+            subject: "New Lead Assigned: {$moveSize} Move (From {$fromZip} to {$toZip}) | Move Smoth",
         );
     }
 

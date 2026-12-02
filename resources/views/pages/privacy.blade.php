@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Privacy Policy | MoveSmooth')
+@section('title', 'Privacy Policy | MoveSmoth')
 
 @section('custom_styles')
 <style>
@@ -119,14 +119,14 @@
                     <p class="text-muted mb-4">Effective Date: June 04, 2026 | Last Updated: June 04, 2026</p>
                     <hr class="mb-5">
 
-                    <p class="lead text-dark">Welcome to MoveSmooth. We respect your personal privacy and are fully committed to protecting the integrity, confidentiality, and security of all personal data that you share with us. This Privacy Policy is designed to provide you with a clear, comprehensive, and legally robust explanation of how we collect, process, maintain, protect, and share your personal information when you use our website, digital platform, moving cost calculators, comparison grids, and related customer support systems.</p>
+                    <p class="lead text-dark">Welcome to MoveSmoth. We respect your personal privacy and are fully committed to protecting the integrity, confidentiality, and security of all personal data that you share with us. This Privacy Policy is designed to provide you with a clear, comprehensive, and legally robust explanation of how we collect, process, maintain, protect, and share your personal information when you use our website, digital platform, moving cost calculators, comparison grids, and related customer support systems.</p>
 
-                    <p>By accessing or interacting with the MoveSmooth website, completing dynamic moving estimate requests, comparing listing credentials of registered moving companies, writing reviews, or contacting us through any online interface, you acknowledge that you have read and understood the terms of this Privacy Policy. If you do not agree with the terms and practices outlined below, you must immediately discontinue your use of our platforms and services.</p>
+                    <p>By accessing or interacting with the MoveSmoth website, completing dynamic moving estimate requests, comparing listing credentials of registered moving companies, writing reviews, or contacting us through any online interface, you acknowledge that you have read and understood the terms of this Privacy Policy. If you do not agree with the terms and practices outlined below, you must immediately discontinue your use of our platforms and services.</p>
 
                     <!-- Section 1 -->
                     <h2 id="section-1">1. Introduction and Scope of Policy</h2>
-                    <p>MoveSmooth (referred to herein as "MoveSmooth," "we," "our," or "us") operates a comprehensive consumer relocation logistics directory, rating database, and moving quote coordination system. Our platform serves as an information conduit, connecting individual consumers (referred to as "users," "you," or "your") with registered, licensed, and independent professional moving service providers (referred to as "Movers," "Moving Companies," or "Service Providers").</p>
-                    <p>This Privacy Policy applies strictly to data collected directly via the MoveSmooth website (movesmooth.com), its subdomains, customer inquiry web forms, database services, API endpoints, email correspondence, and telephone communications conducted under the authorization of MoveSmooth. This Policy does not apply to the operations, personnel, websites, or data management policies of any independent Moving Company. Once your information is transferred to a Mover for the purpose of compiling a quote, that Mover becomes an independent data controller, and their own privacy terms govern the handling of your data. We highly encourage you to review the privacy documentation of any selected Mover before signing a contract.</p>
+                    <p>MoveSmoth (referred to herein as "MoveSmoth," "we," "our," or "us") operates a comprehensive consumer relocation logistics directory, rating database, and moving quote coordination system. Our platform serves as an information conduit, connecting individual consumers (referred to as "users," "you," or "your") with registered, licensed, and independent professional moving service providers (referred to as "Movers," "Moving Companies," or "Service Providers").</p>
+                    <p>This Privacy Policy applies strictly to data collected directly via the MoveSmoth website (MoveSmoth.com), its subdomains, customer inquiry web forms, database services, API endpoints, email correspondence, and telephone communications conducted under the authorization of MoveSmoth. This Policy does not apply to the operations, personnel, websites, or data management policies of any independent Moving Company. Once your information is transferred to a Mover for the purpose of compiling a quote, that Mover becomes an independent data controller, and their own privacy terms govern the handling of your data. We highly encourage you to review the privacy documentation of any selected Mover before signing a contract.</p>
 
                     <!-- Section 2 -->
                     <h2 id="section-2">2. Definitions and Key Interpretations</h2>
@@ -134,7 +134,7 @@
                     <ul>
                         <li><strong>Personal Data / Personal Information:</strong> Any information relating to an identified or identifiable natural person. This includes names, email addresses, phone numbers, dynamic IP addresses, coordinates, postal addresses, USDOT licensing associations, and moving inventory specifications.</li>
                         <li><strong>Processing:</strong> Any operation performed on Personal Data, such as collection, recording, classification, structuring, storage, adaptation, retrieval, consultation, dissemination, sharing, or erasure.</li>
-                        <li><strong>Data Controller:</strong> The natural or legal person who determines the purposes and means of processing Personal Data. MoveSmooth acts as a Data Controller for the database and platform inputs you submit.</li>
+                        <li><strong>Data Controller:</strong> The natural or legal person who determines the purposes and means of processing Personal Data. MoveSmoth acts as a Data Controller for the database and platform inputs you submit.</li>
                         <li><strong>Data Processor:</strong> Any third-party service provider processing Personal Data on behalf of the Data Controller. This includes cloud server hostings, email dispatch relays, and telemetry platforms.</li>
                         <li><strong>Mover Leads / Direct Requests:</strong> The relocation details (such as route zip codes, volume size, target date, and contact credentials) submitted by a user to secure moving quotes from verified providers.</li>
                     </ul>
@@ -198,27 +198,27 @@
                     <p>We utilize trusted Data Processors to support our operations. These vendors operate under strict data protection agreements and cannot use your data for independent purposes. They include cloud hosting platforms, database managers, SMTP email servers, mapping and ZIP code autocomplete APIs, and website telemetry tools.</p>
 
                     <h3>6.3 Legal Compliance, Enforcement, and Emergency Scenarios</h3>
-                    <p>We may disclose your Personal Data if required by federal or local law, subpoena, or regulatory inquiry, or if we believe in good faith that disclosure is necessary to comply with legal actions, protect the safety of our users, prevent fraud, or defend MoveSmooth's intellectual property rights.</p>
+                    <p>We may disclose your Personal Data if required by federal or local law, subpoena, or regulatory inquiry, or if we believe in good faith that disclosure is necessary to comply with legal actions, protect the safety of our users, prevent fraud, or defend MoveSmoth's intellectual property rights.</p>
 
                     <h3>6.4 Corporate Reorganization and Business Transitions</h3>
                     <p>In the event of a merger, acquisition, corporate restructuring, asset sale, or bankruptcy, your personal information may be transferred as part of the business assets to the acquiring entity. You will be notified via email or a prominent notice on our website of any change in ownership or usage rights.</p>
 
                     <!-- Section 7 -->
                     <h2 id="section-7">7. Comprehensive Cookie and Tracking Technologies</h2>
-                    <p>MoveSmooth utilizes cookies, tracking pixels, local storage, and similar technologies to enhance page navigation, keep comparison slots populated during your session, remember search histories, and gather usage metrics. We compile aggregate data to understand which articles, calculator tools, and moving directories are most popular.</p>
+                    <p>MoveSmoth utilizes cookies, tracking pixels, local storage, and similar technologies to enhance page navigation, keep comparison slots populated during your session, remember search histories, and gather usage metrics. We compile aggregate data to understand which articles, calculator tools, and moving directories are most popular.</p>
                     <p>For a detailed breakdown of the cookies we use, their retention duration, and instructions on how you can manage or opt-out of tracking, please consult our full, dedicated <a href="{{ route('front.cookies') }}">Cookie Policy</a>.</p>
 
                     <!-- Section 8 -->
                     <h2 id="section-8">8. International Cross-Border Data Transfers</h2>
-                    <p>MoveSmooth is operated and hosted in the United States. If you access our platform from Canada, Europe, or other international regions, please be aware that the information we collect will be transferred to and processed in the United States, where data protection standards may differ from your home country. By utilizing our services, you consent to this transfer, storage, and processing. We implement Standard Contractual Clauses (SCCs) approved by the European Commission where applicable to ensure data remains protected.</p>
+                    <p>MoveSmoth is operated and hosted in the United States. If you access our platform from Canada, Europe, or other international regions, please be aware that the information we collect will be transferred to and processed in the United States, where data protection standards may differ from your home country. By utilizing our services, you consent to this transfer, storage, and processing. We implement Standard Contractual Clauses (SCCs) approved by the European Commission where applicable to ensure data remains protected.</p>
 
                     <!-- Section 9 -->
                     <h2 id="section-9">9. Strategic Data Security Safeguards</h2>
-                    <p>The security of your personal data is a top priority for MoveSmooth. We implement and maintain appropriate technical, organizational, and administrative safeguards to protect your personal data from unauthorized access, accidental loss, alteration, destruction, or disclosure. These measures include:</p>
+                    <p>The security of your personal data is a top priority for MoveSmoth. We implement and maintain appropriate technical, organizational, and administrative safeguards to protect your personal data from unauthorized access, accidental loss, alteration, destruction, or disclosure. These measures include:</p>
                     <ul>
                         <li>Using Transport Layer Security (TLS/SSL) encryption for all web pages and data collection forms.</li>
                         <li>Storing database records on secure cloud environments protected by advanced firewalls.</li>
-                        <li>Restricting access to customer details to authorized MoveSmooth personnel who require that data to support platform operations.</li>
+                        <li>Restricting access to customer details to authorized MoveSmoth personnel who require that data to support platform operations.</li>
                         <li>Conducting regular audits of our code, database access control layers, and hosting protocols to patch potential vulnerabilities.</li>
                     </ul>
                     <p>Please note, however, that no method of transmission over the internet or method of electronic storage is 100% secure. While we strive to use industry-standard means to protect your information, we cannot guarantee absolute security.</p>
@@ -229,7 +229,7 @@
                     <ul>
                         <li><strong>Mover Leads / Quote Details:</strong> Retained for a standard period of 24 months to support dispute resolutions, verify quote transactions, and compile long-term regional moving cost trends. After 24 months, contact credentials are anonymized.</li>
                         <li><strong>Platform Analytics:</strong> Kept in aggregate form indefinitely, but individual session IP records are deleted or anonymized within 90 days.</li>
-                        <li><strong>User Reviews:</strong> Retained as long as the MoveSmooth directory is active, unless the user requests deletion.</li>
+                        <li><strong>User Reviews:</strong> Retained as long as the MoveSmoth directory is active, unless the user requests deletion.</li>
                     </ul>
 
                     <!-- Section 11 -->
@@ -253,7 +253,7 @@
                         <li><strong>Right to Know:</strong> You can request details about the categories of personal data collected, shared, or disclosed over the past 12 months.</li>
                         <li><strong>Right to Delete:</strong> You can request deletion of personal information collected from you.</li>
                         <li><strong>Right to Correct:</strong> You can request correction of inaccurate personal data.</li>
-                        <li><strong>Right to Opt-Out of Sale or Sharing:</strong> MoveSmooth does not sell your personal data for money. However, sharing data for targeted ads can be opted out of by contacting us.</li>
+                        <li><strong>Right to Opt-Out of Sale or Sharing:</strong> MoveSmoth does not sell your personal data for money. However, sharing data for targeted ads can be opted out of by contacting us.</li>
                         <li><strong>Right to Non-Discrimination:</strong> We will not deny services or charge different rates if you exercise your privacy rights.</li>
                     </ul>
 
@@ -262,11 +262,11 @@
 
                     <!-- Section 12 -->
                     <h2 id="section-12">12. Children's Privacy Rights and Age Restrictions</h2>
-                    <p>MoveSmooth is designed exclusively for adults planning household relocations. We do not knowingly solicit, collect, or process information from children under the age of 16. If we discover that we have accidentally collected personal data from a child under 16 without verified parental consent, we will delete that data from our active systems immediately. If you believe a child has provided us with personal information, please contact our support team.</p>
+                    <p>MoveSmoth is designed exclusively for adults planning household relocations. We do not knowingly solicit, collect, or process information from children under the age of 16. If we discover that we have accidentally collected personal data from a child under 16 without verified parental consent, we will delete that data from our active systems immediately. If you believe a child has provided us with personal information, please contact our support team.</p>
 
                     <!-- Section 13 -->
                     <h2 id="section-13">13. Hyperlinks to External Third-Party Web Portals</h2>
-                    <p>Our comparison tools, mover profile grids, and blog articles contain links to external websites, including the direct websites of registered Movers. MoveSmooth does not monitor, control, or take responsibility for the content, security, or data handling practices of these external sites. Clicking an external link is done at your own risk, and we recommend reviewing their respective privacy policies.</p>
+                    <p>Our comparison tools, mover profile grids, and blog articles contain links to external websites, including the direct websites of registered Movers. MoveSmoth does not monitor, control, or take responsibility for the content, security, or data handling practices of these external sites. Clicking an external link is done at your own risk, and we recommend reviewing their respective privacy policies.</p>
 
                     <!-- Section 14 -->
                     <h2 id="section-14">14. Amendments and Revisions to This Policy</h2>
@@ -277,9 +277,9 @@
                     <p>If you have any questions, concerns, comments, or complaints regarding this Privacy Policy, or if you wish to exercise your legal privacy rights (such as submitting an access or deletion request), please contact our Data Protection Officer (DPO) using the details below:</p>
                     
                     <div class="card p-4 bg-light border-0 mt-4" style="border-radius: 12px;">
-                        <h6 class="fw-bold text-dark mb-2">MoveSmooth Privacy Operations</h6>
+                        <h6 class="fw-bold text-dark mb-2">MoveSmoth Privacy Operations</h6>
                         <ul class="list-unstyled mb-0 small">
-                            <li><i class="fas fa-envelope text-primary me-2"></i> Email: <strong>contact@movesmooth.com</strong></li>
+                            <li><i class="fas fa-envelope text-primary me-2"></i> Email: <strong>contact@movesmoth.com</strong></li>
                             <li><i class="fas fa-map-marker-alt text-primary me-2"></i> Address: <strong>5900 Balcones Drive STE 100, Austin, TX 78731</strong></li>
                         </ul>
                     </div>

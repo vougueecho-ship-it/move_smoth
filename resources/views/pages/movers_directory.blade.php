@@ -1,7 +1,10 @@
 @extends('layouts.master')
 
-@section('title', 'Verified Moving Companies Directory | Local & Long Distance Movers | Move Smooth')
-@section('meta_description', 'Browse our comprehensive moving directory to find fully licensed, top-rated moving companies by state and city. Read verified customer reviews and get free quotes.')
+@section('title', 'Moving Companies Directory by State & City | Move Smoth')
+@section('meta_description', 'Browse licensed local and long-distance moving companies by state and city. Read verified customer reviews and request free moving quotes today.')
+@section('og_title', 'Moving Companies Directory by State & City | Move Smoth')
+@section('og_description', 'Find licensed local and interstate movers across U.S. states and major cities on Move Smoth.')
+@section('og_image', asset('images/movers-directory-vector.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -27,16 +30,19 @@
 @endsection
 
 @section('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "WebPage",
-    "@@id": "{{ url()->current() }}#webpage",
-    "url": "{{ url()->current() }}",
-    "name": "Verified Moving Companies Directory | Move Smooth",
-    "description": "Browse our comprehensive moving directory to find fully licensed, top-rated moving companies by state and city. Read verified customer reviews and get free quotes."
-}
-</script>
+@php
+    $dirSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        '@id' => url()->current() . '#collectionpage',
+        'url' => url()->current(),
+        'name' => 'Moving Companies Directory by State & City | Move Smoth',
+        'description' => 'Browse licensed local and long-distance moving companies by state and city. Read verified customer reviews and request free moving quotes today.',
+        'isPartOf' => ['@id' => 'https://movesmoth.com/#website'],
+        'about' => ['@id' => 'https://movesmoth.com/#organization'],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($dirSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_styles')
@@ -236,7 +242,7 @@
                                 <div class="md-sc-cities">
                                     @if($stateCities->count() > 0)
                                         @foreach($stateCities->take(6) as $city)
-                                            <a href="{{ route('front.city.movers', ['state' => strtolower($state->code), 'city' => $city->content->slug]) }}">
+                                            <a href="{{ route('front.city.movers', ['state' => $stateSlug, 'city' => $city->content->slug]) }}">
                                                 {{ $city->name }}
                                             </a>
                                         @endforeach
@@ -313,7 +319,7 @@
                     <span class="md-tip-num">01</span>
                     <div class="md-tip-ico"><i class="fas fa-id-card" aria-hidden="true"></i></div>
                     <h3>Verify USDOT &amp; FMCSA</h3>
-                    <p>Every interstate mover must carry active USDOT and MC registration. Always confirm the license number on their Move Smooth profile.</p>
+                    <p>Every interstate mover must carry active USDOT and MC registration. Always confirm the license number on their Move Smoth profile.</p>
                 </article>
                 <article class="md-tip-card">
                     <span class="md-tip-num">02</span>

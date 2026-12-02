@@ -1,33 +1,87 @@
 @extends('layouts.master')
 
-@section('title', $service['title'])
-@section('meta_description', $service['meta_description'])
+@section('title', \Illuminate\Support\Str::limit($service['title'], 60, ''))
+@section('meta_description', \Illuminate\Support\Str::limit($service['meta_description'], 155, ''))
+@section('og_title', \Illuminate\Support\Str::limit($service['hero_title'] . ' | Move Smoth', 60, ''))
+@section('og_description', \Illuminate\Support\Str::limit($service['meta_description'], 145, ''))
+@section('og_image', asset('images/resource-hero-vector.jpg'))
 
 @section('schema_breadcrumb')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "{{ url('/') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 2,
-            "name": "{{ $service['breadcrumb'] }}",
-            "item": "{{ url()->current() }}"
-        }
-    ]
-}
-</script>
+@php
+    $svcBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            [
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => 'Home',
+                'item' => url('/'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => $service['breadcrumb'],
+                'item' => url()->current(),
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($svcBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('schema')
 @php
+    $rankedMovers = ($companies->count() > 0 ? $companies->getCollection() : $topPicks)->values();
+    $itemListElements = [];
+    foreach ($rankedMovers as $idx => $comp) {
+        $item = [
+            '@type' => 'MovingCompany',
+            'name' => $comp->name,
+            'url' => route('front.company.profile', $comp->slug),
+        ];
+        if (!empty($comp->city) || !empty($comp->state?->code)) {
+            $item['address'] = array_filter([
+                '@type' => 'PostalAddress',
+                'addressLocality' => $comp->city ?: null,
+                'addressRegion' => $comp->state?->code ?: null,
+                'addressCountry' => 'US',
+            ]);
+        }
+        if (($comp->reviews_count ?? 0) > 0 && ($comp->reviews_avg_rating ?? 0) > 0) {
+            $item['aggregateRating'] = [
+                '@type' => 'AggregateRating',
+                'ratingValue' => number_format((float) $comp->reviews_avg_rating, 1),
+                'reviewCount' => (string) $comp->reviews_count,
+                'bestRating' => '5',
+                'worstRating' => '1',
+            ];
+        }
+        $itemListElements[] = [
+            '@type' => 'ListItem',
+            'position' => $idx + 1,
+            'item' => $item,
+        ];
+    }
+
+    $collectionSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        '@id' => url()->current() . '#collectionpage',
+        'url' => url()->current(),
+        'name' => $service['title'],
+        'description' => $service['meta_description'],
+        'isPartOf' => ['@id' => 'https://movesmoth.com/#website'],
+    ];
+    if (!empty($itemListElements)) {
+        $collectionSchema['mainEntity'] = [
+            '@type' => 'ItemList',
+            'name' => $service['breadcrumb'],
+            'numberOfItems' => count($itemListElements),
+            'itemListElement' => $itemListElements,
+        ];
+    }
+
     $faqSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'FAQPage',
@@ -41,6 +95,7 @@
         ], $service['faqs']),
     ];
 @endphp
+<script type="application/ld+json">{!! json_encode($collectionSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
@@ -91,7 +146,7 @@
                     </div>
                 </div>
 
-                {{-- Custom Move Smooth Vector Illustration --}}
+                {{-- Custom Move Smoth Vector Illustration --}}
                 <div class="sr-hero-art">
                     <img src="{{ asset('images/resource-hero-vector.jpg') }}" alt="{{ $service['breadcrumb'] }} moving truck and route illustration">
                 </div>
@@ -165,8 +220,8 @@
                     @php
                         $pickLoc = trim(($pick->city ?? '') . ', ' . ($pick->state->name ?? 'US'), ' ,');
                         $pickRateNum = (float) ($pick->reviews_avg_rating ?? 0);
-                        $pickRate = $pickRateNum > 0 ? number_format($pickRateNum, 1) : '4.8';
                         $pickRevs = (int) ($pick->reviews_count ?? 0);
+                        $pickRate = ($pickRevs > 0 && $pickRateNum > 0) ? number_format($pickRateNum, 1) : 'New';
                         $pickInit = strtoupper(substr($pick->name, 0, 2));
                         $pickServices = array_values(array_filter(array_map('trim', explode(',', (string) ($pick->service_type ?? '')))));
                         $feat1 = !empty($pick->dot_number) ? 'FMCSA & USDOT #' . $pick->dot_number . ' active' : 'Licensed & insured moving crew';
@@ -265,8 +320,9 @@
             <div class="sr-detail-list">
                 @foreach($topPicks as $idx => $company)
                     @php
-                        $avgRating = number_format((float) ($company->reviews_avg_rating ?? 4.8), 1);
                         $revCount = (int) ($company->reviews_count ?? 0);
+                        $avgRatingNum = (float) ($company->reviews_avg_rating ?? 0);
+                        $avgRating = ($revCount > 0 && $avgRatingNum > 0) ? number_format($avgRatingNum, 1) : 'New';
                         $loc = trim(($company->city ?? '') . ', ' . ($company->state->name ?? 'US'), ' ,');
                         $initials = strtoupper(substr($company->name, 0, 2));
                         $rawTypes = array_values(array_filter(array_map('trim', explode(',', (string) ($company->service_type ?? '')))));
@@ -464,13 +520,13 @@
         </div>
     </section>
 
-    {{-- ========== WHY TRUST MOVE SMOOTH + KEY TAKEAWAYS ========== --}}
+    {{-- ========== WHY TRUST Move Smoth + KEY TAKEAWAYS ========== --}}
     <section class="sr-sec sr-sec-tint">
         <div class="container">
             <div class="sr-sec-top sr-sec-top-sm">
                 <div>
                     <p class="sr-kicker">Editorial Standards</p>
-                    <h2>Why Trust Move Smooth?</h2>
+                    <h2>Why Trust Move Smoth?</h2>
                 </div>
                 <a href="{{ route('front.calculator') }}#methodology" class="sr-text-link">Our Methodology <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
@@ -525,7 +581,7 @@
                 <article>
                     <span>Movers Reviewed</span>
                     <strong>500+</strong>
-                    <p>Licensed local and interstate carriers audited across Move Smooth.</p>
+                    <p>Licensed local and interstate carriers audited across Move Smoth.</p>
                 </article>
                 <article>
                     <span>Ranking Factors</span>

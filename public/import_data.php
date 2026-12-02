@@ -1,6 +1,6 @@
 <?php
 /**
- * MoveSmooth SQL Importer
+ * MoveSmoth SQL Importer
  * Safe for large SQL files, handles foreign key checks, and preserves migrated table structures.
  */
 
@@ -8,9 +8,9 @@
 set_time_limit(0);
 ini_set('memory_limit', '512M');
 
-echo "<html><head><title>MoveSmooth DB Importer</title></head><body style='font-family: Arial, sans-serif; background: #f4f6f9; padding: 20px; color: #333;'>";
+echo "<html><head><title>MoveSmoth DB Importer</title></head><body style='font-family: Arial, sans-serif; background: #f4f6f9; padding: 20px; color: #333;'>";
 echo "<div style='max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);'>";
-echo "<h2 style='color: #2b6cb0; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 0;'>MoveSmooth Database SQL Importer</h2>";
+echo "<h2 style='color: #2b6cb0; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 0;'>MoveSmoth Database SQL Importer</h2>";
 
 // 1. Parse .env file
 $envPath = __DIR__ . '/../.env';

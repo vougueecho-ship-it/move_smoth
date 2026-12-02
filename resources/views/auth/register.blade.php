@@ -1,6 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Register | MoveSmooth')
+@section('title', 'Register | MoveSmoth')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <section class="py-5 bg-light" style="min-height: 80vh; display: flex; align-items: center;">
@@ -10,7 +11,7 @@
                 <div class="card border-0 shadow-lg p-4">
                     <div class="card-body">
                         <div class="text-center mb-4">
-                            <h2 class="fw-bold text-primary">Join MoveSmooth</h2>
+                            <h2 class="fw-bold text-primary">Join MoveSmoth</h2>
                             <p class="text-muted">Create an account to find the best movers</p>
                         </div>
                         

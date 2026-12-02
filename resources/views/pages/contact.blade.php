@@ -1,7 +1,10 @@
 @extends('layouts.master')
 
-@section('title', 'Contact Move Smooth | Get Free Moving Quote')
-@section('meta_description', 'Contact Move Smooth today for free moving estimates and professional relocation services.')
+@section('title', 'Contact Move Smoth | Get Free Moving Quotes & Support')
+@section('meta_description', 'Contact Move Smoth for free moving estimates, carrier verification help, or listing support. Reach our team by phone, email, or message today.')
+@section('og_title', 'Contact Move Smoth | Moving Support & Free Quotes')
+@section('og_description', 'Need help comparing movers or updating a listing? Reach the Move Smoth support team.')
+@section('og_image', asset('images/contact-hero.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -17,20 +20,19 @@
 @endsection
 
 @section('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "ContactPage",
-    "@@id": "{{ url()->current() }}#contactpage",
-    "url": "{{ url()->current() }}",
-    "name": "Contact Move Smooth | Get Free Moving Quote",
-    "description": "Contact Move Smooth today for free moving estimates and professional relocation services.",
-    "mainEntity": {
-        "@@type": "Organization",
-        "@@id": "{{ url('/') }}#organization"
-    }
-}
-</script>
+@php
+    $contactSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'ContactPage',
+        '@id' => url()->current() . '#contactpage',
+        'url' => url()->current(),
+        'name' => 'Contact Move Smoth | Get Free Moving Quotes & Support',
+        'description' => 'Contact Move Smoth for free moving estimates, carrier verification help, or listing support. Reach our team by phone, email, or message today.',
+        'isPartOf' => ['@id' => 'https://movesmoth.com/#website'],
+        'mainEntity' => ['@id' => 'https://movesmoth.com/#organization'],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($contactSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_styles')
@@ -56,11 +58,18 @@
 
                 <ul class="ms-cu-channels">
                     <li>
+                        <span class="ms-cu-ico"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>National Call Center</strong>
+                            <a href="tel:+14065059198">+1 (406) 505-9198</a>
+                        </div>
+                    </li>
+                    <li>
                         <span class="ms-cu-ico"><i class="fas fa-envelope" aria-hidden="true"></i></span>
                         <div>
                             <strong>Email us</strong>
                             <!--email_off-->
-                            <a href="mailto:contact@movesmooth.com">contact@movesmooth.com</a>
+                            <a href="mailto:contact@movesmoth.com">contact@movesmoth.com</a>
                             <!--/email_off-->
                         </div>
                     </li>
@@ -216,7 +225,7 @@
             </div>
             <div class="ms-cu-map-frame">
                 <iframe
-                    title="Move Smooth office location map"
+                    title="Move Smoth office location map"
                     src="https://maps.google.com/maps?q=5900%20Balcones%20Drive%20STE%20100,%20Austin,%20TX%2078731&t=&z=15&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="100%"
