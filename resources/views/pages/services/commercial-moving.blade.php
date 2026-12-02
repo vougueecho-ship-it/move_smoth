@@ -62,7 +62,7 @@
             "name": "What is required to secure a Certificate of Insurance (COI) for an office building?",
             "acceptedAnswer": {
                 "@@type": "Answer",
-                "text": "Commercial properties require moving companies to issue a COI with specific coverage limits—typically $1 Million per occurrence and $2 Million general aggregate. Property management companies must be listed as 'Additional Insured' and 'Certificate Holder' on the ACORD form. Move Smooth connects you with commercial carriers who coordinate directly with building managers to issue these certificates."
+                "text": "Commercial properties require moving companies to issue a COI with specific coverage limits—typically $1 Million per occurrence and $2 Million general aggregate. Property management companies must be listed as 'Additional Insured' and 'Certificate Holder' on the ACORD form. Move Smoth connects you with commercial carriers who coordinate directly with building managers to issue these certificates."
             }
         },
         {
@@ -162,7 +162,7 @@
             <div class="col-lg-7">
                 <span class="commercial-badge mb-3"><i class="fas fa-briefcase me-1"></i> Business Relocations</span>
                 <h2 class="fw-800 text-primary mb-4">How We Compare Commercial Movers & Relocation Partners</h2>
-                <p class="text-body mb-4">Choosing the <strong>best commercial moving companies</strong> means looking past the lowest bid. We prioritize carriers experienced in office relocation, modular furniture, IT equipment, and after-hours schedules that protect your uptime. At <strong>Move Smooth</strong>, you can compare commercial movers on licensing, insurance, reviews, and specialty services before you request free quotes.</p>
+                <p class="text-body mb-4">Choosing the <strong>best commercial moving companies</strong> means looking past the lowest bid. We prioritize carriers experienced in office relocation, modular furniture, IT equipment, and after-hours schedules that protect your uptime. At <strong>Move Smoth</strong>, you can compare commercial movers on licensing, insurance, reviews, and specialty services before you request free quotes.</p>
                 <p class="text-body mb-4">Strong commercial relocation partners coordinate freight elevators, Certificates of Insurance (COIs), parking permits, and secure handling for archives and servers. Use this page to shortlist specialists, then request written estimates so your business move stays on timeline and on budget.</p>
                 
                 <div class="d-flex flex-wrap gap-3 mt-4">
@@ -313,7 +313,7 @@
                 </table>
 
                 <h4 class="fw-bold text-dark mb-3">Vetting Building Requirements & Liability (COI Limits)</h4>
-                <p class="lh-lg text-secondary mb-4">Most modern commercial offices operate under strict asset protection rules. Property managers will refuse loading dock access to moving teams that do not carry adequate insurance. Move Smooth connects you with carriers who issue Certificates of Insurance (COIs) meeting high commercial liability thresholds: $1 Million per occurrence, $2 Million general aggregate, and $1 Million workers' compensation limits. These documents are delivered directly to building managers to ensure access on moving day.</p>
+                <p class="lh-lg text-secondary mb-4">Most modern commercial offices operate under strict asset protection rules. Property managers will refuse loading dock access to moving teams that do not carry adequate insurance. Move Smoth connects you with carriers who issue Certificates of Insurance (COIs) meeting high commercial liability thresholds: $1 Million per occurrence, $2 Million general aggregate, and $1 Million workers' compensation limits. These documents are delivered directly to building managers to ensure access on moving day.</p>
             </div>
         </div>
     </div>
@@ -548,7 +548,7 @@
         </div>
 
         <div class="text-center mt-5">
-            <p class="text-body">Want to read more about our background-checked crew screening and licensing details? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">Learn More About Move Smooth <i class="fas fa-arrow-right ms-1"></i></a></p>
+            <p class="text-body">Want to read more about our background-checked crew screening and licensing details? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">Learn More About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
         </div>
     </div>
 </section>

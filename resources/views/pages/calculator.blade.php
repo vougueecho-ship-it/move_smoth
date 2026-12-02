@@ -1,7 +1,10 @@
 @extends('layouts.master')
 
 @section('title', 'Moving Cost Calculator 2026 — Free Instant Estimate')
-@section('meta_description', 'Use our free moving cost calculator and estimator for local & long-distance moves. Get instant cost ranges, then request free quotes from licensed movers.')
+@section('meta_description', 'Use our free moving cost calculator for local and long-distance moves. Get instant price ranges, then request free quotes from licensed movers.')
+@section('og_title', 'Free Moving Cost Calculator 2026 | Move Smoth')
+@section('og_description', 'Estimate local or long-distance moving costs in 4 steps and compare quotes from licensed movers.')
+@section('og_image', asset('images/calculator-hero.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -83,8 +86,8 @@
     "@@type": "WebApplication",
     "@@id": "{{ url()->current() }}#webapplication",
     "url": "{{ url()->current() }}",
-    "name": "Move Smooth Moving Cost Calculator",
-    "description": "Calculate your moving costs instantly with Move Smooth. Get dynamic local and long distance moving estimates based on home size and distance.",
+    "name": "Move Smoth Moving Cost Calculator",
+    "description": "Calculate your moving costs instantly with Move Smoth. Get dynamic local and long distance moving estimates based on home size and distance.",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires HTML5 and JavaScript support.",
@@ -96,7 +99,7 @@
     },
     "publisher": {
         "@@type": "Organization",
-        "@@id": "{{ url('/') }}#organization"
+        "@@id": "https://movesmoth.com/#organization"
     }
 }
 </script>
@@ -366,7 +369,7 @@
                 {{-- Meta / trust bar --}}
                 <div class="mc-meta">
                     <span><i class="fas fa-rotate" aria-hidden="true"></i> Updated: <b>November 2026</b></span>
-                    <span><i class="fas fa-pen-nib" aria-hidden="true"></i> Prepared by: <b>Move Smooth Editorial Team</b></span>
+                    <span><i class="fas fa-pen-nib" aria-hidden="true"></i> Prepared by: <b>Move Smoth Editorial Team</b></span>
                     <span class="mc-meta-links">
                         <a href="#methodology"><i class="fas fa-file-lines" aria-hidden="true"></i> Our methodology</a>
                         <a href="{{ route('front.privacy') }}"><i class="fas fa-shield-halved" aria-hidden="true"></i> Privacy policy</a>

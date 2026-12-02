@@ -28,14 +28,24 @@ Route::get('/sitemap.xml', function () use ($forceCanonicalUrl) {
         url('/movers.sitemap.xml'),
         url('/states.sitemap.xml'),
         url('/cities.sitemap.xml'),
-        url('/routes.sitemap.index.xml'),
         url('/blogs.sitemap.xml'),
         url('/resources.sitemap.xml'),
-        url('/popular-route-state.sitemap.xml'),
-        url('/popular-route-city.sitemap.xml'),
-        url('/state-to-state-routes.sitemap.xml'),
-        url('/state-move-costs.sitemap.xml'),
     ];
+
+    $hasStateRoutes = \Illuminate\Support\Facades\Schema::hasTable('state_routes') && \App\Models\StateRoute::exists();
+    $hasCityRoutes = \Illuminate\Support\Facades\Schema::hasTable('city_routes') && \App\Models\CityRoute::exists();
+    $hasBestMovingPages = \Illuminate\Support\Facades\Schema::hasTable('best_moving_pages') && \App\Models\BestMovingPage::exists();
+
+    if ($hasStateRoutes) {
+        $sitemapUrls[] = url('/popular-route-state.sitemap.xml');
+        $sitemapUrls[] = url('/state-to-state-routes.sitemap.xml');
+    }
+    if ($hasCityRoutes) {
+        $sitemapUrls[] = url('/popular-route-city.sitemap.xml');
+    }
+    if ($hasBestMovingPages) {
+        $sitemapUrls[] = url('/state-move-costs.sitemap.xml');
+    }
 
     return response()
         ->view('sitemap_index', compact('sitemapUrls'))
@@ -81,7 +91,7 @@ Route::get('/movers.sitemap.xml', function () use ($forceCanonicalUrl, $xmlRespo
 Route::get('/states.sitemap.xml', function () use ($forceCanonicalUrl, $xmlResponse) {
     $forceCanonicalUrl();
     $urls = \App\Models\State::active()->get()->map(fn ($state) => [
-        'loc' => route('front.state.movers', $state->slug),
+        'loc' => route('front.state.movers', $state->slug ?: \Illuminate\Support\Str::slug($state->name)),
         'lastmod' => optional($state->updated_at)->toAtomString() ?? now()->toAtomString(),
         'changefreq' => 'weekly',
         'priority' => '0.8',
@@ -94,10 +104,14 @@ Route::get('/cities.sitemap.xml', function () use ($forceCanonicalUrl, $xmlRespo
     $forceCanonicalUrl();
     $urls = \App\Models\City::active()
         ->with(['state', 'content'])
+        ->whereHas('content', fn ($q) => $q->where('is_active', true)->whereNotNull('content')->where('content', '!=', ''))
         ->get()
         ->filter(fn ($city) => $city->state && $city->content)
         ->map(fn ($city) => [
-            'loc' => route('front.city.movers', [strtolower($city->state->code), $city->content->slug]),
+            'loc' => route('front.city.movers', [
+                strtolower($city->state->slug ?: \Illuminate\Support\Str::slug($city->state->name)),
+                strtolower($city->content->slug),
+            ]),
             'lastmod' => optional($city->updated_at)->toAtomString() ?? now()->toAtomString(),
             'changefreq' => 'weekly',
             'priority' => '0.8',
@@ -131,8 +145,6 @@ Route::get('/resources.sitemap.xml', function () use ($forceCanonicalUrl, $xmlRe
         ['loc' => route('front.service.packing'), 'changefreq' => 'monthly', 'priority' => '0.8'],
         ['loc' => route('front.service.storage'), 'changefreq' => 'monthly', 'priority' => '0.8'],
         ['loc' => route('front.service.residential'), 'changefreq' => 'monthly', 'priority' => '0.8'],
-        ['loc' => route('front.calculator'), 'changefreq' => 'monthly', 'priority' => '0.8'],
-        ['loc' => route('front.compare-movers'), 'changefreq' => 'weekly', 'priority' => '0.8'],
     ];
 
     return $xmlResponse($urls);
@@ -256,11 +268,6 @@ Route::get('/robots.txt', function () use ($forceCanonicalUrl) {
         . "Sitemap: " . url('/cities.sitemap.xml') . "\n"
         . "Sitemap: " . url('/blogs.sitemap.xml') . "\n"
         . "Sitemap: " . url('/resources.sitemap.xml') . "\n"
-        . "Sitemap: " . url('/popular-route-state.sitemap.xml') . "\n"
-        . "Sitemap: " . url('/popular-route-city.sitemap.xml') . "\n"
-        . "Sitemap: " . url('/routes.sitemap.index.xml') . "\n"
-        . "Sitemap: " . url('/state-to-state-routes.sitemap.xml') . "\n"
-        . "Sitemap: " . url('/state-move-costs.sitemap.xml') . "\n"
         . "\n"
         . "# AI Crawlers\n"
         . "User-agent: GPTBot\n"
@@ -309,5 +316,5 @@ Route::get('/storage-link', function () {
 
 Route::get('/clear-cache', function () {
     \Illuminate\Support\Facades\Artisan::call('optimize:clear');
-    return "Move Smooth Laravel cache cleared successfully!";
+    return "Move Smoth Laravel cache cleared successfully!";
 });

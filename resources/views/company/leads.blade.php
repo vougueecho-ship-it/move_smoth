@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'My Leads | MoveSmooth')
+@section('title', 'My Leads | MoveSmoth')
 
 @section('custom_styles')
 <style>

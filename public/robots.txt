@@ -25,11 +25,6 @@ Sitemap: https://movesmoth.com/states.sitemap.xml
 Sitemap: https://movesmoth.com/cities.sitemap.xml
 Sitemap: https://movesmoth.com/blogs.sitemap.xml
 Sitemap: https://movesmoth.com/resources.sitemap.xml
-Sitemap: https://movesmoth.com/popular-route-state.sitemap.xml
-Sitemap: https://movesmoth.com/popular-route-city.sitemap.xml
-Sitemap: https://movesmoth.com/routes.sitemap.index.xml
-Sitemap: https://movesmoth.com/state-to-state-routes.sitemap.xml
-Sitemap: https://movesmoth.com/state-move-costs.sitemap.xml
 
 # AI Crawlers
 User-agent: GPTBot

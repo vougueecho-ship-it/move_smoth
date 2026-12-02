@@ -2,6 +2,9 @@
 
 @section('title', 'Compare Best Moving Companies | Free Moving Quotes')
 @section('meta_description', 'Compare licensed local and long-distance moving companies. Check ratings, reviews, USDOT registrations, phone numbers, and request quotes instantly.')
+@section('og_title', 'Compare Verified Moving Companies Side-by-Side | Move Smoth')
+@section('og_description', 'Compare USDOT credentials, services, and ratings for licensed U.S. movers in one place.')
+@section('og_image', asset('images/compare-movers-vector.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -31,11 +34,15 @@
 {
     "@@context": "https://schema.org",
     "@@type": "WebApplication",
-    "name": "Move Smooth Mover Comparison Tool",
+    "name": "Move Smoth Mover Comparison Tool",
     "url": "{{ url()->current() }}",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
-    "description": "Interactive moving company comparison tool to evaluate rates, ratings, and services of over 1,000 licensed movers in the US."
+    "publisher": {
+        "@@type": "Organization",
+        "@@id": "https://movesmoth.com/#organization"
+    },
+    "description": "Interactive moving company comparison tool to evaluate rates, ratings, and services of licensed movers in the US."
 }
 </script>
 <script type="application/ld+json">
@@ -501,7 +508,7 @@
         }
         list.innerHTML = html;
         if (addBtn) addBtn.hidden = slotCount >= 4;
-        if (typeof window.MoveSmoothFitLogos === 'function') window.MoveSmoothFitLogos(list);
+        if (typeof window.MoveSmothFitLogos === 'function') window.MoveSmothFitLogos(list);
     }
 
     function openDropdown(idx) {
@@ -699,7 +706,7 @@
                 </article>
             `;
         }).join('');
-        if (typeof window.MoveSmoothFitLogos === 'function') window.MoveSmoothFitLogos(grid);
+        if (typeof window.MoveSmothFitLogos === 'function') window.MoveSmothFitLogos(grid);
     }
 
     document.addEventListener('DOMContentLoaded', function () {

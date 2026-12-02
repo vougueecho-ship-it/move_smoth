@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quote Request Sent | Move Smooth</title>
+    <title>Quote Request Sent | Move Smoth</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -137,7 +137,7 @@
     <div class="container">
         {{-- Header --}}
         <div class="header">
-            <h1>Move Smooth</h1>
+            <h1>Move Smoth</h1>
             <p>Your Hassle-Free Relocation Partner</p>
         </div>
 
@@ -202,9 +202,9 @@
 
             {{-- Company details and vetted badge info --}}
             <div class="mover-info-box">
-                <h4 class="mover-title"><i class="fas fa-shield-halved" style="color:#2563eb; margin-right: 5px;"></i> MoveSmooth Verified Mover</h4>
+                <h4 class="mover-title"><i class="fas fa-shield-halved" style="color:#2563eb; margin-right: 5px;"></i> MoveSmoth Verified Mover</h4>
                 <p class="mover-text">
-                    <strong>{{ $lead->company->name }}</strong> is a vetted and verified member of the MoveSmooth network. 
+                    <strong>{{ $lead->company->name }}</strong> is a vetted and verified member of the MoveSmoth network. 
                     @if($lead->company->phone)
                         You can also contact them directly at <strong>{{ $lead->company->phone }}</strong>.
                     @endif
@@ -214,9 +214,9 @@
 
         {{-- Footer --}}
         <div class="footer">
-            <p><strong>Move Smooth</strong></p>
+            <p><strong>Move Smoth</strong></p>
             <p>Connecting you with top-rated, fully licensed, and verified professional moving companies nationwide.</p>
-            <p style="margin-top: 15px; font-size: 11px; color: #94a3b8;">&copy; {{ date('Y') }} Move Smooth. All rights reserved.</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #94a3b8;">&copy; {{ date('Y') }} Move Smoth. All rights reserved.</p>
         </div>
     </div>
 </body>

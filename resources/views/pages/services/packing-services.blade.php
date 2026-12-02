@@ -162,7 +162,7 @@
             <div class="col-lg-7">
                 <span class="packing-badge mb-3"><i class="fas fa-box-archive me-1"></i> Damage Prevention</span>
                 <h2 class="fw-800 text-primary mb-4">Pack Like a Pro, Without the Stress</h2>
-                <p class="text-body mb-4">Packing is easily the most time-consuming and physically demanding part of any relocation. Wrapping delicate items, sorting through storage areas, and lifting heavy boxes can turn an exciting move into a stressful chore. At <strong>Move Smooth</strong>, we coordinate professional packing services designed to safeguard your belongings during transit. By hiring a verified packing team, you ensure that every item—from fragile glassware to heavy electronics—is padded, boxed, and loaded securely.</p>
+                <p class="text-body mb-4">Packing is easily the most time-consuming and physically demanding part of any relocation. Wrapping delicate items, sorting through storage areas, and lifting heavy boxes can turn an exciting move into a stressful chore. At <strong>Move Smoth</strong>, we coordinate professional packing services designed to safeguard your belongings during transit. By hiring a verified packing team, you ensure that every item—from fragile glassware to heavy electronics—is padded, boxed, and loaded securely.</p>
                 <p class="text-body mb-4">Our network of professional packers uses only industry-grade, double-walled boxes, acid-free packing paper, and specialized padding blankets. We take the heavy burden off your shoulders, converting days of tedious wrapping into a swift, organized operation. Whether you choose full packing or partial assistance with fragile items, our partners deliver quality care.</p>
                 
                 <div class="d-flex flex-wrap gap-3 mt-4">
@@ -548,7 +548,7 @@
         </div>
 
         <div class="text-center mt-5">
-            <p class="text-body">Want to read more about our trust policies, certifications, and local insurance structures? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">About Move Smooth <i class="fas fa-arrow-right ms-1"></i></a></p>
+            <p class="text-body">Want to read more about our trust policies, certifications, and local insurance structures? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
         </div>
     </div>
 </section>

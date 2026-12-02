@@ -12,11 +12,11 @@
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Site Name</label>
-                    <input type="text" name="site_name" class="form-control" value="{{ $settings['site_name'] ?? 'MoveSmooth' }}">
+                    <input type="text" name="site_name" class="form-control" value="{{ $settings['site_name'] ?? 'MoveSmoth' }}">
                 </div>
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Contact Email</label>
-                    <input type="email" name="contact_email" class="form-control" value="{{ $settings['contact_email'] ?? 'contact@movesmooth.com' }}">
+                    <input type="email" name="contact_email" class="form-control" value="{{ $settings['contact_email'] ?? 'contact@movesmoth.com' }}">
                 </div>
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Contact Phone</label>

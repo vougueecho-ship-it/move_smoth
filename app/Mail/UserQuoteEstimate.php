@@ -29,7 +29,7 @@ class UserQuoteEstimate extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Your Free Moving Cost Estimate | Move Smooth",
+            subject: "Your Free Moving Cost Estimate | Move Smoth",
         );
     }
 

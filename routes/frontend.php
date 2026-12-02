@@ -30,11 +30,85 @@ Route::redirect('/movers/georgia/columbus', '/movers/georgia', 301);
 Route::redirect('/movers/georgia/macon', '/movers/georgia', 301);
 Route::redirect('/movers/washington/bellevue', '/movers/washington', 301);
 Route::redirect('/movers/washington/redmond', '/movers/washington', 301);
-Route::redirect('/movers/ny/new-york', '/movers/ny/new-york-city', 301);
-Route::redirect('/movers/ny/movers-in-new-york-city', '/movers/ny/new-york-city', 301);
+Route::redirect('/movers/ny/new-york', '/movers/new-york/new-york-city', 301);
+Route::redirect('/movers/ny/movers-in-new-york-city', '/movers/new-york/new-york-city', 301);
+Route::redirect('/movers/ny/new-york-city', '/movers/new-york/new-york-city', 301);
+Route::redirect('/movers/new-york/new-york', '/movers/new-york/new-york-city', 301);
 Route::redirect('/movers/dc', '/movers/district-of-columbia', 301);
 Route::redirect('/movers/washington-dc', '/movers/district-of-columbia', 301);
 Route::redirect('/movers/movers/{path}', '/movers/{path}', 301)->where('path', '.*');
+Route::redirect('/state-move-guides/wmoving-to-washington-state-the-ultimate-relocation-guide', '/state-move-guides/moving-to-washington-state-the-ultimate-relocation-guide', 301);
+
+// ── Duplicate URL Fix: State Abbreviations → Full State Slugs (301 Redirects) ──
+// T-08: SEO Audit fix — ek hi canonical URL pattern: /movers/{full-state-slug}/{city-slug}
+Route::redirect('/movers/ca',          '/movers/california', 301);
+Route::redirect('/movers/tx',          '/movers/texas', 301);
+Route::redirect('/movers/fl',          '/movers/florida', 301);
+Route::redirect('/movers/wa',          '/movers/washington', 301);
+Route::redirect('/movers/il',          '/movers/illinois', 301);
+Route::redirect('/movers/pa',          '/movers/pennsylvania', 301);
+Route::redirect('/movers/oh',          '/movers/ohio', 301);
+Route::redirect('/movers/ga',          '/movers/georgia', 301);
+Route::redirect('/movers/nc',          '/movers/north-carolina', 301);
+Route::redirect('/movers/mi',          '/movers/michigan', 301);
+Route::redirect('/movers/nj',          '/movers/new-jersey', 301);
+Route::redirect('/movers/va',          '/movers/virginia', 301);
+Route::redirect('/movers/az',          '/movers/arizona', 301);
+Route::redirect('/movers/co',          '/movers/colorado', 301);
+Route::redirect('/movers/tn',          '/movers/tennessee', 301);
+Route::redirect('/movers/or',          '/movers/oregon', 301);
+Route::redirect('/movers/mn',          '/movers/minnesota', 301);
+Route::redirect('/movers/wi',          '/movers/wisconsin', 301);
+Route::redirect('/movers/mo',          '/movers/missouri', 301);
+Route::redirect('/movers/md',          '/movers/maryland', 301);
+Route::redirect('/movers/ma',          '/movers/massachusetts', 301);
+Route::redirect('/movers/sc',          '/movers/south-carolina', 301);
+Route::redirect('/movers/al',          '/movers/alabama', 301);
+Route::redirect('/movers/la',          '/movers/louisiana', 301);
+Route::redirect('/movers/ky',          '/movers/kentucky', 301);
+Route::redirect('/movers/ok',          '/movers/oklahoma', 301);
+Route::redirect('/movers/ct',          '/movers/connecticut', 301);
+Route::redirect('/movers/ut',          '/movers/utah', 301);
+Route::redirect('/movers/nv',          '/movers/nevada', 301);
+Route::redirect('/movers/ar',          '/movers/arkansas', 301);
+Route::redirect('/movers/ms',          '/movers/mississippi', 301);
+Route::redirect('/movers/ks',          '/movers/kansas', 301);
+Route::redirect('/movers/nm',          '/movers/new-mexico', 301);
+Route::redirect('/movers/ne',          '/movers/nebraska', 301);
+Route::redirect('/movers/id',          '/movers/idaho', 301);
+Route::redirect('/movers/wv',          '/movers/west-virginia', 301);
+Route::redirect('/movers/hi',          '/movers/hawaii', 301);
+Route::redirect('/movers/nh',          '/movers/new-hampshire', 301);
+Route::redirect('/movers/me',          '/movers/maine', 301);
+Route::redirect('/movers/mt',          '/movers/montana', 301);
+Route::redirect('/movers/ri',          '/movers/rhode-island', 301);
+Route::redirect('/movers/de',          '/movers/delaware', 301);
+Route::redirect('/movers/sd',          '/movers/south-dakota', 301);
+Route::redirect('/movers/nd',          '/movers/north-dakota', 301);
+Route::redirect('/movers/ak',          '/movers/alaska', 301);
+Route::redirect('/movers/vt',          '/movers/vermont', 301);
+Route::redirect('/movers/wy',          '/movers/wyoming', 301);
+Route::redirect('/movers/in',          '/movers/indiana', 301);
+Route::redirect('/movers/ia',          '/movers/iowa', 301);
+
+// City abbreviation redirects
+Route::redirect('/movers/wa/seattle',          '/movers/washington/seattle', 301);
+Route::redirect('/movers/wa/vancouver',        '/movers/washington/vancouver', 301);
+Route::redirect('/movers/ca/los-angeles',      '/movers/california/los-angeles', 301);
+Route::redirect('/movers/ca/san-francisco',    '/movers/california/san-francisco', 301);
+Route::redirect('/movers/ca/san-diego',        '/movers/california/san-diego', 301);
+Route::redirect('/movers/il/chicago',          '/movers/illinois/chicago', 301);
+Route::redirect('/movers/tx/houston',          '/movers/texas/houston', 301);
+Route::redirect('/movers/tx/dallas',           '/movers/texas/dallas', 301);
+Route::redirect('/movers/tx/austin',           '/movers/texas/austin', 301);
+Route::redirect('/movers/fl/miami',            '/movers/florida/miami', 301);
+Route::redirect('/movers/fl/orlando',          '/movers/florida/orlando', 301);
+
+// Old/junk URL redirects — T-07
+Route::redirect('/q', '/', 301);
+Route::redirect('/z', '/', 301);
+// Old city URL with timestamp suffix
+Route::redirect('/movers/ny/new-york-city-old-1795796532', '/movers/new-york/new-york-city', 301);
 
 // Listing Pages
 Route::get('/movers', [SiteController::class, 'moversDirectory'])->name('front.movers.directory');

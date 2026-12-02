@@ -134,7 +134,7 @@ class GscSeoContentSeeder extends Seeder
         $extraHtml = $extra !== '' ? '<p>' . $extra . '</p>' : '';
 
         return <<<HTML
-<p>Looking for reliable <strong>{$primary}</strong>? Move Smooth helps you compare licensed, insured moving companies serving {$city}, {$stateName} ({$stateCode}). Check ratings, reviews, and USDOT details—then request free quotes without the sales pressure.</p>
+<p>Looking for reliable <strong>{$primary}</strong>? Move Smoth helps you compare licensed, insured moving companies serving {$city}, {$stateName} ({$stateCode}). Check ratings, reviews, and USDOT details—then request free quotes without the sales pressure.</p>
 <p>Whether you need a local apartment move, a full-service house relocation, or long-distance transport out of {$city}, our directory highlights movers who fit your timeline and budget. Use the free Moving Cost Calculator on this page for a quick estimate, then compare written quotes side by side.</p>
 {$extraHtml}
 HTML;
@@ -143,7 +143,7 @@ HTML;
     private function cityBelow(string $city): string
     {
         return <<<HTML
-<p>Before you book, confirm licensing, insurance, and a written estimate that matches your inventory. Ask about stairs, elevators, parking, and packing options common in {$city}. Move Smooth makes it easier to shortlist trusted movers and move with confidence.</p>
+<p>Before you book, confirm licensing, insurance, and a written estimate that matches your inventory. Ask about stairs, elevators, parking, and packing options common in {$city}. Move Smoth makes it easier to shortlist trusted movers and move with confidence.</p>
 HTML;
     }
 
@@ -156,7 +156,7 @@ HTML;
             ],
             [
                 'q' => "Are {$city} moving companies licensed?",
-                'a' => "Reputable movers serving {$city}, {$stateName} should carry active insurance and, for interstate work, a valid USDOT/FMCSA registration. Move Smooth highlights verification details so you can confirm credentials before you book.",
+                'a' => "Reputable movers serving {$city}, {$stateName} should carry active insurance and, for interstate work, a valid USDOT/FMCSA registration. Move Smoth highlights verification details so you can confirm credentials before you book.",
             ],
             [
                 'q' => "How do I choose the best movers in {$city}?",
@@ -399,9 +399,9 @@ HTML;
                 'meta_title' => $d['meta_title'],
                 'meta_description' => $d['meta_description'],
                 'content' => <<<HTML
-<p>Looking for the best <strong>{$d['primary']}</strong>? Move Smooth helps you compare licensed, insured moving companies across {$name}. Review ratings, credentials, and customer feedback—then request free quotes from movers that fit your move.</p>
+<p>Looking for the best <strong>{$d['primary']}</strong>? Move Smoth helps you compare licensed, insured moving companies across {$name}. Review ratings, credentials, and customer feedback—then request free quotes from movers that fit your move.</p>
 <p>{$d['blurb']}</p>
-<p>Use the free Moving Cost Calculator for a quick estimate, then shortlist companies with written quotes. Whether you need hourly local help or a full interstate move, start with verified options on Move Smooth.</p>
+<p>Use the free Moving Cost Calculator for a quick estimate, then shortlist companies with written quotes. Whether you need hourly local help or a full interstate move, start with verified options on Move Smoth.</p>
 HTML,
                 'content_below' => <<<HTML
 <p>Tip: confirm insurance, inventory details, and any building requirements before move day. Comparing multiple {$name} movers usually leads to better pricing and fewer surprises.</p>
@@ -413,7 +413,7 @@ HTML,
                     ],
                     [
                         'q' => "Are moving companies in {$name} licensed?",
-                        'a' => "Look for active insurance and, for interstate moves, USDOT/FMCSA registration. Move Smooth highlights verification details so you can hire with confidence.",
+                        'a' => "Look for active insurance and, for interstate moves, USDOT/FMCSA registration. Move Smoth highlights verification details so you can hire with confidence.",
                     ],
                     [
                         'q' => "How do I find the best movers in {$name}?",

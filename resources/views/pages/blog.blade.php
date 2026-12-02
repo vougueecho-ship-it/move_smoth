@@ -1,7 +1,10 @@
 @extends('layouts.master')
 
-@section('title', 'Moving Blog & Expert Relocation Guides | Move Smooth')
-@section('meta_description', 'Expert moving tips, cost-saving guides, and relocation advice from the industry pros at Move Smooth. Make your next move your best move.')
+@section('title', 'Moving Blog & Expert Relocation Guides | Move Smoth')
+@section('meta_description', 'Explore expert moving tips, 2026 relocation cost breakdowns, and packing checklists from Move Smoth to plan an affordable, stress-free move.')
+@section('og_title', 'Moving Blog & Relocation Guides | Move Smoth')
+@section('og_description', 'Cost breakdowns, packing checklists, and state moving guides from Move Smoth.')
+@section('og_image', asset('images/moving-guide.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -33,8 +36,8 @@
     "@@type": "CollectionPage",
     "@@id": "{{ url()->current() }}#blogpage",
     "url": "{{ url()->current() }}",
-    "name": "Moving Blog & Expert Relocation Guides | Move Smooth",
-    "description": "Expert moving tips, cost-saving guides, and relocation advice from the industry pros at Move Smooth. Make your next move your best move."
+    "name": "Moving Blog & Expert Relocation Guides | Move Smoth",
+    "description": "Expert moving tips, cost-saving guides, and relocation advice from the industry pros at Move Smoth. Make your next move your best move."
 }
 </script>
 @endsection
@@ -64,7 +67,7 @@
 
             <div class="blg-mast">
                 <div class="blg-mast-copy">
-                    <span class="blg-kicker"><i class="fas fa-newspaper" aria-hidden="true"></i> Move Smooth Journal</span>
+                    <span class="blg-kicker"><i class="fas fa-newspaper" aria-hidden="true"></i> Move Smoth Journal</span>
                     <h1>Moving Guides, Cost Breakdowns &amp; Expert Tips</h1>
                     <p>Practical advice, real 2026 cost ranges, and step-by-step checklists written to help you plan a smooth, stress-free relocation.</p>
                 </div>
@@ -150,7 +153,7 @@
                             <div class="blg-author">
                                 <span class="blg-av">MS</span>
                                 <div>
-                                    <strong>Move Smooth Editorial</strong>
+                                    <strong>Move Smoth Editorial</strong>
                                     <small>Verified Relocation Team</small>
                                 </div>
                             </div>
@@ -196,7 +199,7 @@
                                 <p>{{ Str::limit(strip_tags($blog->content), 125) }}</p>
 
                                 <div class="blg-card-foot">
-                                    <span class="blg-card-auth"><b>MS</b> Move Smooth Team</span>
+                                    <span class="blg-card-auth"><b>MS</b> Move Smoth Team</span>
                                     <a href="{{ $postUrl }}" class="blg-card-go">Read <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </div>

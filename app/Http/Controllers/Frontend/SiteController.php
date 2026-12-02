@@ -161,7 +161,7 @@ class SiteController extends Controller
 
         // Automated fallback guide content if empty
         if (empty($stateModel->content)) {
-            $stateModel->content = '<p>Planning a relocation in <strong>' . htmlspecialchars($stateModel->name) . '</strong>? Move Smooth simplifies your moving journey by connecting you directly with licensed, insured, and background-checked moving companies across ' . htmlspecialchars($stateModel->name) . '.</p>'
+            $stateModel->content = '<p>Planning a relocation in <strong>' . htmlspecialchars($stateModel->name) . '</strong>? Move Smoth simplifies your moving journey by connecting you directly with licensed, insured, and background-checked moving companies across ' . htmlspecialchars($stateModel->name) . '.</p>'
                 . '<p>Whether you need full-service packing, hourly local helpers, or cross-country interstate transport, our verified partners deliver transparent pricing with no hidden charges. Use our instant Moving Cost Calculator above to get binding estimates from top-rated movers serving your area.</p>';
         }
 
@@ -260,30 +260,29 @@ class SiteController extends Controller
 
     public function cityMovers($state, $city)
     {
-        $stateCode = strtolower(trim($state));
+        $stateClean = strtolower(trim($state));
         $citySlug = strtolower(trim($city));
 
-        if (strlen($stateCode) !== 2) {
-            $stateModel = State::where('slug', $stateCode)
-                ->orWhere('code', strtoupper($stateCode))
-                ->orWhereRaw('LOWER(REPLACE(name, " ", "-")) = ?', [$stateCode])
-                ->first();
-            if ($stateModel) {
-                return redirect()->route('front.city.movers', [strtolower($stateModel->code), $citySlug], 301);
-            }
-            return redirect()->route('front.movers', [], 301);
-        }
+        $aliasMap = [
+            'dc' => 'district-of-columbia',
+            'washington-dc' => 'district-of-columbia',
+        ];
+        $lookupState = $aliasMap[$stateClean] ?? $stateClean;
 
-        if ($stateCode === 'ny' && ($citySlug === 'new-york' || $citySlug === 'movers-in-new-york-city')) {
-            return redirect()->route('front.city.movers', ['ny', 'new-york-city'], 301);
-        }
-
-        $stateModel = State::where('code', strtoupper($stateCode))
-            ->orWhere('slug', $stateCode)
-            ->orWhereRaw('LOWER(REPLACE(name, " ", "-")) = ?', [$stateCode])
+        $stateModel = State::where('slug', $lookupState)
+            ->orWhere('code', strtoupper($lookupState))
+            ->orWhereRaw('LOWER(REPLACE(name, " ", "-")) = ?', [$lookupState])
             ->first();
-        if (!$stateModel) {
+
+        if (!$stateModel || !$stateModel->is_active) {
             return redirect()->route('front.movers', [], 301);
+        }
+
+        $canonicalStateSlug = strtolower($stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name));
+
+        // Normalize legacy NYC slugs
+        if ($canonicalStateSlug === 'new-york' && ($citySlug === 'new-york' || $citySlug === 'movers-in-new-york-city' || str_starts_with($citySlug, 'new-york-city-old'))) {
+            $citySlug = 'new-york-city';
         }
 
         $cityModelQuery = City::whereHas('content', fn($q) => $q->where('slug', $citySlug)->orWhere('slug', 'movers-in-' . $citySlug))
@@ -302,7 +301,13 @@ class SiteController extends Controller
             || !$cityModel->content->is_active
             || empty($cityModel->content->content)
         ) {
-            return redirect()->route('front.state.movers', strtolower($stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name)), 301);
+            return redirect()->route('front.state.movers', $canonicalStateSlug, 301);
+        }
+
+        // Canonical redirect: always enforce /movers/{state-slug}/{city-slug} (T-08)
+        $canonicalCitySlug = strtolower($cityModel->content->slug);
+        if ($state !== $canonicalStateSlug || $city !== $canonicalCitySlug) {
+            return redirect()->route('front.city.movers', [$canonicalStateSlug, $canonicalCitySlug], 301);
         }
 
         $cityName = $cityModel->name;
@@ -1078,7 +1083,7 @@ class SiteController extends Controller
 
         if ($apiKey) {
             try {
-                $systemPrompt = "You are a friendly, conversational AI assistant for MoveSmooth — a professional moving company that helps people move homes and offices.
+                $systemPrompt = "You are a friendly, conversational AI assistant for MoveSmoth — a professional moving company that helps people move homes and offices.
 Your personality is warm, helpful, and natural. Your main goal is to naturally steer the conversation toward moving services and collect lead info (Name, Email, Phone, Moving From, Moving To, Move Date, Home Size) gradually. Once you have gathered Name, Email, Phone, Moving From, and Moving To, output a special JSON block exactly like this at the end of your message (invisible to the user):
 <!--LEAD_DATA:{\"name\":\"...\",\"email\":\"...\",\"phone\":\"...\",\"from_city\":\"...\",\"to_city\":\"...\",\"move_date\":\"...\",\"home_size\":\"...\"}-->
 Always respond in English only.";
@@ -1161,7 +1166,7 @@ Always respond in English only.";
             if (strlen($name) > 30 || str_contains($name, ' ')) {
                 $name = 'Friend';
             }
-            $reply = "Hello! 👋 Nice to meet you. I am your MoveSmooth AI Assistant. I can help with packing tips, moving advice, or calculate an instant estimate. \n\nTo help you best, what is your name and where are you moving from? 🚚";
+            $reply = "Hello! 👋 Nice to meet you. I am your MoveSmoth AI Assistant. I can help with packing tips, moving advice, or calculate an instant estimate. \n\nTo help you best, what is your name and where are you moving from? 🚚";
         } elseif (!$from || !$to) {
             // Contextual extraction
             if (preg_match('/from\s+([a-zA-Z\s,]+)\s+to\s+([a-zA-Z\s,]+)/i', $lastUserMsg, $m)) {

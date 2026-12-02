@@ -62,7 +62,7 @@
             "name": "What is the difference between a moving carrier and a moving broker?",
             "acceptedAnswer": {
                 "@@type": "Answer",
-                "text": "A moving carrier is the actual company that owns the trucks, employs the crew, and directly transports your belongings. A moving broker does not own trucks or transport cargo; instead, they sell your moving job to a third-party carrier. Brokers are legally required to identify themselves as such in all advertising. Move Smooth prioritizes verifying licensed carriers to ensure clear lines of liability."
+                "text": "A moving carrier is the actual company that owns the trucks, employs the crew, and directly transports your belongings. A moving broker does not own trucks or transport cargo; instead, they sell your moving job to a third-party carrier. Brokers are legally required to identify themselves as such in all advertising. Move Smoth prioritizes verifying licensed carriers to ensure clear lines of liability."
             }
         },
         {
@@ -188,7 +188,7 @@
             <div class="col-lg-7">
                 <span class="long-badge mb-3"><i class="fas fa-route me-1"></i> Crossing State Lines</span>
                 <h2 class="fw-800 text-primary mb-4">Interstate Moving Done Right</h2>
-                <p class="text-body mb-4">Crossing state borders is an intricate logistics project. Unlike a local move, which is completed in a single afternoon, an out-of-state relocation requires compliance with federal guidelines, interstate transportation permits, weight restrictions, and precise scheduling. At <strong>Move Smooth</strong>, we connect you with professional long-distance movers who possess the licensing, equipment, and experience needed to transport your belongings safely from state to state.</p>
+                <p class="text-body mb-4">Crossing state borders is an intricate logistics project. Unlike a local move, which is completed in a single afternoon, an out-of-state relocation requires compliance with federal guidelines, interstate transportation permits, weight restrictions, and precise scheduling. At <strong>Move Smoth</strong>, we connect you with professional long-distance movers who possess the licensing, equipment, and experience needed to transport your belongings safely from state to state.</p>
                 <p class="text-body mb-4">Every interstate relocation is managed by a professional move coordinator who serves as your single point of contact. From compiling a detailed digital inventory of your furniture to tracking your shipment on its journey across state lines, we ensure you stay informed. Vetted carriers in our directory offer clear tariff-rate schedules, helping you budget with confidence.</p>
                 
                 <div class="d-flex flex-wrap gap-3 mt-4">
@@ -311,7 +311,7 @@
 
                 <h4 class="fw-bold text-dark mb-3">Understanding the Broker vs. Carrier Distinction</h4>
                 <p class="lh-lg text-secondary mb-4">When researching long-distance moving companies, you will encounter two types of businesses: **brokers** and **carriers**.</p>
-                <p class="lh-lg text-secondary mb-4">A **Moving Carrier** is the actual company that owns the trucks, employs the crew, and directly handles and transports your belongings. They are responsible for safety compliance, claims for damages, and transit schedules. A **Moving Broker** does not own trucks or transport cargo; instead, they sell your moving job to a third-party carrier. While brokers can help find competitive rates, they do not have direct control over transit schedules or crew training. Move Smooth prioritizes verifying licensed carriers to ensure clear lines of liability.</p>
+                <p class="lh-lg text-secondary mb-4">A **Moving Carrier** is the actual company that owns the trucks, employs the crew, and directly handles and transports your belongings. They are responsible for safety compliance, claims for damages, and transit schedules. A **Moving Broker** does not own trucks or transport cargo; instead, they sell your moving job to a third-party carrier. While brokers can help find competitive rates, they do not have direct control over transit schedules or crew training. Move Smoth prioritizes verifying licensed carriers to ensure clear lines of liability.</p>
             </div>
         </div>
     </div>
@@ -324,7 +324,7 @@
             <div class="col-lg-6 order-lg-2">
                 <span class="long-badge mb-3"><i class="fas fa-globe me-1"></i> Coast-to-Coast Logistics</span>
                 <h2 class="fw-800 text-primary mb-4">Cross Country Relocation Experts</h2>
-                <p class="text-body mb-3">Moving thousands of miles across the country requires heavy-duty logistics and robust transport systems. Coast-to-coast moves are major undertakings that require crossing multiple state lines, driving through varying weather conditions, and navigating commercial weigh stations. Move Smooth connects you with long-haul professionals who maintain fleets of modern semi-trucks equipped with GPS tracking systems.</p>
+                <p class="text-body mb-3">Moving thousands of miles across the country requires heavy-duty logistics and robust transport systems. Coast-to-coast moves are major undertakings that require crossing multiple state lines, driving through varying weather conditions, and navigating commercial weigh stations. Move Smoth connects you with long-haul professionals who maintain fleets of modern semi-trucks equipped with GPS tracking systems.</p>
                 
                 <ul class="list-unstyled mb-4">
                     <li class="d-flex align-items-start gap-3 mb-3">
@@ -515,7 +515,7 @@
 
                 <div class="cta-box-inline">
                     <h5 class="fw-bold"><i class="fas fa-shield text-accent me-2"></i> Want to Know More About Us?</h5>
-                    <p class="mb-0 small text-muted">Read about our history, strict vetting protocols, and national mission. <a href="{{ route('front.about') }}" class="fw-bold text-primary text-decoration-none">About Move Smooth <i class="fas fa-chevron-right ms-1"></i></a></p>
+                    <p class="mb-0 small text-muted">Read about our history, strict vetting protocols, and national mission. <a href="{{ route('front.about') }}" class="fw-bold text-primary text-decoration-none">About Move Smoth <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
             
@@ -547,7 +547,7 @@
                         </h3>
                         <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                Long-distance moves are typically priced based on the weight (or volume) of your shipment and the exact mileage. An average 2-bedroom interstate move ranges from $3,000 to $6,500. Factors like custom crating, Storage-in-Transit, and specialty items affect the final rate. Request a free quote from Move Smooth for a binding estimate.
+                                Long-distance moves are typically priced based on the weight (or volume) of your shipment and the exact mileage. An average 2-bedroom interstate move ranges from $3,000 to $6,500. Factors like custom crating, Storage-in-Transit, and specialty items affect the final rate. Request a free quote from Move Smoth for a binding estimate.
                             </div>
                         </div>
                     </div>
@@ -571,7 +571,7 @@
                         </h3>
                         <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                A binding estimate guarantees the total cost of your move based on the items listed in your inventory. A non-binding estimate is an approximation that may change based on actual weight. Move Smooth recommends binding or not-to-exceed estimates for peace of mind.
+                                A binding estimate guarantees the total cost of your move based on the items listed in your inventory. A non-binding estimate is an approximation that may change based on actual weight. Move Smoth recommends binding or not-to-exceed estimates for peace of mind.
                             </div>
                         </div>
                     </div>
@@ -583,7 +583,7 @@
                         </h3>
                         <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body text-body bg-white text-muted">
-                                Yes! Move Smooth provides real-time GPS tracking for all long-distance moves. You can monitor your shipment's location through our online portal and receive automatic notifications at key milestones including pickup, in-transit, and delivery.
+                                Yes! Move Smoth provides real-time GPS tracking for all long-distance moves. You can monitor your shipment's location through our online portal and receive automatic notifications at key milestones including pickup, in-transit, and delivery.
                             </div>
                         </div>
                     </div>

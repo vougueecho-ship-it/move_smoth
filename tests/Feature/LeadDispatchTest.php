@@ -55,7 +55,7 @@ class LeadDispatchTest extends TestCase
         // Create an Admin user
         $this->admin = User::create([
             'name' => 'Admin User',
-            'email' => 'contact@movesmooth.com',
+            'email' => 'contact@MoveSmoth.com',
             'password' => bcrypt('password123'),
             'is_admin' => true,
         ]);

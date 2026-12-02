@@ -1,134 +1,156 @@
 @extends('layouts.master')
 
-@section('title', ($stateModel->meta_title ?? 'Trusted Moving Company in ' . $stateName . ' | Move Smooth'))
-@section('meta_description', ($stateModel->meta_description ?? 'Compare and book the top-rated moving companies in ' . $stateName . '. Read verified reviews and get free quotes from licensed movers in ' . $stateName . ' today.'))
+@php
+    $stateSlug = $stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name);
+    $realMoverCount = $companies->total();
+    $ratedInState = $companies->getCollection()->filter(fn($c) => ($c->reviews_count ?? 0) > 0 && ($c->reviews_avg_rating ?? 0) > 0);
+    $realAvgRating = $ratedInState->count() > 0 ? number_format((float) $ratedInState->avg('reviews_avg_rating'), 1) : null;
+    $stateMetaTitle = $stateModel->meta_title ?: ($stateName . ' Movers 2026 — Top Companies | Move Smoth');
+    $stateMetaDesc = $stateModel->meta_description ?: ('Compare licensed moving companies in ' . $stateName . '. Read verified reviews, check USDOT credentials, and request free moving quotes on Move Smoth.');
+@endphp
+
+@section('title', \Illuminate\Support\Str::limit($stateMetaTitle, 60, ''))
+@section('meta_description', \Illuminate\Support\Str::limit($stateMetaDesc, 155, ''))
+@section('og_title', \Illuminate\Support\Str::limit('Best Movers in ' . $stateName . ' | Move Smoth', 60, ''))
+@section('og_description', \Illuminate\Support\Str::limit($stateMetaDesc, 145, ''))
+@section('og_image', asset('images/ms-hero-movers.jpg'))
+@if($realMoverCount === 0)
+@section('meta_robots', 'noindex, follow')
+@endif
 
 @section('schema_breadcrumb')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "{{ url('/') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 2,
-            "name": "Movers",
-            "item": "{{ route('front.movers.directory') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 3,
-            "name": "{{ $stateName }} Movers",
-            "item": "{{ url()->current() }}"
-        }
-    ]
-}
-</script>
+@php
+    $stateBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            [
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => 'Home',
+                'item' => url('/'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => 'Movers',
+                'item' => route('front.movers.directory'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 3,
+                'name' => $stateName . ' Movers',
+                'item' => url()->current(),
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($stateBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "ItemPage",
-    "mainEntity": {
-        "@@type": "MovingCompany",
-        "name": "Move Smooth {{ $stateName }}",
-        "description": "Compare and book the top-rated moving companies in {{ $stateName }}.",
-        "url": "{{ url()->current() }}",
-        "address": {
-            "@@type": "PostalAddress",
-            "addressRegion": "{{ $stateModel->code }}",
-            "addressCountry": "US"
-        },
-        "areaServed": {
-            "@@type": "AdministrativeArea",
-            "name": "{{ $stateName }}"
+@php
+    $cleanText = fn(?string $t) => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $t), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+
+    $stateItemListElements = [];
+    foreach ($companies as $index => $company) {
+        $item = [
+            '@type' => 'MovingCompany',
+            'name' => $company->name,
+            'url' => route('front.company.profile', $company->slug),
+        ];
+        if (!empty($company->city) || !empty($stateModel->code)) {
+            $item['address'] = array_filter([
+                '@type' => 'PostalAddress',
+                'addressLocality' => $company->city ?: null,
+                'addressRegion' => $stateModel->code,
+                'addressCountry' => 'US',
+            ]);
         }
+        if (($company->reviews_count ?? 0) > 0 && ($company->reviews_avg_rating ?? 0) > 0) {
+            $item['aggregateRating'] = [
+                '@type' => 'AggregateRating',
+                'ratingValue' => number_format((float) $company->reviews_avg_rating, 1),
+                'reviewCount' => (string) $company->reviews_count,
+                'bestRating' => '5',
+                'worstRating' => '1',
+            ];
+        }
+        $stateItemListElements[] = [
+            '@type' => 'ListItem',
+            'position' => $index + 1,
+            'item' => $item,
+        ];
     }
-}
-</script>
-@if($companies->count() > 0)
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "ItemList",
-    "name": "Top Movers in {{ $stateName }}",
-    "numberOfItems": {{ $companies->count() }},
-    "itemListElement": [
-        @foreach($companies as $index => $company)
-        {
-            "@@type": "ListItem",
-            "position": {{ $index + 1 }},
-            "item": {
-                "@@type": "MovingCompany",
-                "name": "{{ $company->name }}",
-                "url": "{{ route('front.company.profile', $company->slug) }}"
-                @if($company->reviews_count > 0)
-                ,"aggregateRating": {
-                    "@@type": "AggregateRating",
-                    "ratingValue": "{{ number_format($company->reviews_avg_rating, 1) }}",
-                    "reviewCount": "{{ $company->reviews_count }}"
-                }
-                @endif
-            }
-        }{{ !$loop->last ? ',' : '' }}
-        @endforeach
-    ]
-}
-</script>
-@endif
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "FAQPage",
-    "mainEntity": [
-        @if(\Illuminate\Support\Facades\Schema::hasTable('state_faqs') && $stateModel->faqs->count() > 0)
-            @foreach($stateModel->faqs as $index => $faq)
-            {
-                "@@type": "Question",
-                "name": "{{ str_replace('"', '\"', $faq->question) }}",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "{{ str_replace('"', '\"', strip_tags($faq->answer)) }}"
-                }
-            }{{ !$loop->last ? ',' : '' }}
-            @endforeach
-        @else
-            {
-                "@@type": "Question",
-                "name": "How much does a moving company cost in {{ $stateName }}?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Local moves in {{ $stateName }} typically cost between $400 and $1,500 depending on home size. Long-distance moves range from $2,500 to $6,000+ based on weight and mileage."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Are moving companies in {{ $stateName }} licensed?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Yes. All movers listed on Move Smooth hold active operating authorities registered with USDOT and FMCSA."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "How do I get a moving estimate in {{ $stateName }}?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Use our free Moving Cost Calculator at the top of this page. Enter origin and destination, select move size, and get an instant estimate."
-                }
-            }
-        @endif
-    ]
-}
-</script>
+
+    $stateCollectionSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        '@id' => url()->current() . '#collectionpage',
+        'url' => url()->current(),
+        'name' => 'Moving Companies in ' . $stateName,
+        'description' => $stateMetaDesc,
+        'isPartOf' => ['@id' => 'https://movesmoth.com/#website'],
+        'about' => [
+            '@type' => 'AdministrativeArea',
+            'name' => $stateName,
+        ],
+    ];
+    if (!empty($stateItemListElements)) {
+        $stateCollectionSchema['mainEntity'] = [
+            '@type' => 'ItemList',
+            'name' => 'Top Movers in ' . $stateName,
+            'numberOfItems' => count($stateItemListElements),
+            'itemListElement' => $stateItemListElements,
+        ];
+    }
+
+    if (\Illuminate\Support\Facades\Schema::hasTable('state_faqs') && $stateModel->faqs->count() > 0) {
+        $stateFaqItems = $stateModel->faqs->map(fn($faq) => [
+            '@type' => 'Question',
+            'name' => $cleanText($faq->question),
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $cleanText($faq->answer),
+            ],
+        ])->values()->all();
+    } else {
+        $stateFaqItems = [
+            [
+                '@type' => 'Question',
+                'name' => 'How much does a moving company cost in ' . $stateName . '?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Local moves in ' . $stateName . ' typically cost between $400 and $1,500 depending on home size. Long-distance moves range from $2,500 to $6,000+ based on weight and mileage.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Are moving companies in ' . $stateName . ' licensed?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes. All interstate movers listed on Move Smoth hold active operating authorities registered with USDOT and FMCSA.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'How do I get a moving estimate in ' . $stateName . '?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Use our free Moving Cost Calculator at the top of this page. Enter origin and destination, select move size, and get an instant estimate.',
+                ],
+            ],
+        ];
+    }
+
+    $stateFaqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $stateFaqItems,
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($stateCollectionSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($stateFaqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_styles')
@@ -138,7 +160,6 @@
 @section('content')
 @php
     $stateCodeLower = strtolower($stateModel->code);
-    $moverCountDisplay = $companies->total() > 0 ? $companies->total() : 20;
 @endphp
 
 <div class="ms-sm">
@@ -173,16 +194,16 @@
                     {{-- Unified Frosted Stats Strip --}}
                     <div class="sm-hero-statbar">
                         <div>
-                            <strong>{{ $moverCountDisplay }}+</strong>
-                            <span>Licensed Movers</span>
+                            <strong>{{ $realMoverCount > 0 ? $realMoverCount : 'Statewide' }}</strong>
+                            <span>{{ $realMoverCount > 0 ? 'Listed Movers' : 'Quote Coverage' }}</span>
                         </div>
                         <div>
-                            <strong>4.8 / 5</strong>
-                            <span>Avg. Rating</span>
+                            <strong>{{ $realAvgRating ? ($realAvgRating . ' / 5') : 'Free' }}</strong>
+                            <span>{{ $realAvgRating ? 'Avg. Rating' : 'Instant Estimates' }}</span>
                         </div>
                         <div>
-                            <strong>100%</strong>
-                            <span>FMCSA Verified</span>
+                            <strong>FMCSA</strong>
+                            <span>USDOT Screened</span>
                         </div>
                     </div>
 
@@ -397,7 +418,7 @@
                                         <tr><td>Storage</td><td id="sc-sum-stor">—</td></tr>
                                     </table>
                                 </div>
-                                <p class="sm-result-note">A Move Smooth coordinator will contact you within 24 hours with binding quotes from top-rated {{ $stateName }} movers.</p>
+                                <p class="sm-result-note">A Move Smoth coordinator will contact you within 24 hours with binding quotes from top-rated {{ $stateName }} movers.</p>
                                 <button type="button" class="calc-btn-next" onclick="scReset()"><i class="fas fa-redo" aria-hidden="true"></i> Calculate Another Move</button>
                             </div>
                         </form>
@@ -746,7 +767,7 @@
                             <div class="sm-dos-pane is-active" id="{{ $cardKey }}-overview">
                                 <div class="sm-dos-ov-grid">
                                     <div>
-                                        <h4>Why Move Smooth Picked {{ $company->name }}</h4>
+                                        <h4>Why Move Smoth Picked {{ $company->name }}</h4>
                                         <p>
                                             {{ strip_tags($company->description ?? "{$company->name} operates out of {$locFull} with an active FMCSA record ({$dotVal}) and a {$ratingVal}/5 customer rating across {$reviewsCount} verified reviews. Their trained moving crews handle local and long-distance relocations with transparent written estimates and cargo protection.") }}
                                         </p>
@@ -925,7 +946,7 @@
             <header class="sm-head">
                 <p class="sm-kicker">Statewide Services</p>
                 <h2>Complete Moving Solutions in {{ $stateName }}</h2>
-                <p>Whether you’re relocating across town or crossing state lines, Move Smooth connects you with vetted professionals serving every county in {{ $stateName }}.</p>
+                <p>Whether you’re relocating across town or crossing state lines, Move Smoth connects you with vetted professionals serving every county in {{ $stateName }}.</p>
             </header>
 
             <div class="sm-srv-4">
@@ -1013,7 +1034,7 @@
                                 <span class="sm-cc-rent">${{ number_format($min_rent) }}–${{ number_format($max_rent) }}/mo</span>
                             </div>
                             <p>{{ $vibe }}</p>
-                            <a href="{{ route('front.city.movers', ['state' => strtolower($stateModel->code), 'city' => $city->content->slug]) }}">
+                            <a href="{{ route('front.city.movers', ['state' => $stateSlug, 'city' => $city->content->slug]) }}">
                                 Find Movers in {{ $city->name }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                         </article>
@@ -1059,7 +1080,7 @@
                             <span class="sm-faq-q">Are moving companies in {{ $stateName }} licensed and insured?</span>
                             <span class="sm-faq-plus" aria-hidden="true"></span>
                         </summary>
-                        <div class="sm-faq-a">Yes. Every interstate mover listed on Move Smooth holds an active USDOT number registered with the FMCSA. We check operating authority, insurance status, and review history before listing carriers.</div>
+                        <div class="sm-faq-a">Yes. Every interstate mover listed on Move Smoth holds an active USDOT number registered with the FMCSA. We check operating authority, insurance status, and review history before listing carriers.</div>
                     </details>
                     <details class="sm-faq-item">
                         <summary>

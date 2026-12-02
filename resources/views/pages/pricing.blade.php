@@ -1,6 +1,8 @@
 @extends('layouts.master')
 
-@section('title', 'Simple & Transparent Pricing | MoveSmooth')
+@section('title', 'Simple & Transparent Pricing | Move Smoth')
+@section('meta_description', 'Join the Move Smoth network of verified moving companies. Transparent listing plans and qualified moving leads for local and interstate carriers.')
+@section('og_image', asset('images/ms-hero-movers.jpg'))
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -29,25 +31,11 @@
 <script type="application/ld+json">
 {
     "@@context": "https://schema.org",
-    "@@type": "WebPage",
-    "@@id": "{{ url()->current() }}#webpage",
-    "url": "{{ url()->current() }}",
-    "name": "Simple & Transparent Pricing | MoveSmooth",
-    "description": "Join the fastest growing network of verified moving companies. Simple plans and transparent pricing for local and long distance moving operators.",
-    "isPartOf": {
-        "@@type": "WebSite",
-        "@@id": "{{ url('/') }}#website"
-    }
-}
-</script>
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
     "@@type": "FAQPage",
     "mainEntity": [
         {
             "@@type": "Question",
-            "name": "How do leads work on MoveSmooth?",
+            "name": "How do leads work on Move Smoth?",
             "acceptedAnswer": {
                 "@@type": "Answer",
                 "text": "Customers can request quotes directly from your profile. Professional and Enterprise plans get these leads instantly via email and their dashboard."
@@ -133,7 +121,7 @@
                     <div class="accordion-item bg-transparent">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed bg-transparent fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                How do leads work on MoveSmooth?
+                                How do leads work on MoveSmoth?
                             </button>
                         </h2>
                         <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#pricingFaq">

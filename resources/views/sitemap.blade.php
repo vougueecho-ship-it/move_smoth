@@ -128,7 +128,7 @@
     @foreach($cities as $city)
     @if($city->state && $city->content)
     <url>
-        <loc>{{ route('front.city.movers', [strtolower($city->state->code), $city->content->slug]) }}</loc>
+        <loc>{{ route('front.city.movers', [strtolower($city->state->slug ?: \Illuminate\Support\Str::slug($city->state->name)), strtolower($city->content->slug)]) }}</loc>
         <lastmod>{{ $city->updated_at ? $city->updated_at->toAtomString() : now()->toAtomString() }}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>

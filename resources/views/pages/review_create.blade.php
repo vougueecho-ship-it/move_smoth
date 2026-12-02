@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Write a Moving Review | Find Movers by Location | Move Smooth')
+@section('title', 'Write a Moving Review | Find Movers by Location | Move Smoth')
 @section('meta_description', 'Explore verified moving companies on our interactive U.S. map, filter by city or state, and share an honest review of your move.')
 
 @section('custom_styles')

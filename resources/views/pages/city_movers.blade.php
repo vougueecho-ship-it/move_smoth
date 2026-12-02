@@ -1,141 +1,162 @@
 @extends('layouts.master')
 
-@section('title', $cityModel->content->meta_title ?? 'Movers in ' . $cityName . ' | Move Smooth Moving Company')
-@section('meta_description', $cityModel->content->meta_description ?? 'Looking for reliable movers in ' . $cityName . '? Move Smooth provides affordable local and long-distance moving services.')
+@php
+    $stateSlug = $stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name);
+    $realMoverCount = $companies->total();
+    $ratedInCity = $companies->getCollection()->filter(fn($c) => ($c->reviews_count ?? 0) > 0 && ($c->reviews_avg_rating ?? 0) > 0);
+    $realAvgRating = $ratedInCity->count() > 0 ? number_format((float) $ratedInCity->avg('reviews_avg_rating'), 1) : null;
+    $cityMetaTitle = $cityModel->content->meta_title ?: ('Best Movers in ' . $cityName . ', ' . strtoupper($stateModel->code) . ' | Move Smoth');
+    $cityMetaDesc = $cityModel->content->meta_description ?: ('Compare licensed local and interstate movers in ' . $cityName . ', ' . strtoupper($stateModel->code) . '. Check USDOT records and get free quotes on Move Smoth.');
+@endphp
+
+@section('title', \Illuminate\Support\Str::limit($cityMetaTitle, 60, ''))
+@section('meta_description', \Illuminate\Support\Str::limit($cityMetaDesc, 155, ''))
+@section('og_title', \Illuminate\Support\Str::limit('Movers in ' . $cityName . ', ' . strtoupper($stateModel->code) . ' | Move Smoth', 60, ''))
+@section('og_description', \Illuminate\Support\Str::limit($cityMetaDesc, 145, ''))
+@section('og_image', asset('images/ms-hero-movers.jpg'))
+@if($realMoverCount === 0)
+@section('meta_robots', 'noindex, follow')
+@endif
 
 @section('schema_breadcrumb')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "{{ url('/') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 2,
-            "name": "Movers",
-            "item": "{{ route('front.movers.directory') }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 3,
-            "name": "{{ $stateName }} Movers",
-            "item": "{{ route('front.state.movers', $stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name)) }}"
-        },
-        {
-            "@@type": "ListItem",
-            "position": 4,
-            "name": "Movers in {{ $cityName }}",
-            "item": "{{ url()->current() }}"
-        }
-    ]
-}
-</script>
+@php
+    $cityBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            [
+                '@type' => 'ListItem',
+                'position' => 1,
+                'name' => 'Home',
+                'item' => url('/'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 2,
+                'name' => 'Movers',
+                'item' => route('front.movers.directory'),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 3,
+                'name' => $stateName . ' Movers',
+                'item' => route('front.state.movers', $stateSlug),
+            ],
+            [
+                '@type' => 'ListItem',
+                'position' => 4,
+                'name' => 'Movers in ' . $cityName,
+                'item' => url()->current(),
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($cityBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('schema')
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "ItemPage",
-    "mainEntity": {
-        "@@type": "MovingCompany",
-        "name": "Move Smooth {{ $cityName }}",
-        "description": "{{ $cityModel->content->meta_description ?? 'Professional movers in ' . $cityName }}",
-        "url": "{{ url()->current() }}",
-        "address": {
-            "@@type": "PostalAddress",
-            "addressLocality": "{{ $cityName }}",
-            "addressRegion": "{{ $stateModel->code }}",
-            "addressCountry": "US"
-        },
-        "areaServed": {
-            "@@type": "AdministrativeArea",
-            "name": "{{ $cityName }}, {{ $stateModel->code }}"
+@php
+    $cleanText = fn(?string $t) => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $t), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+
+    $cityItemListElements = [];
+    foreach ($companies as $index => $company) {
+        $item = [
+            '@type' => 'MovingCompany',
+            'name' => $company->name,
+            'url' => route('front.company.profile', $company->slug),
+        ];
+        if (!empty($company->city) || !empty($stateModel->code)) {
+            $item['address'] = array_filter([
+                '@type' => 'PostalAddress',
+                'addressLocality' => $company->city ?: $cityName,
+                'addressRegion' => $stateModel->code,
+                'addressCountry' => 'US',
+            ]);
         }
+        if (($company->reviews_count ?? 0) > 0 && ($company->reviews_avg_rating ?? 0) > 0) {
+            $item['aggregateRating'] = [
+                '@type' => 'AggregateRating',
+                'ratingValue' => number_format((float) $company->reviews_avg_rating, 1),
+                'reviewCount' => (string) $company->reviews_count,
+                'bestRating' => '5',
+                'worstRating' => '1',
+            ];
+        }
+        $cityItemListElements[] = [
+            '@type' => 'ListItem',
+            'position' => $index + 1,
+            'item' => $item,
+        ];
     }
-}
-</script>
-@if($companies->count() > 0)
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "ItemList",
-    "name": "Top Movers in {{ $cityName }}",
-    "numberOfItems": {{ $companies->count() }},
-    "itemListElement": [
-        @foreach($companies as $index => $company)
-        {
-            "@@type": "ListItem",
-            "position": {{ $index + 1 }},
-            "item": {
-                "@@type": "MovingCompany",
-                "name": "{{ $company->name }}",
-                "url": "{{ route('front.company.profile', $company->slug) }}"
-                @if($company->reviews_count > 0)
-                ,"aggregateRating": {
-                    "@@type": "AggregateRating",
-                    "ratingValue": "{{ number_format($company->reviews_avg_rating, 1) }}",
-                    "reviewCount": "{{ $company->reviews_count }}"
-                }
-                @endif
-            }
-        }{{ !$loop->last ? ',' : '' }}
-        @endforeach
-    ]
-}
-</script>
-@endif
-<script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@type": "FAQPage",
-    "mainEntity": [
-        @if(\Illuminate\Support\Facades\Schema::hasTable('city_faqs') && $cityModel->faqs->count() > 0)
-            @foreach($cityModel->faqs as $index => $faq)
-            {
-                "@@type": "Question",
-                "name": "{{ str_replace('"', '\"', $faq->question) }}",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "{{ str_replace('"', '\"', strip_tags($faq->answer)) }}"
-                }
-            }{{ !$loop->last ? ',' : '' }}
-            @endforeach
-        @else
-            {
-                "@@type": "Question",
-                "name": "How much do movers cost in {{ $cityName }}?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Local moves in {{ $cityName }} typically cost between $400 and $1,500 depending on home size. Long-distance relocations range from $2,500 to $6,000+ based on shipment weight and mileage."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "Are movers in {{ $cityName }} licensed?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Yes. All movers listed on Move Smooth hold active USDOT numbers and FMCSA registrations with verified insurance."
-                }
-            },
-            {
-                "@@type": "Question",
-                "name": "How do I get a moving quote in {{ $cityName }}?",
-                "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "Use the free Moving Cost Calculator on this page to get an instant estimate based on your move details."
-                }
-            }
-        @endif
-    ]
-}
-</script>
+
+    $cityCollectionSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        '@id' => url()->current() . '#collectionpage',
+        'url' => url()->current(),
+        'name' => 'Moving Companies in ' . $cityName . ', ' . strtoupper($stateModel->code),
+        'description' => $cityMetaDesc,
+        'isPartOf' => ['@id' => 'https://movesmoth.com/#website'],
+        'about' => [
+            '@type' => 'AdministrativeArea',
+            'name' => $cityName . ', ' . $stateModel->code,
+        ],
+    ];
+    if (!empty($cityItemListElements)) {
+        $cityCollectionSchema['mainEntity'] = [
+            '@type' => 'ItemList',
+            'name' => 'Top Movers in ' . $cityName,
+            'numberOfItems' => count($cityItemListElements),
+            'itemListElement' => $cityItemListElements,
+        ];
+    }
+
+    if (\Illuminate\Support\Facades\Schema::hasTable('city_faqs') && $cityModel->faqs->count() > 0) {
+        $cityFaqItems = $cityModel->faqs->map(fn($faq) => [
+            '@type' => 'Question',
+            'name' => $cleanText($faq->question),
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $cleanText($faq->answer),
+            ],
+        ])->values()->all();
+    } else {
+        $cityFaqItems = [
+            [
+                '@type' => 'Question',
+                'name' => 'How much do movers cost in ' . $cityName . '?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Local moves in ' . $cityName . ' typically cost between $400 and $1,500 depending on home size. Long-distance relocations range from $2,500 to $6,000+ based on shipment weight and mileage.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Are movers in ' . $cityName . ' licensed?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes. All interstate movers listed on Move Smoth hold active USDOT numbers and FMCSA registrations with verified insurance.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'How do I get a moving quote in ' . $cityName . '?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Use the free Moving Cost Calculator on this page to get an instant estimate based on your move details.',
+                ],
+            ],
+        ];
+    }
+
+    $cityFaqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $cityFaqItems,
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($cityCollectionSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($cityFaqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
 
 @section('custom_styles')
@@ -144,8 +165,6 @@
 
 @section('content')
 @php
-    $stateSlug = $stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name);
-    $moverCountDisplay = $companies->total() > 0 ? $companies->total() : 15;
     $cityHeading = !empty($cityModel->content->heading)
         ? $cityModel->content->heading
         : 'Best Movers in ' . $cityName . ', ' . strtoupper($stateModel->code);
@@ -197,8 +216,14 @@
                     </form>
 
                     <div class="cty-hero-trust">
-                        <span><i class="fas fa-circle-check" aria-hidden="true"></i> {{ $moverCountDisplay }}+ Active Movers</span>
-                        <span><i class="fas fa-star" aria-hidden="true"></i> 4.8 / 5 Local Rating</span>
+                        @if($realMoverCount > 0)
+                            <span><i class="fas fa-circle-check" aria-hidden="true"></i> {{ $realMoverCount }} Verified {{ $realMoverCount === 1 ? 'Mover' : 'Movers' }}</span>
+                            @if($realAvgRating)
+                                <span><i class="fas fa-star" aria-hidden="true"></i> {{ $realAvgRating }} / 5 Verified Rating</span>
+                            @endif
+                        @else
+                            <span><i class="fas fa-shield-halved" aria-hidden="true"></i> FMCSA Screened Network</span>
+                        @endif
                         <span><i class="fas fa-lock" aria-hidden="true"></i> 100% Free Quotes</span>
                     </div>
                 </div>
@@ -218,8 +243,8 @@
                                     <strong>$110–$180/hr</strong>
                                 </div>
                                 <div>
-                                    <small>Verified Movers</small>
-                                    <strong>{{ $moverCountDisplay }}+ Carriers</strong>
+                                    <small>{{ $realMoverCount > 0 ? 'Verified Movers' : 'Directory Status' }}</small>
+                                    <strong>{{ $realMoverCount > 0 ? ($realMoverCount . ' ' . ($realMoverCount === 1 ? 'Carrier' : 'Carriers')) : 'Free Quotes' }}</strong>
                                 </div>
                             </div>
                         </div>
@@ -483,7 +508,7 @@
                                         <span class="cty-faq-q">Are movers in {{ $cityName }} licensed and insured?</span>
                                         <span class="cty-faq-ico" aria-hidden="true"></span>
                                     </summary>
-                                    <div class="cty-faq-a">Yes. Every interstate mover listed on Move Smooth holds an active USDOT license registered with the FMCSA along with verified cargo insurance.</div>
+                                    <div class="cty-faq-a">Yes. Every interstate mover listed on Move Smoth holds an active USDOT license registered with the FMCSA along with verified cargo insurance.</div>
                                 </details>
                                 <details class="cty-faq">
                                     <summary>

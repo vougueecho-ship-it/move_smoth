@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Free Moving Cost Estimate | Move Smooth</title>
+    <title>Your Free Moving Cost Estimate | Move Smoth</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -147,7 +147,7 @@
     <div class="container">
         {{-- Header --}}
         <div class="header">
-            <h1>Move Smooth</h1>
+            <h1>Move Smoth</h1>
             <p>Your Hassle-Free Relocation Partner</p>
         </div>
 
@@ -195,16 +195,16 @@
                 <ul class="guide-list">
                     <li><strong>Verify DOT Licensing:</strong> Any mover crossing state lines MUST have an active USDOT and MC number registered with the Federal Motor Carrier Safety Administration (FMCSA).</li>
                     <li><strong>Request Binding Estimates:</strong> Ensure you get a binding or "binding-not-to-exceed" written agreement from the mover so your final price is legally protected.</li>
-                    <li><strong>Check Reviews:</strong> Review the company's verified review profiles on Move Smooth to examine real user feedback.</li>
+                    <li><strong>Check Reviews:</strong> Review the company's verified review profiles on Move Smoth to examine real user feedback.</li>
                 </ul>
             </div>
         </div>
 
         {{-- Footer --}}
         <div class="footer">
-            <p><strong>Move Smooth</strong></p>
+            <p><strong>Move Smoth</strong></p>
             <p>Connecting you with top-rated, fully licensed, and verified professional moving companies nationwide.</p>
-            <p style="margin-top: 15px; font-size: 11px; color: #94a3b8;">&copy; {{ date('Y') }} Move Smooth. All rights reserved.</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #94a3b8;">&copy; {{ date('Y') }} Move Smoth. All rights reserved.</p>
         </div>
     </div>
 </body>

@@ -1,7 +1,8 @@
 @extends('layouts.master')
 
-@section('title', 'Get a Quote from ' . $company->name . ' | Move Smooth')
-@section('meta_description', 'Request a direct moving cost quote from ' . $company->name . ' in ' . $company->city . ', ' . ($company->state->code ?? $company->state->name ?? '') . '. Vetted and verified professional movers.')
+@section('title', \Illuminate\Support\Str::limit('Get a Quote from ' . $company->name . ' | Move Smoth', 60, ''))
+@section('meta_description', \Illuminate\Support\Str::limit('Request a free moving quote from ' . $company->name . ' in ' . $company->city . ', ' . ($company->state->code ?? $company->state->name ?? '') . ' on Move Smoth.', 155, ''))
+@section('meta_robots', 'noindex, follow')
 
 @section('custom_styles')
     <link href="{{ asset('css/pages/contact_mover.css') }}?v=cm6" rel="stylesheet">
@@ -10,7 +11,7 @@
 @section('content')
 @php
     $avgRating = (float) ($company->reviews_avg_rating ?? $company->rating ?? 0);
-    $ratingStr = $avgRating > 0 ? number_format($avgRating, 1) : '4.8';
+    $ratingStr = $avgRating > 0 ? number_format($avgRating, 1) : 'New';
     $revCount = (int) ($company->reviews_count ?? 0);
     $loc = trim(($company->city ?? '') . ', ' . ($company->state->name ?? $company->state->code ?? 'US'), ' ,');
     $initials = strtoupper(substr($company->name, 0, 2));
@@ -75,7 +76,7 @@
                                     @endfor
                                 </div>
                                 <strong>{{ $ratingStr }}</strong>
-                                <span>({{ $revCount > 0 ? $revCount . ' ' . ($revCount === 1 ? 'review' : 'reviews') : 'Move Smooth rated' }})</span>
+                                <span>({{ $revCount > 0 ? $revCount . ' ' . ($revCount === 1 ? 'review' : 'reviews') : 'Move Smoth rated' }})</span>
                             </div>
 
                             <div class="cm-comp-facts">

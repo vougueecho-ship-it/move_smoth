@@ -14,7 +14,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Texas | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Texas. View real ratings and request free moving quotes from verified Texas movers.',
                 'content' => '<h3>Looking for the Best Movers in Texas?</h3>
-<p>Relocating within or out of the Lone Star State? Whether you are transitioning to a metropolitan corporate hub in Dallas, moving a residential family home in Houston, or settling down in a vibrant condo in Austin, <strong>Move Smooth</strong> is your premier gateway to connecting with licensed, insured <strong>moving companies in Texas</strong>.</p>
+<p>Relocating within or out of the Lone Star State? Whether you are transitioning to a metropolitan corporate hub in Dallas, moving a residential family home in Houston, or settling down in a vibrant condo in Austin, <strong>Move Smoth</strong> is your premier gateway to connecting with licensed, insured <strong>moving companies in Texas</strong>.</p>
 <h4>Statewide Coverage from El Paso to Houston</h4>
 <p>Texas is massive, and crossing its vast state highways demands experienced professionals who hold registered operating authorities. Our network connects you with verified <strong>movers in Texas</strong> who specialize in navigating long-distance state routes. We cover major metropolitan hubs and surrounding suburbs, including:
 <ul>
@@ -32,7 +32,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in California | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in California. View real ratings and request free moving quotes from verified California movers.',
                 'content' => '<h3>Looking for the Best Movers in California?</h3>
-<p>Planning a relocation across the Golden State? Whether you are coordinating an office transition in Silicon Valley, moving a family home in San Diego, or packing up an apartment in Los Angeles, <strong>Move Smooth</strong> connects you with fully certified <strong>moving companies in California</strong>.</p>
+<p>Planning a relocation across the Golden State? Whether you are coordinating an office transition in Silicon Valley, moving a family home in San Diego, or packing up an apartment in Los Angeles, <strong>Move Smoth</strong> connects you with fully certified <strong>moving companies in California</strong>.</p>
 <h4>Serving Southern, Central, and Northern California</h4>
 <p>From the narrow streets of San Francisco to the sprawling highway corridors of Southern California, navigating the state demands expert logistics. Our network of premium <strong>movers in California</strong> is equipped to handle:
 <ul>
@@ -50,7 +50,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Florida | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Florida. View real ratings and request free moving quotes from verified Florida movers.',
                 'content' => '<h3>Looking for the Best Movers in Florida?</h3>
-<p>Relocating to the Sunshine State? Whether you are downsizing to a retirement community in Tampa, moving a beachfront home in Miami, or shifting corporate assets in Orlando, <strong>Move Smooth</strong> matches you with fully licensed <strong>moving companies in Florida</strong>.</p>
+<p>Relocating to the Sunshine State? Whether you are downsizing to a retirement community in Tampa, moving a beachfront home in Miami, or shifting corporate assets in Orlando, <strong>Move Smoth</strong> matches you with fully licensed <strong>moving companies in Florida</strong>.</p>
 <h4>Statewide Relocations from Jacksonville to Key West</h4>
 <p>Spanning thousands of miles of coastal roads and busy metropolitan corridors, Florida moves demand experienced operators who understand hot weather packing standards. Our certified <strong>movers in Florida</strong> offer:
 <ul>
@@ -68,7 +68,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in New York | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in New York. View real ratings and request free moving quotes from verified New York movers.',
                 'content' => '<h3>Looking for the Best Movers in New York?</h3>
-<p>Moving within the Empire State? From high-rise apartment staircases in Manhattan to single-family houses in upstate New York, <strong>Move Smooth</strong> connects you with fully certified, experienced <strong>moving companies in New York</strong>.</p>
+<p>Moving within the Empire State? From high-rise apartment staircases in Manhattan to single-family houses in upstate New York, <strong>Move Smoth</strong> connects you with fully certified, experienced <strong>moving companies in New York</strong>.</p>
 <h4>Navigating NYC, Long Island, and Upstate Regions</h4>
 <p>New York present unique architectural obstacles including walkups, tight elevators, and strict parking guidelines. Our vetted <strong>movers in New York</strong> excel in:
 <ul>
@@ -86,7 +86,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Illinois | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Illinois. View real ratings and request free moving quotes from verified Illinois movers.',
                 'content' => '<h3>Looking for the Best Movers in Illinois?</h3>
-<p>Relocating within the Land of Lincoln? Whether moving an apartment in downtown Chicago or a corporate warehouse in Springfield, <strong>Move Smooth</strong> matches you with certified <strong>moving companies in Illinois</strong>.</p>
+<p>Relocating within the Land of Lincoln? Whether moving an apartment in downtown Chicago or a corporate warehouse in Springfield, <strong>Move Smoth</strong> matches you with certified <strong>moving companies in Illinois</strong>.</p>
 <h4>Vetted Services from Chicago to Peoria</h4>
 <p>From high-rise loading dock protocols in the Windy City to rural farm estates, our network of experienced <strong>movers in Illinois</strong> covers:
 <ul>
@@ -103,7 +103,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Georgia | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Georgia. View real ratings and request free moving quotes from verified Georgia movers.',
                 'content' => '<h3>Looking for the Best Movers in Georgia?</h3>
-<p>Planning a relocation in the Peach State? From bustling corporate office hubs in Atlanta to quiet family suburbs in Savannah, <strong>Move Smooth</strong> connects you with licensed <strong>moving companies in Georgia</strong>.</p>
+<p>Planning a relocation in the Peach State? From bustling corporate office hubs in Atlanta to quiet family suburbs in Savannah, <strong>Move Smoth</strong> connects you with licensed <strong>moving companies in Georgia</strong>.</p>
 <h4>Atlanta, Savannah, and Augusta Services</h4>
 <p>Our network of professional <strong>movers in Georgia</strong> is fully equipped to handle:
 <ul>
@@ -120,7 +120,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in North Carolina | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in North Carolina. View real ratings and request free moving quotes from verified North Carolina movers.',
                 'content' => '<h3>Looking for the Best Movers in North Carolina?</h3>
-<p>Moving within or out of North Carolina? From the tech hub of the Research Triangle to coastal Wilmington, <strong>Move Smooth</strong> matches you with verified <strong>moving companies in North Carolina</strong>.</p>
+<p>Moving within or out of North Carolina? From the tech hub of the Research Triangle to coastal Wilmington, <strong>Move Smoth</strong> matches you with verified <strong>moving companies in North Carolina</strong>.</p>
 <h4>Charlotte, Raleigh-Durham, and Greensboro Coverage</h4>
 <p>Our experienced <strong>movers in North Carolina</strong> specialize in:
 <ul>
@@ -137,7 +137,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Ohio | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Ohio. View real ratings and request free moving quotes from verified Ohio movers.',
                 'content' => '<h3>Looking for the Best Movers in Ohio?</h3>
-<p>Moving across the Buckeye State? Whether transitioning an apartment in Columbus, a family home in Cleveland, or a commercial office in Cincinnati, <strong>Move Smooth</strong> connects you with certified <strong>moving companies in Ohio</strong>.</p>
+<p>Moving across the Buckeye State? Whether transitioning an apartment in Columbus, a family home in Cleveland, or a commercial office in Cincinnati, <strong>Move Smoth</strong> connects you with certified <strong>moving companies in Ohio</strong>.</p>
 <h4>Columbus, Cleveland, and Cincinnati Coverage</h4>
 <p>Our vetted network of premium <strong>movers in Ohio</strong> offers:
 <ul>
@@ -154,7 +154,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Colorado | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Colorado. View real ratings and request free moving quotes from verified Colorado movers.',
                 'content' => '<h3>Looking for the Best Movers in Colorado?</h3>
-<p>Relocating to or within the beautiful Centennial State? Whether you are moving a high-rise apartment in downtown Denver, relocating a corporate headquarters in Colorado Springs, or packing up a student condo in Boulder, <strong>Move Smooth</strong> connects you with fully certified <strong>moving companies in Colorado</strong>.</p>
+<p>Relocating to or within the beautiful Centennial State? Whether you are moving a high-rise apartment in downtown Denver, relocating a corporate headquarters in Colorado Springs, or packing up a student condo in Boulder, <strong>Move Smoth</strong> connects you with fully certified <strong>moving companies in Colorado</strong>.</p>
 <h4>Serving Denver, Colorado Springs, Boulder, and Beyond</h4>
 <p>From the high-altitude mountain passes of the Rockies to busy urban streets, moving in Colorado demands specialized logistics and extreme weather awareness. Our vetted network of <strong>movers in Colorado</strong> excels in:
 <ul>
@@ -171,7 +171,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Michigan | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Michigan. View real ratings and request free moving quotes from verified Michigan movers.',
                 'content' => '<h3>Looking for the Best Movers in Michigan?</h3>
-<p>Moving within the Great Lakes State? Whether relocating a loft in Detroit or a house in Grand Rapids, <strong>Move Smooth</strong> connects you with fully vetted <strong>moving companies in Michigan</strong>.</p>
+<p>Moving within the Great Lakes State? Whether relocating a loft in Detroit or a house in Grand Rapids, <strong>Move Smoth</strong> connects you with fully vetted <strong>moving companies in Michigan</strong>.</p>
 <h4>Detroit, Grand Rapids, and Ann Arbor Services</h4>
 <p>Our network of professional <strong>movers in Michigan</strong> covers:
 <ul>
@@ -188,7 +188,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Washington | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Washington. View real ratings and request free moving quotes from verified Washington movers.',
                 'content' => '<h3>Looking for the Best Movers in Washington State?</h3>
-<p>Moving in the Pacific Northwest? From metropolitan high-rises in Seattle to quiet suburbs in Spokane, <strong>Move Smooth</strong> matches you with fully licensed <strong>moving companies in Washington</strong>.</p>
+<p>Moving in the Pacific Northwest? From metropolitan high-rises in Seattle to quiet suburbs in Spokane, <strong>Move Smoth</strong> matches you with fully licensed <strong>moving companies in Washington</strong>.</p>
 <h4>Seattle, Tacoma, and Spokane Coverage</h4>
 <p>Our premium network of <strong>movers in Washington</strong> handles:
 <ul>
@@ -205,7 +205,7 @@ class StateContentSeeder extends Seeder
                 'meta_title' => 'Top 10 Moving Companies in Arizona | Reviews & Quotes',
                 'meta_description' => 'Compare licensed moving companies in Arizona. View real ratings and request free moving quotes from verified Arizona movers.',
                 'content' => '<h3>Looking for the Best Movers in Arizona?</h3>
-<p>Moving in the Grand Canyon State? From hot desert valleys in Phoenix to high altitudes in Flagstaff, <strong>Move Smooth</strong> matches you with fully licensed <strong>moving companies in Arizona</strong>.</p>
+<p>Moving in the Grand Canyon State? From hot desert valleys in Phoenix to high altitudes in Flagstaff, <strong>Move Smoth</strong> matches you with fully licensed <strong>moving companies in Arizona</strong>.</p>
 <h4>Phoenix, Tucson, and Mesa Services</h4>
 <p>Our vetted network of professional <strong>movers in Arizona</strong> specializes in:
 <ul>

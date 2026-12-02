@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Cookie Policy | MoveSmooth')
+@section('title', 'Cookie Policy | MoveSmoth')
 
 @section('custom_styles')
 <style>
@@ -126,13 +126,13 @@
                     <p class="text-muted mb-4">Effective Date: June 04, 2026 | Last Updated: June 04, 2026</p>
                     <hr class="mb-5">
 
-                    <p class="lead text-dark">This Cookie Policy (referred to herein as the "Cookie Policy" or "Policy") explains in detail how MoveSmooth (referred to as "MoveSmooth," "we," "our," or "us") utilizes cookies, web beacons, tracking pixels, clear GIFs, local storage, and similar technologies (collectively, "Tracking Technologies") on our website, movesmooth.com, and all associated digital subdomains, forms, tools, and calculators.</p>
+                    <p class="lead text-dark">This Cookie Policy (referred to herein as the "Cookie Policy" or "Policy") explains in detail how MoveSmoth (referred to as "MoveSmoth," "we," "our," or "us") utilizes cookies, web beacons, tracking pixels, clear GIFs, local storage, and similar technologies (collectively, "Tracking Technologies") on our website, MoveSmoth.com, and all associated digital subdomains, forms, tools, and calculators.</p>
 
-                    <p>By entering, browsing, or utilizing the MoveSmooth digital platform, you acknowledge and agree that we may collect and store telemetry, preferences, and activity records using these tracking tools. We are committed to transparency in all of our data handling practices, and this document serves to outline what these files do, how they benefit your user experience, and the precise tools you can use to limit or refuse their deployment.</p>
+                    <p>By entering, browsing, or utilizing the MoveSmoth digital platform, you acknowledge and agree that we may collect and store telemetry, preferences, and activity records using these tracking tools. We are committed to transparency in all of our data handling practices, and this document serves to outline what these files do, how they benefit your user experience, and the precise tools you can use to limit or refuse their deployment.</p>
 
                     <!-- Section 1 -->
                     <h2 id="section-1">1. Introduction & Cookie Scope</h2>
-                    <p>When you prepare for a move, coordinating timelines and sorting inventories requires a highly interactive user experience. To facilitate comparison tools, retain selected moving companies in comparison slots, and generate cost estimates, MoveSmooth relies on temporary and persistent data storage configurations. This Cookie Policy applies to any digital interface where MoveSmooth tools are deployed.</p>
+                    <p>When you prepare for a move, coordinating timelines and sorting inventories requires a highly interactive user experience. To facilitate comparison tools, retain selected moving companies in comparison slots, and generate cost estimates, MoveSmoth relies on temporary and persistent data storage configurations. This Cookie Policy applies to any digital interface where MoveSmoth tools are deployed.</p>
                     <p>Please note that this Policy does not govern the cookie operations of independent moving companies listed on our directory. Once you navigate to a third-party Mover's external web portal via our "Visit Site" link, their respective cookie controls apply. We strongly recommend reading the cookie terms of any external website you visit.</p>
 
                     <!-- Section 2 -->
@@ -142,13 +142,13 @@
                     <ul>
                         <li><strong>Session Cookies:</strong> Temporary files that exist only for the duration of your browser session. They are automatically deleted from your device when you close your web browser. They are used to facilitate page navigation and forms.</li>
                         <li><strong>Persistent Cookies:</strong> Longer-term files that remain on your hard drive after you close your browser. They expire on a set date or after a specific period (ranging from days to years) and are used to remember your search preferences, locations, or account logins on future visits.</li>
-                        <li><strong>First-Party Cookies:</strong> Set directly by MoveSmooth (the domain owner). These are crucial for the basic operation of the Platform.</li>
+                        <li><strong>First-Party Cookies:</strong> Set directly by MoveSmoth (the domain owner). These are crucial for the basic operation of the Platform.</li>
                         <li><strong>Third-Party Cookies:</strong> Placed by partner organizations, such as telemetry services (Google Analytics), security systems (Google reCAPTCHA), or map APIs. They track browsing habits across multiple platforms to optimize marketing or analytics.</li>
                     </ul>
 
                     <!-- Section 3 -->
                     <h2 id="section-3">3. Why We Use Cookies on Our Platform</h2>
-                    <p>MoveSmooth utilizes Tracking Technologies to achieve specific technical goals. Without these files, many features (such as comparing moving companies side-by-side) would not function correctly. The core reasons we deploy cookies are:</p>
+                    <p>MoveSmoth utilizes Tracking Technologies to achieve specific technical goals. Without these files, many features (such as comparing moving companies side-by-side) would not function correctly. The core reasons we deploy cookies are:</p>
                     <ol>
                         <li><strong>Session Maintenance:</strong> Keeping your selected Movers saved in the Comparison slots (Slot 1, Slot 2, Slot 3, Slot 4) as you navigate between pages or read guides.</li>
                         <li><strong>Autocomplete Memory:</strong> Remembering the ZIP codes or cities you input in the calculator forms so you do not have to type them repeatedly.</li>
@@ -159,7 +159,7 @@
 
                     <!-- Section 4 -->
                     <h2 id="section-4">4. Comprehensive Cookie Classifications</h2>
-                    <p>To give you granular control, we categorize the cookies deployed on MoveSmooth into four functional groups:</p>
+                    <p>To give you granular control, we categorize the cookies deployed on MoveSmoth into four functional groups:</p>
 
                     <h3>4.1 Essential / Strictly Necessary Cookies</h3>
                     <p>These cookies are required for the website to function and cannot be switched off in our systems. They are usually set in response to actions made by you, such as setting your privacy preferences, logging in, or filling in moving quote request forms. They include security cookies that prevent Cross-Site Request Forgery (CSRF) attacks. You can set your browser to block or alert you about these cookies, but some parts of the site will not work.</p>
@@ -174,8 +174,8 @@
                     <p>These cookies may be set through our site by advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites, such as partner discounts on packing materials or vehicle transport services matching your route. They do not store directly personal information, but are based on uniquely identifying your browser and internet device.</p>
 
                     <!-- Section 5 -->
-                    <h2 id="section-5">5. MoveSmooth Platform Cookie Registry</h2>
-                    <p>The table below provides a detailed registry of the specific cookies used on the MoveSmooth Platform, including their category, provider, purpose, and retention duration:</p>
+                    <h2 id="section-5">5. MoveSmoth Platform Cookie Registry</h2>
+                    <p>The table below provides a detailed registry of the specific cookies used on the MoveSmoth Platform, including their category, provider, purpose, and retention duration:</p>
 
                     <div class="table-responsive my-4">
                         <table class="table table-bordered bg-white cookie-table">
@@ -192,14 +192,14 @@
                                 <tr>
                                     <td><strong>XSRF-TOKEN</strong></td>
                                     <td>Strictly Necessary</td>
-                                    <td>MoveSmooth</td>
+                                    <td>MoveSmoth</td>
                                     <td>Prevents Cross-Site Request Forgery security attacks.</td>
                                     <td>Session</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>movesmooth_session</strong></td>
+                                    <td><strong>MoveSmoth_session</strong></td>
                                     <td>Strictly Necessary</td>
-                                    <td>MoveSmooth</td>
+                                    <td>MoveSmoth</td>
                                     <td>Maintains user state, calculator progression, and comparison slot selections.</td>
                                     <td>2 Hours</td>
                                 </tr>
@@ -227,14 +227,14 @@
                                 <tr>
                                     <td><strong>zip_history</strong></td>
                                     <td>Functional</td>
-                                    <td>MoveSmooth</td>
+                                    <td>MoveSmoth</td>
                                     <td>Remembers recently entered ZIP codes to speed up quote form calculations.</td>
                                     <td>30 Days</td>
                                 </tr>
                                 <tr>
                                     <td><strong>dnt_preference</strong></td>
                                     <td>Strictly Necessary</td>
-                                    <td>MoveSmooth</td>
+                                    <td>MoveSmoth</td>
                                     <td>Saves user choice regarding tracking opt-outs (Do Not Track).</td>
                                     <td>1 Year</td>
                                 </tr>
@@ -261,15 +261,15 @@
                         <li><strong>Mozilla Firefox:</strong> Navigate to Options > Privacy & Security > Enhanced Tracking Protection.</li>
                         <li><strong>Microsoft Edge:</strong> Navigate to Settings > Cookies and site permissions > Manage and delete cookies and site data.</li>
                     </ul>
-                    <p>Please note that if you disable or clear cookies entirely, some premium features of MoveSmooth (such as the interactive comparison grids or form autocomplete) may not load correctly.</p>
+                    <p>Please note that if you disable or clear cookies entirely, some premium features of MoveSmoth (such as the interactive comparison grids or form autocomplete) may not load correctly.</p>
 
                     <!-- Section 8 -->
                     <h2 id="section-8">8. Consent Settings Banner</h2>
-                    <p>When you visit MoveSmooth for the first time, a prominent cookie consent banner is displayed at the bottom of the screen. This banner alerts you to our use of Tracking Technologies and allows you to customize your preferences. You can choose to accept all cookies, decline non-essential (analytics, marketing, functional) cookies, or read our policies. Your choices are saved in a strictly necessary preference cookie for 12 months, after which we will prompt you again.</p>
+                    <p>When you visit MoveSmoth for the first time, a prominent cookie consent banner is displayed at the bottom of the screen. This banner alerts you to our use of Tracking Technologies and allows you to customize your preferences. You can choose to accept all cookies, decline non-essential (analytics, marketing, functional) cookies, or read our policies. Your choices are saved in a strictly necessary preference cookie for 12 months, after which we will prompt you again.</p>
 
                     <!-- Section 9 -->
                     <h2 id="section-9">9. Data Security and Cookie Integrity</h2>
-                    <p>To prevent malicious tracking or data interception, MoveSmooth implements secure flags on all first-party cookies. This includes:</p>
+                    <p>To prevent malicious tracking or data interception, MoveSmoth implements secure flags on all first-party cookies. This includes:</p>
                     <ul>
                         <li><strong>HttpOnly Flag:</strong> Restricts access to cookie values via client-side JavaScript, protecting session tokens from Cross-Site Scripting (XSS) hijacking.</li>
                         <li><strong>Secure Flag:</strong> Mandates that cookies are transmitted exclusively over encrypted HTTPS connections, preventing packet sniffing.</li>
@@ -286,16 +286,16 @@
 
                     <!-- Section 11 -->
                     <h2 id="section-11">11. Policy Modifications and Revisions</h2>
-                    <p>MoveSmooth reserves the right to amend, update, or revise this Cookie Policy at any time to reflect updates in our technology stack, hosting integrations, or legal compliance standards. When updates are published, we will revise the "Last Updated" date at the top of this page. We encourage you to check this page periodically to stay informed about how we use Tracking Technologies.</p>
+                    <p>MoveSmoth reserves the right to amend, update, or revise this Cookie Policy at any time to reflect updates in our technology stack, hosting integrations, or legal compliance standards. When updates are published, we will revise the "Last Updated" date at the top of this page. We encourage you to check this page periodically to stay informed about how we use Tracking Technologies.</p>
 
                     <!-- Section 12 -->
                     <h2 id="section-12">12. Reaching Support DPO</h2>
                     <p>If you have any questions, comments, or concerns regarding our Cookie Policy, or if you need assistance configuring your privacy preferences on our site, please contact our Data Protection Officer:</p>
 
                     <div class="card p-4 bg-light border-0 mt-4" style="border-radius: 12px;">
-                        <h6 class="fw-bold text-dark mb-2">MoveSmooth Cookie & Privacy Inquiry</h6>
+                        <h6 class="fw-bold text-dark mb-2">MoveSmoth Cookie & Privacy Inquiry</h6>
                         <ul class="list-unstyled mb-0 small">
-                            <li><i class="fas fa-envelope text-primary me-2"></i> Email: <strong>contact@movesmooth.com</strong></li>
+                            <li><i class="fas fa-envelope text-primary me-2"></i> Email: <strong>contact@movesmoth.com</strong></li>
                             <li><i class="fas fa-map-marker-alt text-primary me-2"></i> Address: <strong>5900 Balcones Drive STE 100, Austin, TX 78731</strong></li>
                         </ul>
                     </div>
