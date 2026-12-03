@@ -11,7 +11,10 @@
                 <h4 class="fw-bold mb-0 text-primary"><i class="fas fa-plus-circle me-2"></i> Add New Moving Company</h4>
             </div>
             <div class="card-body p-4 pt-2">
-                <form action="{{ route('admin.companies.store') }}" method="POST" enctype="multipart/form-data">
+                @if(session('error'))
+                    <div class="alert alert-danger rounded-3">{{ session('error') }}</div>
+                @endif
+                <form id="adminCompanyCreateForm" action="{{ route('admin.companies.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     
                     <!-- Section 1: Owner Login Account Details -->
@@ -228,7 +231,10 @@
                         </div>
 
                         <div class="col-12 mt-5 border-top pt-4">
-                            <button type="submit" class="btn btn-primary px-5 btn-lg shadow-sm rounded-3"><i class="fas fa-save me-2"></i> Save Company</button>
+                            <button type="submit" id="adminCompanySaveBtn" class="btn btn-primary px-5 btn-lg shadow-sm rounded-3">
+                                <i class="fas fa-save me-2"></i>
+                                <span class="btn-label">Save Company</span>
+                            </button>
                             <a href="{{ route('admin.companies') }}" class="btn btn-link text-muted ms-3">Cancel</a>
                         </div>
                     </div>
@@ -242,6 +248,22 @@
 @section('scripts')
 <script>
 $(document).ready(function() {
+    // Prevent double submit + sync TinyMCE before POST
+    var saving = false;
+    $('#adminCompanyCreateForm').on('submit', function (e) {
+        if (saving) {
+            e.preventDefault();
+            return false;
+        }
+        if (typeof tinymce !== 'undefined') {
+            tinymce.triggerSave();
+        }
+        saving = true;
+        var $btn = $('#adminCompanySaveBtn');
+        $btn.prop('disabled', true);
+        $btn.find('.btn-label').text('Saving...');
+    });
+
     // Initialize state select standard
     $('#state_id').select2({
         theme: 'bootstrap-5',

@@ -315,49 +315,68 @@ class AdminController extends Controller
             'description' => 'nullable|string',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',
+            'logo' => 'nullable|image|max:4096',
         ]);
 
-        // 1. Create Associated User (owner)
-        $user = \App\Models\User::create([
-            'name' => $request->owner_name,
-            'email' => $request->owner_email,
-            'password' => bcrypt($request->password),
-            'role' => 'company',
-            'is_admin' => false,
-        ]);
+        try {
+            $company = \Illuminate\Support\Facades\DB::transaction(function () use ($request) {
+                // 1. Create Associated User (owner)
+                $user = \App\Models\User::create([
+                    'name' => $request->owner_name,
+                    'email' => $request->owner_email,
+                    'password' => bcrypt($request->password),
+                    'role' => 'company',
+                    'is_admin' => false,
+                ]);
 
-        // 2. Prepare Company data
-        $data = $request->only([
-            'name', 'email', 'phone', 'website', 'state_id', 'city', 'address_line1', 'mc_number', 'dot_number', 'description', 'meta_title', 'meta_description'
-        ]);
+                // 2. Prepare Company data
+                $data = $request->only([
+                    'name', 'email', 'phone', 'website', 'state_id', 'city', 'address_line1', 'mc_number', 'dot_number', 'description', 'meta_title', 'meta_description'
+                ]);
 
-        // Map service types
-        $services = $request->input('services', []);
-        $data['service_type'] = implode(',', $services);
+                $services = $request->input('services', []);
+                $data['service_type'] = implode(',', $services);
+                $data['user_id'] = $user->id;
 
-        $slug = \Illuminate\Support\Str::slug($data['name']);
-        if (Company::where('slug', $slug)->exists()) {
-            $slug = $slug . '-' . rand(100, 999);
+                $slug = \Illuminate\Support\Str::slug($data['name']);
+                if ($slug === '' || Company::where('slug', $slug)->exists()) {
+                    $slug = ($slug !== '' ? $slug : 'company') . '-' . rand(100, 999);
+                }
+                $data['slug'] = $slug;
+                $data['status'] = $request->status ?? 'pending';
+                $data['is_active'] = $request->has('is_active');
+                if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'is_featured')) {
+                    $data['is_featured'] = $request->has('is_featured');
+                }
+                $data['is_lead_active'] = $request->has('is_lead_active');
+
+                $usCountry = \App\Models\Country::where('iso2', 'US')->first();
+                $data['country_id'] = $usCountry?->id ?? \App\Models\Country::query()->value('id');
+
+                if ($request->hasFile('logo')) {
+                    $logoDir = public_path('storage/companies');
+                    if (!file_exists($logoDir)) {
+                        @mkdir($logoDir, 0755, true);
+                    }
+                    try {
+                        $data['logo'] = $request->file('logo')->store('companies', 'public');
+                    } catch (\Throwable $e) {
+                        report($e);
+                    }
+                }
+
+                return Company::create($data);
+            });
+        } catch (\Throwable $e) {
+            report($e);
+            return back()
+                ->withInput()
+                ->with('error', 'Company could not be saved. Please try again. ' . (config('app.debug') ? $e->getMessage() : ''));
         }
-        $data['slug'] = $slug;
-        $data['status'] = $request->status ?? 'pending';
-        $data['is_active'] = $request->has('is_active');
-        if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'is_featured')) {
-            $data['is_featured'] = $request->has('is_featured');
-        }
-        $data['is_lead_active'] = $request->has('is_lead_active');
-        $data['country_id'] = \App\Models\Country::where('iso2', 'US')->first()->id ?? (\App\Models\Country::first()->id ?? null);
 
-        if ($request->hasFile('logo')) {
-            $logoDir = public_path('storage/companies');
-            if (!file_exists($logoDir)) {
-                @mkdir($logoDir, 0755, true);
-            }
-            $data['logo'] = $request->file('logo')->store('companies', 'public');
-        }
-
-        Company::create($data);
-        return redirect()->route('admin.companies')->with('success', 'Company added successfully.');
+        return redirect()
+            ->route('admin.companies')
+            ->with('success', 'Company added successfully.');
     }
 
     public function companyEdit($id)

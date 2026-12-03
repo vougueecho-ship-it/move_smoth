@@ -186,6 +186,12 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         @yield('content')
     </div>
@@ -195,42 +201,50 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.tiny.cloud/1/{{ env('TINYMCE_API_KEY') }}/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
     <script>
-      tinymce.init({
-        selector: '.tinymce',
-        plugins: 'anchor autolink charmap code codesample emoticons image link lists media searchreplace table visualblocks wordcount',
-        toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table code | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
-        height: 400,
-        branding: false,
-        extended_valid_elements: '*[*]', // Allow all custom HTML tags and attributes
-        valid_elements: '*[*]',
-        verify_html: false, // Prevents TinyMCE from removing custom div, span, or class styles
-        valid_children: '+body[style]',
-        cleanup: false,
-        image_title: true,
-        automatic_uploads: true,
-        file_picker_types: 'image',
-        file_picker_callback: (cb, value, meta) => {
-          const input = document.createElement('input');
-          input.setAttribute('type', 'file');
-          input.setAttribute('accept', 'image/*');
+      if (typeof tinymce !== 'undefined') {
+        tinymce.init({
+          selector: '.tinymce',
+          plugins: 'anchor autolink charmap code codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+          toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table code | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+          height: 400,
+          branding: false,
+          promotion: false,
+          extended_valid_elements: '*[*]',
+          valid_elements: '*[*]',
+          verify_html: false,
+          valid_children: '+body[style]',
+          cleanup: false,
+          image_title: true,
+          automatic_uploads: true,
+          file_picker_types: 'image',
+          file_picker_callback: (cb, value, meta) => {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*');
 
-          input.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            const reader = new FileReader();
-            reader.addEventListener('load', () => {
-              const id = 'blobid' + (new Date()).getTime();
-              const blobCache =  tinymce.activeEditor.editorUpload.blobCache;
-              const base64 = reader.result.split(',')[1];
-              const blobInfo = blobCache.create(id, file, base64);
-              blobCache.add(blobInfo);
-              cb(blobInfo.blobUri(), { title: file.name });
+            input.addEventListener('change', (e) => {
+              const file = e.target.files[0];
+              const reader = new FileReader();
+              reader.addEventListener('load', () => {
+                const id = 'blobid' + (new Date()).getTime();
+                const blobCache = tinymce.activeEditor.editorUpload.blobCache;
+                const base64 = reader.result.split(',')[1];
+                const blobInfo = blobCache.create(id, file, base64);
+                blobCache.add(blobInfo);
+                cb(blobInfo.blobUri(), { title: file.name });
+              });
+              reader.readAsDataURL(file);
             });
-            reader.readAsDataURL(file);
-          });
 
-          input.click();
-        }
-      });
+            input.click();
+          },
+          setup: function (editor) {
+            editor.on('change input undo redo', function () {
+              editor.save();
+            });
+          }
+        });
+      }
     </script>
     <!-- Global Admin Table Search/Filter -->
     <script>
