@@ -16,7 +16,7 @@
                 @endif
                 @if($errors->any())
                     <div class="alert alert-danger rounded-3">
-                        <strong class="d-block mb-2">Update save nahi hui — ye fields theek karo:</strong>
+                        <strong class="d-block mb-2">Update could not be saved. Please fix these fields:</strong>
                         <ul class="mb-0 ps-3">
                             @foreach($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -101,7 +101,7 @@
                                     @error('logo')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                    <div class="form-text text-muted small mt-1">JPG, PNG, WEBP, GIF ya SVG (max 4MB). Naya logo purane ko replace karega.</div>
+                                    <div class="form-text text-muted small mt-1">JPG, PNG, WEBP, GIF, or SVG (max 4MB). A new logo will replace the existing one.</div>
                                 </div>
                             </div>
                         </div>

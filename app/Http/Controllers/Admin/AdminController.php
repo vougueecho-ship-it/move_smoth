@@ -327,13 +327,13 @@ class AdminController extends Controller
             'meta_description' => 'nullable|string|max:1000',
             'logo' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp,svg,svgz|max:4096',
         ], [
-            'owner_email.unique' => 'Ye owner email pehle se users mein maujood hai. Naya email use karo.',
-            'email.unique' => 'Ye company email pehle se kisi aur company pe laga hua hai. Naya email use karo.',
-            'city.required' => 'City select/type karna zaroori hai (State choose karke city list se).',
-            'state_id.required' => 'State select karna zaroori hai.',
-            'website.url' => 'Website valid URL honi chahiye, jaise https://example.com',
-            'password.min' => 'Password kam az kam 6 characters ka hona chahiye.',
-            'logo.mimes' => 'Logo JPG, PNG, WEBP, GIF ya SVG hona chahiye.',
+            'owner_email.unique' => 'This owner email is already registered. Please use a different email.',
+            'email.unique' => 'This company email is already used by another company. Please use a different email.',
+            'city.required' => 'City is required. Select a state first, then choose or type a city.',
+            'state_id.required' => 'State is required.',
+            'website.url' => 'Website must be a valid URL, for example https://example.com',
+            'password.min' => 'Password must be at least 6 characters.',
+            'logo.mimes' => 'Logo must be a JPG, PNG, WEBP, GIF, or SVG file.',
         ]);
 
         try {
@@ -449,7 +449,7 @@ class AdminController extends Controller
             'meta_description' => 'nullable|string|max:1000',
             'logo' => 'nullable|file|mimes:jpg,jpeg,png,gif,webp,svg,svgz|max:4096',
         ], [
-            'logo.mimes' => 'Logo JPG, PNG, WEBP, GIF ya SVG hona chahiye.',
+            'logo.mimes' => 'Logo must be a JPG, PNG, WEBP, GIF, or SVG file.',
         ]);
 
         // 1. Update Associated User

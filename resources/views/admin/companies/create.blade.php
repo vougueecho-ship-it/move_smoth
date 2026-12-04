@@ -16,7 +16,7 @@
                 @endif
                 @if($errors->any())
                     <div class="alert alert-danger rounded-3">
-                        <strong class="d-block mb-2">Company save nahi hui — ye fields theek karo:</strong>
+                        <strong class="d-block mb-2">Company could not be saved. Please fix these fields:</strong>
                         <ul class="mb-0 ps-3">
                             @foreach($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -84,7 +84,7 @@
                             @error('website')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                            <div class="form-text text-muted small">Optional. Agar https:// na likho to auto add ho jayega.</div>
+                            <div class="form-text text-muted small">Optional. If you omit https://, it will be added automatically.</div>
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold">Company Logo</label>
@@ -92,7 +92,7 @@
                             @error('logo')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                            <div class="form-text text-muted small mt-1">JPG, PNG, WEBP, GIF ya SVG (max 4MB). Khali chhoro to initials placeholder use hoga.</div>
+                            <div class="form-text text-muted small mt-1">JPG, PNG, WEBP, GIF, or SVG (max 4MB). Leave empty to use an initials placeholder.</div>
                         </div>
                     </div>
 
@@ -122,7 +122,7 @@
                             @error('city')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
-                            <div class="form-text text-muted small">State choose karo, phir city list se select/type karo. City khali na chhorna.</div>
+                            <div class="form-text text-muted small">Select a state first, then choose or type a city. City is required.</div>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-bold">Street Address <span class="text-danger">*</span></label>
