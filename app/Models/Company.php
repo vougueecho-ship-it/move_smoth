@@ -144,7 +144,7 @@ class Company extends Model
         
         // Auto fallback to slug-based filename inside the public companies storage
         $slug = $this->slug ?: Str::slug($this->name);
-        $extensions = ['png', 'jpg', 'jpeg', 'webp'];
+        $extensions = ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'];
         foreach ($extensions as $ext) {
             $filename = "companies/{$slug}.{$ext}";
             if (file_exists(public_path('storage/' . $filename))) {

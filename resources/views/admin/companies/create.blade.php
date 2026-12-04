@@ -88,8 +88,11 @@
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold">Company Logo</label>
-                            <input type="file" name="logo" class="form-control">
-                            <div class="form-text text-muted small mt-1">Upload a custom logo image, or leave empty to auto-map files from storage or use a initials placeholder.</div>
+                            <input type="file" name="logo" class="form-control @error('logo') is-invalid @enderror" accept=".jpg,.jpeg,.png,.gif,.webp,.svg,image/*">
+                            @error('logo')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text text-muted small mt-1">JPG, PNG, WEBP, GIF ya SVG (max 4MB). Khali chhoro to initials placeholder use hoga.</div>
                         </div>
                     </div>
 

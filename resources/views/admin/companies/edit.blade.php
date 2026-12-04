@@ -97,8 +97,11 @@
                                     </div>
                                 @endif
                                 <div class="flex-grow-1">
-                                    <input type="file" name="logo" class="form-control">
-                                    <div class="form-text text-muted small mt-1">Upload a new custom logo image to overwrite the existing one.</div>
+                                    <input type="file" name="logo" class="form-control @error('logo') is-invalid @enderror" accept=".jpg,.jpeg,.png,.gif,.webp,.svg,image/*">
+                                    @error('logo')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                    <div class="form-text text-muted small mt-1">JPG, PNG, WEBP, GIF ya SVG (max 4MB). Naya logo purane ko replace karega.</div>
                                 </div>
                             </div>
                         </div>
