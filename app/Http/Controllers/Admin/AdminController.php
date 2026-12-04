@@ -369,10 +369,18 @@ class AdminController extends Controller
                 }
                 $data['is_lead_active'] = $request->boolean('is_lead_active');
 
-                $usCountry = \App\Models\Country::where('iso2', 'US')->first()
-                    ?? \App\Models\Country::where('code', 'US')->first()
-                    ?? \App\Models\Country::query()->first();
-                $data['country_id'] = $usCountry?->id;
+                // countries table has iso2 (not "code"). Create US row if table is empty.
+                $usCountry = \App\Models\Country::where('iso2', 'US')->first();
+                if (!$usCountry) {
+                    $usCountry = \App\Models\Country::query()->first();
+                }
+                if (!$usCountry) {
+                    $usCountry = \App\Models\Country::create([
+                        'name' => 'United States',
+                        'iso2' => 'US',
+                    ]);
+                }
+                $data['country_id'] = $usCountry->id;
 
                 if ($request->hasFile('logo')) {
                     $logoDir = public_path('storage/companies');
