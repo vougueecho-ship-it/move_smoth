@@ -296,17 +296,27 @@ class AdminController extends Controller
 
     public function companyStore(Request $request)
     {
+        // Normalize optional website before validation (accept domain without https://)
+        $website = trim((string) $request->input('website', ''));
+        if ($website !== '' && !preg_match('#^https?://#i', $website)) {
+            $website = 'https://' . ltrim($website, '/');
+            $request->merge(['website' => $website]);
+        }
+        if ($website === '') {
+            $request->merge(['website' => null]);
+        }
+
         $request->validate([
             // Owner / User fields
             'owner_name' => 'required|string|max:255',
             'owner_email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6',
-            
+
             // Company fields
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:companies,email',
             'phone' => 'required|string|max:50',
-            'website' => 'nullable|string|max:255',
+            'website' => 'nullable|url|max:255',
             'state_id' => 'required|exists:states,id',
             'city' => 'required|string|max:120',
             'address_line1' => 'required|string|max:255',
@@ -316,15 +326,23 @@ class AdminController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',
             'logo' => 'nullable|image|max:4096',
+        ], [
+            'owner_email.unique' => 'Ye owner email pehle se users mein maujood hai. Naya email use karo.',
+            'email.unique' => 'Ye company email pehle se kisi aur company pe laga hua hai. Naya email use karo.',
+            'city.required' => 'City select/type karna zaroori hai (State choose karke city list se).',
+            'state_id.required' => 'State select karna zaroori hai.',
+            'website.url' => 'Website valid URL honi chahiye, jaise https://example.com',
+            'password.min' => 'Password kam az kam 6 characters ka hona chahiye.',
         ]);
 
         try {
             $company = \Illuminate\Support\Facades\DB::transaction(function () use ($request) {
                 // 1. Create Associated User (owner)
+                // Password cast on User model already hashes — pass plain value.
                 $user = \App\Models\User::create([
                     'name' => $request->owner_name,
                     'email' => $request->owner_email,
-                    'password' => bcrypt($request->password),
+                    'password' => $request->password,
                     'role' => 'company',
                     'is_admin' => false,
                 ]);
@@ -335,7 +353,7 @@ class AdminController extends Controller
                 ]);
 
                 $services = $request->input('services', []);
-                $data['service_type'] = implode(',', $services);
+                $data['service_type'] = is_array($services) ? implode(',', $services) : '';
                 $data['user_id'] = $user->id;
 
                 $slug = \Illuminate\Support\Str::slug($data['name']);
@@ -344,14 +362,16 @@ class AdminController extends Controller
                 }
                 $data['slug'] = $slug;
                 $data['status'] = $request->status ?? 'pending';
-                $data['is_active'] = $request->has('is_active');
+                $data['is_active'] = $request->boolean('is_active');
                 if (\Illuminate\Support\Facades\Schema::hasColumn('companies', 'is_featured')) {
-                    $data['is_featured'] = $request->has('is_featured');
+                    $data['is_featured'] = $request->boolean('is_featured');
                 }
-                $data['is_lead_active'] = $request->has('is_lead_active');
+                $data['is_lead_active'] = $request->boolean('is_lead_active');
 
-                $usCountry = \App\Models\Country::where('iso2', 'US')->first();
-                $data['country_id'] = $usCountry?->id ?? \App\Models\Country::query()->value('id');
+                $usCountry = \App\Models\Country::where('iso2', 'US')->first()
+                    ?? \App\Models\Country::where('code', 'US')->first()
+                    ?? \App\Models\Country::query()->first();
+                $data['country_id'] = $usCountry?->id;
 
                 if ($request->hasFile('logo')) {
                     $logoDir = public_path('storage/companies');
@@ -389,18 +409,27 @@ class AdminController extends Controller
     public function companyUpdate(Request $request, $id)
     {
         $company = Company::findOrFail($id);
-        
+
+        $website = trim((string) $request->input('website', ''));
+        if ($website !== '' && !preg_match('#^https?://#i', $website)) {
+            $website = 'https://' . ltrim($website, '/');
+            $request->merge(['website' => $website]);
+        }
+        if ($website === '') {
+            $request->merge(['website' => null]);
+        }
+
         $request->validate([
             // Owner / User fields
             'owner_name' => 'required|string|max:255',
             'owner_email' => 'required|email|unique:users,email,' . $company->user_id,
             'password' => 'nullable|string|min:6',
-            
+
             // Company fields
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:companies,email,' . $id,
             'phone' => 'required|string|max:50',
-            'website' => 'nullable|string|max:255',
+            'website' => 'nullable|url|max:255',
             'state_id' => 'required|exists:states,id',
             'city' => 'required|string|max:120',
             'address_line1' => 'required|string|max:255',
@@ -420,7 +449,8 @@ class AdminController extends Controller
                     'email' => $request->owner_email,
                 ];
                 if (!empty($request->password)) {
-                    $userData['password'] = bcrypt($request->password);
+                    // User model hashed cast — pass plain password
+                    $userData['password'] = $request->password;
                 }
                 $user->update($userData);
             }
@@ -429,7 +459,7 @@ class AdminController extends Controller
             $user = \App\Models\User::create([
                 'name' => $request->owner_name,
                 'email' => $request->owner_email,
-                'password' => bcrypt($request->password ?: 'password123'),
+                'password' => $request->password ?: 'password123',
                 'role' => 'company',
                 'is_admin' => false,
             ]);

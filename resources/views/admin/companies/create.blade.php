@@ -14,6 +14,16 @@
                 @if(session('error'))
                     <div class="alert alert-danger rounded-3">{{ session('error') }}</div>
                 @endif
+                @if($errors->any())
+                    <div class="alert alert-danger rounded-3">
+                        <strong class="d-block mb-2">Company save nahi hui — ye fields theek karo:</strong>
+                        <ul class="mb-0 ps-3">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <form id="adminCompanyCreateForm" action="{{ route('admin.companies.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     
@@ -70,10 +80,11 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Company Website</label>
-                            <input type="url" name="website" class="form-control @error('website') is-invalid @enderror" placeholder="e.g. https://www.flexdolly.com" value="{{ old('website') }}">
+                            <input type="text" name="website" class="form-control @error('website') is-invalid @enderror" placeholder="e.g. https://www.flexdolly.com (optional)" value="{{ old('website') }}">
                             @error('website')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                            <div class="form-text text-muted small">Optional. Agar https:// na likho to auto add ho jayega.</div>
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold">Company Logo</label>
@@ -87,21 +98,28 @@
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label class="form-label fw-bold">State <span class="text-danger">*</span></label>
-                            <select name="state_id" id="state_id" class="form-select select2" required>
+                            <select name="state_id" id="state_id" class="form-select select2 @error('state_id') is-invalid @enderror" required>
                                 <option value="">Select State</option>
                                 @foreach($states as $state)
-                                    <option value="{{ $state->id }}" {{ old('state_id') == $state->id ? 'selected' : '' }}>{{ $state->name }}</option>
+                                    <option value="{{ $state->id }}" {{ (string) old('state_id') === (string) $state->id ? 'selected' : '' }}>{{ $state->name }}</option>
                                 @endforeach
                             </select>
+                            @error('state_id')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-bold">City <span class="text-danger">*</span></label>
-                            <select name="city" id="city" class="form-select select2" required data-placeholder="Choose City...">
+                            <select name="city" id="city" class="form-select select2 @error('city') is-invalid @enderror" required data-placeholder="Choose City...">
                                 <option value="">Select State First</option>
+                                @if(old('city'))
+                                    <option value="{{ old('city') }}" selected>{{ old('city') }}</option>
+                                @endif
                             </select>
                             @error('city')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
+                            <div class="form-text text-muted small">State choose karo, phir city list se select/type karo. City khali na chhorna.</div>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-bold">Street Address <span class="text-danger">*</span></label>

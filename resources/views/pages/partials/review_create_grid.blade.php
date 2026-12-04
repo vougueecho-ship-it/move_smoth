@@ -68,7 +68,7 @@
     @endif
 @else
     <div class="wr-empty">
-        <h3>No moving companies found</h3>
+        <p class="ms-rc-empty-title">No moving companies found</p>
         <p>Try a different company name, city, or clear your filter.</p>
         <button type="button" class="wr-btn-rate wr-js-reset">Show All Movers</button>
     </div>

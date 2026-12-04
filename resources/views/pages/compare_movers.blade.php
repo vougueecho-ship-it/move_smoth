@@ -657,9 +657,11 @@
                 { label: 'Storage', active: mover.services.storage }
             ];
             const activeServices = services.filter(s => s.active);
+            const profileUrl = '/mover/' + escHtml(mover.slug);
+            const contactUrl = '/contact-mover/' + escHtml(mover.slug);
             const servicesHtml = activeServices.length > 0
                 ? activeServices.map(srv => `<span class="cmp-m-tag"><i class="fas fa-check"></i> ${srv.label}</span>`).join('')
-                : `<a href="/mover/${escHtml(mover.slug)}" class="cmp-m-tag is-link">View services →</a>`;
+                : `<a href="${profileUrl}" class="cmp-m-tag is-link">View services →</a>`;
 
             let websiteUrl = mover.website ? mover.website.trim() : '';
             if (websiteUrl && websiteUrl !== '#' && !websiteUrl.startsWith('http://') && !websiteUrl.startsWith('https://')) {
@@ -700,8 +702,8 @@
                     </dl>
 
                     <div class="cmp-m-foot">
-                        <a href="/contact-mover/${escHtml(mover.slug)}" class="cmp-btn-quote">Get Free Quote <i class="fas fa-arrow-right"></i></a>
-                        <a href="/mover/${escHtml(mover.slug)}" class="cmp-m-profile">View Profile</a>
+                        <a href="${contactUrl}" class="cmp-btn-quote">Get Free Quote <i class="fas fa-arrow-right"></i></a>
+                        <a href="${profileUrl}" class="cmp-m-profile">View Profile</a>
                     </div>
                 </article>
             `;

@@ -75,15 +75,32 @@ Route::get('/sitemap-main.xml', function () use ($forceCanonicalUrl, $xmlRespons
 
 Route::get('/movers.sitemap.xml', function () use ($forceCanonicalUrl, $xmlResponse) {
     $forceCanonicalUrl();
-    $urls = \App\Models\Company::select('slug', 'updated_at')
+    $companies = \App\Models\Company::select('slug', 'updated_at')
         ->where('is_active', true)
-        ->get()
-        ->map(fn ($company) => [
+        ->get();
+
+    $urls = [];
+    foreach ($companies as $company) {
+        $lastmod = optional($company->updated_at)->toAtomString() ?? now()->toAtomString();
+        $urls[] = [
             'loc' => route('front.company.profile', $company->slug),
-            'lastmod' => optional($company->updated_at)->toAtomString() ?? now()->toAtomString(),
+            'lastmod' => $lastmod,
             'changefreq' => 'weekly',
             'priority' => '0.9',
-        ])->values()->all();
+        ];
+        $urls[] = [
+            'loc' => route('front.review.form', $company->slug),
+            'lastmod' => $lastmod,
+            'changefreq' => 'monthly',
+            'priority' => '0.5',
+        ];
+        $urls[] = [
+            'loc' => route('front.contact-mover', $company->slug),
+            'lastmod' => $lastmod,
+            'changefreq' => 'weekly',
+            'priority' => '0.7',
+        ];
+    }
 
     return $xmlResponse($urls);
 });
@@ -104,15 +121,26 @@ Route::get('/cities.sitemap.xml', function () use ($forceCanonicalUrl, $xmlRespo
     $forceCanonicalUrl();
     $urls = \App\Models\City::active()
         ->with(['state', 'content'])
-        ->whereHas('content', fn ($q) => $q->where('is_active', true)->whereNotNull('content')->where('content', '!=', ''))
+        ->whereHas('content', fn ($q) => $q
+            ->where('is_active', true)
+            ->whereNotNull('content')
+            ->where('content', '!=', '')
+            ->where('slug', 'not like', '%-old-%')
+            ->where('slug', 'not like', '%old-%'))
         ->get()
-        ->filter(fn ($city) => $city->state && $city->content)
+        ->filter(function ($city) {
+            if (!$city->state || !$city->content) {
+                return false;
+            }
+            $slug = strtolower((string) $city->content->slug);
+            return $slug !== '' && !str_contains($slug, 'old-') && !preg_match('/-old-\d+$/', $slug);
+        })
         ->map(fn ($city) => [
             'loc' => route('front.city.movers', [
                 strtolower($city->state->slug ?: \Illuminate\Support\Str::slug($city->state->name)),
                 strtolower($city->content->slug),
             ]),
-            'lastmod' => optional($city->updated_at)->toAtomString() ?? now()->toAtomString(),
+            'lastmod' => optional($city->content->updated_at ?? $city->updated_at)->toAtomString() ?? now()->toAtomString(),
             'changefreq' => 'weekly',
             'priority' => '0.8',
         ])->values()->all();

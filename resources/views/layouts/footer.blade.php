@@ -13,7 +13,7 @@
 
             <div class="ms-ft-cols">
                 <div class="ms-ft-col">
-                    <h3 class="ms-ft-h">Services</h3>
+                    <p class="ms-ft-h">Services</p>
                     <ul>
                         <li><a href="{{ route('front.service.local') }}">Local Moving</a></li>
                         <li><a href="{{ route('front.service.long') }}">Long Distance</a></li>
@@ -23,7 +23,7 @@
                 </div>
 
                 <div class="ms-ft-col">
-                    <h3 class="ms-ft-h">Company</h3>
+                    <p class="ms-ft-h">Company</p>
                     <ul>
                         <li><a href="{{ route('front.about') }}">About</a></li>
                         <li><a href="{{ route('front.movers') }}">Find Movers</a></li>
@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="ms-ft-col">
-                    <h3 class="ms-ft-h">Resources</h3>
+                    <p class="ms-ft-h">Resources</p>
                     <ul>
                         <li><a href="{{ route('front.blog') }}">Blog</a></li>
                         <li><a href="{{ route('front.review.create') }}">Write a Review</a></li>

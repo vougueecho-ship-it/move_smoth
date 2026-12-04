@@ -13,10 +13,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit($cityMetaDesc, 155, ''))
 @section('og_title', \Illuminate\Support\Str::limit('Movers in ' . $cityName . ', ' . strtoupper($stateModel->code) . ' | Move Smoth', 60, ''))
 @section('og_description', \Illuminate\Support\Str::limit($cityMetaDesc, 145, ''))
-@section('og_image', asset('images/ms-hero-movers.jpg'))
-@if($realMoverCount === 0)
-@section('meta_robots', 'noindex, follow')
-@endif
+@section('og_image', asset('images/movers-directory-vector.jpg'))
 
 @section('schema_breadcrumb')
 @php
@@ -160,7 +157,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/city_movers.css') }}?v=cty5" rel="stylesheet">
+    <link href="{{ asset('css/pages/city_movers.css') }}?v=cty6" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -531,7 +528,7 @@
                     <div class="cty-calc-box" id="stateCalcCard">
                         <div class="cty-cb-head">
                             <div>
-                                <h4>{{ $cityName }} Cost Estimator</h4>
+                                <h3>{{ $cityName }} Cost Estimator</h3>
                                 <p>Instant free range in 4 steps</p>
                             </div>
                             <span id="sc-step-pill">1 / 4</span>

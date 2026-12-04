@@ -4,6 +4,7 @@
 @section('meta_description', 'Compare licensed local and long-distance moving companies near you. Read verified reviews, compare prices, and get free quotes with Move Smoth.')
 @section('og_title', 'Compare Verified Movers & Free Quotes | Move Smoth')
 @section('og_description', 'Compare licensed local and interstate movers, check USDOT credentials, and estimate moving costs free with Move Smoth.')
+@section('og_image', asset('images/ms-hero-bg-v2.jpg'))
 
 @section('custom_styles')
     <link rel="preload" as="image" href="{{ asset('images/ms-hero-bg-v2.jpg') }}" fetchpriority="high">

@@ -13,10 +13,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit($stateMetaDesc, 155, ''))
 @section('og_title', \Illuminate\Support\Str::limit('Best Movers in ' . $stateName . ' | Move Smoth', 60, ''))
 @section('og_description', \Illuminate\Support\Str::limit($stateMetaDesc, 145, ''))
-@section('og_image', asset('images/ms-hero-movers.jpg'))
-@if($realMoverCount === 0)
-@section('meta_robots', 'noindex, follow')
-@endif
+@section('og_image', asset('images/movers-directory-vector.jpg'))
 
 @section('schema_breadcrumb')
 @php
@@ -154,7 +151,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm13" rel="stylesheet">
+    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm14" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -220,7 +217,7 @@
                         <div class="sm-calc-head-left">
                             <div class="sm-calc-ico"><i class="fas fa-truck-moving" aria-hidden="true"></i></div>
                             <div>
-                                <h4>{{ $stateName }} Cost Calculator</h4>
+                                <h2>{{ $stateName }} Cost Calculator</h2>
                                 <p>Free instant estimate · 4 quick steps</p>
                             </div>
                         </div>
@@ -277,19 +274,19 @@
                                 <div class="step-title">What’s your move size?</div>
 
                                 <div class="sm-size-grid">
-                                    <div class="size-card active" onclick="scSelectSize('Studio / 1BR', this)">
+                                    <div class="size-card active" onclick="scSelectSize('Studio / 1BR', this)" role="button" tabindex="0">
                                         <div class="size-card-icon"><i class="fas fa-door-open" aria-hidden="true"></i></div>
-                                        <h6>Studio / 1BR</h6>
+                                        <strong class="sm-opt-title">Studio / 1BR</strong>
                                         <p>Apartment</p>
                                     </div>
-                                    <div class="size-card" onclick="scSelectSize('2 - 3 Bedroom', this)">
+                                    <div class="size-card" onclick="scSelectSize('2 - 3 Bedroom', this)" role="button" tabindex="0">
                                         <div class="size-card-icon"><i class="fas fa-house-chimney" aria-hidden="true"></i></div>
-                                        <h6>2–3 Bedroom</h6>
+                                        <strong class="sm-opt-title">2–3 Bedroom</strong>
                                         <p>Family Home</p>
                                     </div>
-                                    <div class="size-card" onclick="scSelectSize('4+ Bedroom', this)">
+                                    <div class="size-card" onclick="scSelectSize('4+ Bedroom', this)" role="button" tabindex="0">
                                         <div class="size-card-icon"><i class="fas fa-hotel" aria-hidden="true"></i></div>
-                                        <h6>4+ Bedroom</h6>
+                                        <strong class="sm-opt-title">4+ Bedroom</strong>
                                         <p>Large Home</p>
                                     </div>
                                 </div>
@@ -307,22 +304,22 @@
 
                                 <span class="sm-opt-label">Packing Service</span>
                                 <div class="sm-opt-stack">
-                                    <div class="opt-pill active" onclick="scSelectPacking('No Packing', this)">
+                                    <div class="opt-pill active" onclick="scSelectPacking('No Packing', this)" role="button" tabindex="0">
                                         <div>
-                                            <h6><i class="fas fa-hand" aria-hidden="true"></i> I’ll Pack Myself</h6>
+                                            <strong class="sm-opt-title"><i class="fas fa-hand" aria-hidden="true"></i> I’ll Pack Myself</strong>
                                         </div>
                                         <div class="opt-price">Free</div>
                                     </div>
-                                    <div class="opt-pill" onclick="scSelectPacking('Partial Packing', this)">
+                                    <div class="opt-pill" onclick="scSelectPacking('Partial Packing', this)" role="button" tabindex="0">
                                         <div>
-                                            <h6><i class="fas fa-box-open" aria-hidden="true"></i> Partial Packing</h6>
+                                            <strong class="sm-opt-title"><i class="fas fa-box-open" aria-hidden="true"></i> Partial Packing</strong>
                                             <div class="opt-desc">Fragile &amp; heavy items</div>
                                         </div>
                                         <div class="opt-price">+$250</div>
                                     </div>
-                                    <div class="opt-pill" onclick="scSelectPacking('Full Packing', this)">
+                                    <div class="opt-pill" onclick="scSelectPacking('Full Packing', this)" role="button" tabindex="0">
                                         <div>
-                                            <h6><i class="fas fa-boxes-stacked" aria-hidden="true"></i> Full Packing</h6>
+                                            <strong class="sm-opt-title"><i class="fas fa-boxes-stacked" aria-hidden="true"></i> Full Packing</strong>
                                             <div class="opt-desc">Complete home pack</div>
                                         </div>
                                         <div class="opt-price">+$500</div>
@@ -331,13 +328,13 @@
 
                                 <span class="sm-opt-label">Storage Option</span>
                                 <div class="sm-opt-stack">
-                                    <div class="opt-pill active" id="sc-stor-1" onclick="scSelectStorage('No Storage', this)">
-                                        <div><h6><i class="fas fa-house" aria-hidden="true"></i> No Storage Needed</h6></div>
+                                    <div class="opt-pill active" id="sc-stor-1" onclick="scSelectStorage('No Storage', this)" role="button" tabindex="0">
+                                        <div><strong class="sm-opt-title"><i class="fas fa-house" aria-hidden="true"></i> No Storage Needed</strong></div>
                                         <div class="opt-price">Free</div>
                                     </div>
-                                    <div class="opt-pill" id="sc-stor-2" onclick="scSelectStorage('Storage Required', this)">
+                                    <div class="opt-pill" id="sc-stor-2" onclick="scSelectStorage('Storage Required', this)" role="button" tabindex="0">
                                         <div>
-                                            <h6><i class="fas fa-warehouse" aria-hidden="true"></i> Storage-in-Transit</h6>
+                                            <strong class="sm-opt-title"><i class="fas fa-warehouse" aria-hidden="true"></i> Storage-in-Transit</strong>
                                             <div class="opt-desc">Climate-controlled unit</div>
                                         </div>
                                         <div class="opt-price">+$300</div>
@@ -933,7 +930,7 @@
             @else
                 <div class="sm-empty-box">
                     <i class="fas fa-truck-moving" aria-hidden="true"></i>
-                    <h3>No Movers Listed Yet in {{ $stateName }}</h3>
+                    <p class="sm-empty-title">No Movers Listed Yet in {{ $stateName }}</p>
                     <p>Use our Moving Cost Calculator above to get matched with licensed interstate carriers serving {{ $stateName }}.</p>
                 </div>
             @endif

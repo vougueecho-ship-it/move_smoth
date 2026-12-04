@@ -5,7 +5,7 @@
 @section('meta_robots', 'noindex, follow')
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/contact_mover.css') }}?v=cm6" rel="stylesheet">
+    <link href="{{ asset('css/pages/contact_mover.css') }}?v=cm7" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -60,7 +60,7 @@
                         </div>
 
                         <div class="cm-comp-body">
-                            <h2>{{ $company->name }}</h2>
+                            <p class="cm-comp-name">{{ $company->name }}</p>
                             <p class="cm-comp-loc"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ $loc }}</p>
 
                             <div class="cm-comp-rating">

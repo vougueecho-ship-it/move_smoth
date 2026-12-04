@@ -248,6 +248,7 @@
     flex-shrink: 0;
 }
 
+.sm-calc-head h2,
 .sm-calc-head h4 {
     color: #FFFFFF;
     font-size: 1.05rem;
@@ -439,6 +440,7 @@
 
 .size-card h6 {
     font-family: 'Outfit', sans-serif;
+    display: block;
     font-size: 0.84rem;
     font-weight: 800;
     color: var(--sm-navy);
@@ -1542,7 +1544,8 @@
 .sm-empty-box h3 { font-size: 1.18rem; font-weight: 800; margin: 0 0 6px; }
 .sm-empty-box p { font-size: 0.9rem; color: var(--sm-muted); margin: 0; }
 
-/* ==========================================================================
+.sm-empty-box h3,
+.sm-empty-box .sm-empty-title { font-size: 1.18rem; font-weight: 800; margin: 0 0 6px; }
    8. STATEWIDE SERVICES + EDITORIAL CONTENT + CITIES + FAQS + CTA
    ========================================================================== */
 .sm-srv-4 {

@@ -171,7 +171,7 @@
                 </div>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-briefcase text-accent me-2"></i> Relocating a Corporate Office?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-briefcase text-accent me-2"></i> Relocating a Corporate Office?</p>
                     <p class="mb-0 small text-muted">If you are moving a business, office desks, or modular workstations, visit our commercial services. <a href="{{ route('front.service.commercial') }}" class="fw-bold text-primary text-decoration-none">Explore Commercial Moving <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -216,12 +216,12 @@
                                     @endif
                                 </div>
                                 <div class="mover-directory-card-info-area">
-                                    <h4 class="mover-directory-card-title">
+                                    <h3 class="mover-directory-card-title">
                                         <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
                                             {{ $company->name }}
                                             <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
                                         </a>
-                                    </h4>
+                                    </h3>
                                     <div class="mover-directory-card-rating-row">
                                         <div class="mover-directory-card-stars">
                                             @php
@@ -315,7 +315,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-route text-accent me-2"></i> Relocating Out of State?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-route text-accent me-2"></i> Relocating Out of State?</p>
                     <p class="mb-0 small text-muted">If you are crossing state borders, you will need a long-distance logistics setup instead of local. <a href="{{ route('front.service.long') }}" class="fw-bold text-primary text-decoration-none">Explore Long Distance Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -363,7 +363,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-warehouse text-accent me-2"></i> Need Temporary Storage?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-warehouse text-accent me-2"></i> Need Temporary Storage?</p>
                     <p class="mb-0 small text-muted">We offer secure, climate-controlled storage vaults for any gap between your lease dates. <a href="{{ route('front.service.storage') }}" class="fw-bold text-primary text-decoration-none">Explore Storage Units <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -411,7 +411,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-face-smile text-accent me-2"></i> Want to Know Our Story?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-face-smile text-accent me-2"></i> Want to Know Our Story?</p>
                     <p class="mb-0 small text-muted">Read about our national mission, trust values, and company history. <a href="{{ route('front.about') }}" class="fw-bold text-primary text-decoration-none">About Move Smoth <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>

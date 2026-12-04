@@ -21,8 +21,14 @@
     @php
         $pageTitle = trim($__env->yieldContent('title')) ?: 'Best Moving Companies 2026 | Move Smoth';
         $pageDesc  = trim($__env->yieldContent('meta_description')) ?: 'Compare licensed local and long-distance moving companies near you. Read verified reviews and get free moving quotes with Move Smoth.';
-        $ogTitle   = trim($__env->yieldContent('og_title')) ?: $pageTitle;
-        $ogDesc    = trim($__env->yieldContent('og_description')) ?: $pageDesc;
+        $ogTitleRaw = trim($__env->yieldContent('og_title'));
+        $ogDescRaw  = trim($__env->yieldContent('og_description'));
+        // Shorter social titles/descriptions (M-04) — do not reuse raw SEO strings when possible.
+        $ogTitle   = \Illuminate\Support\Str::limit($ogTitleRaw !== '' ? $ogTitleRaw : preg_replace('/\s*\|\s*Move Smoth$/i', '', $pageTitle), 55, '');
+        if ($ogTitle !== '' && !str_contains($ogTitle, 'Move Smoth')) {
+            $ogTitle = \Illuminate\Support\Str::limit(rtrim($ogTitle) . ' | Move Smoth', 60, '');
+        }
+        $ogDesc    = \Illuminate\Support\Str::limit($ogDescRaw !== '' ? $ogDescRaw : $pageDesc, 140, '');
         $ogType    = trim($__env->yieldContent('og_type')) ?: 'website';
 
         $robots = 'index, follow';
@@ -102,7 +108,7 @@
     <noscript><link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css" rel="stylesheet"></noscript>
 
     <!-- Custom CSS -->
-    <link href="{{ asset('css/app.css') }}?v=app10" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=app11" rel="stylesheet">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -124,7 +130,7 @@
                         'url' => asset('images/logo.png'),
                         'caption' => 'Move Smoth Logo',
                     ],
-                    'description' => 'Move Smoth is an independent moving directory simplifying relocation through verified FMCSA/USDOT data, reviews, and cost tools.',
+                    'description' => 'Move Smoth is an independent moving directory simplifying relocation through verified FMCSA/USDOT data, reviews, and cost tools. Austin, TX HQ with a national call center line.',
                     'email' => 'contact@movesmoth.com',
                     'telephone' => '+1-406-505-9198',
                     'address' => [
@@ -139,6 +145,8 @@
                         '@type' => 'ContactPoint',
                         'telephone' => '+1-406-505-9198',
                         'contactType' => 'customer service',
+                        'name' => 'National Call Center',
+                        'description' => 'National Call Center line for Move Smoth customer support (not a local Austin exchange).',
                         'email' => 'contact@movesmoth.com',
                         'areaServed' => 'US',
                         'availableLanguage' => 'en',
@@ -209,7 +217,7 @@
                 <div class="ms-quote-hero">
                     <div class="ms-quote-hero-copy">
                         <p class="ms-quote-kicker">Free · No obligation · Takes ~60 seconds</p>
-                        <h2 class="ms-quote-title">Let’s plan a smoother move</h2>
+                        <p class="ms-quote-title">Let’s plan a smoother move</p>
                         <p class="ms-quote-sub">Tell us your route — we’ll match you with verified movers and a clear price range.</p>
                     </div>
                     <button type="button" class="ms-quote-close" data-bs-dismiss="modal" aria-label="Close">

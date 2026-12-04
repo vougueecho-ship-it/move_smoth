@@ -526,7 +526,8 @@
 }
 
 .cty-empty i { font-size: 1.8rem; color: var(--c-navy); margin-bottom: 8px; }
-.cty-empty h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 4px; }
+.cty-empty h3,
+.cty-empty .cty-empty-title { font-size: 1.1rem; font-weight: 800; margin: 0 0 4px; }
 .cty-empty p { font-size: 0.88rem; color: var(--c-muted); margin: 0; }
 
 /* In-Depth Reviews */
@@ -627,6 +628,7 @@
     gap: 10px;
 }
 
+.cty-cb-head h3,
 .cty-cb-head h4 { color: #FFFFFF; font-size: 1rem; font-weight: 800; margin: 0 0 2px; }
 .cty-cb-head p { font-size: 0.74rem; color: rgba(226, 232, 240, 0.78); margin: 0; }
 .cty-cb-head span {
@@ -736,7 +738,9 @@
     padding: 18px;
 }
 
+.cty-side-card h3,
 .cty-side-card h4 { font-size: 0.94rem; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; gap: 7px; }
+.cty-side-card h3 i,
 .cty-side-card h4 i { color: var(--c-orange); }
 
 .cty-rates { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

@@ -57,8 +57,14 @@
         'datePublished' => ($blog->published_at ?? $blog->created_at)->toIso8601String(),
         'dateModified' => $blog->updated_at->toIso8601String(),
         'author' => [
-            '@type' => 'Organization',
-            '@id' => 'https://movesmoth.com/#organization',
+            '@type' => 'Person',
+            'name' => 'Jordan Blake',
+            'url' => route('front.author.jordan'),
+            'jobTitle' => 'Senior Moving Editor',
+            'worksFor' => [
+                '@type' => 'Organization',
+                '@id' => 'https://movesmoth.com/#organization',
+            ],
         ],
         'publisher' => [
             '@type' => 'Organization',

@@ -20,7 +20,7 @@
 
                     @if($lead)
                     <div class="p-4 bg-light rounded-4 border text-start mb-5">
-                        <h4 class="fw-800 mb-3 text-primary"><i class="fas fa-circle-info me-2 text-accent"></i> Move Parameter Summary</h4>
+                        <h2 class="fw-800 mb-3 text-primary" style="font-size:1.15rem;"><i class="fas fa-circle-info me-2 text-accent"></i> Move Parameter Summary</h2>
                         <div class="row small g-3">
                             <div class="col-sm-6">
                                 <strong>Origin ZIP/City:</strong> 

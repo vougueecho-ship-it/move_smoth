@@ -185,6 +185,7 @@ html, body {
     padding: 36px 22px 22px;
 }
 
+.cm-comp-body .cm-comp-name,
 .cm-comp-body h2 {
     font-size: 1.22rem;
     font-weight: 800;

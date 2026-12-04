@@ -197,7 +197,7 @@
                 </div>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-compass text-accent me-2"></i> Moving Within the Same State?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-compass text-accent me-2"></i> Moving Within the Same State?</p>
                     <p class="mb-0 small text-muted">If you are moving within a short distance in the same state, local services are much cheaper and are billed on an hourly basis. <a href="{{ route('front.service.local') }}" class="fw-bold text-primary text-decoration-none">Explore Local Moving Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -242,12 +242,12 @@
                                     @endif
                                 </div>
                                 <div class="mover-directory-card-info-area">
-                                    <h4 class="mover-directory-card-title">
+                                    <h3 class="mover-directory-card-title">
                                         <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
                                             {{ $company->name }}
                                             <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
                                         </a>
-                                    </h4>
+                                    </h3>
                                     <div class="mover-directory-card-rating-row">
                                         <div class="mover-directory-card-stars">
                                             @php
@@ -342,7 +342,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-building text-accent me-2"></i> Relocating Your Office?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-building text-accent me-2"></i> Relocating Your Office?</p>
                     <p class="mb-0 small text-muted">We coordinate nationwide office and commercial moves with specialized handling and minimal downtime. <a href="{{ route('front.service.commercial') }}" class="fw-bold text-primary text-decoration-none">Explore Commercial Moving <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -514,7 +514,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-shield text-accent me-2"></i> Want to Know More About Us?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-shield text-accent me-2"></i> Want to Know More About Us?</p>
                     <p class="mb-0 small text-muted">Read about our history, strict vetting protocols, and national mission. <a href="{{ route('front.about') }}" class="fw-bold text-primary text-decoration-none">About Move Smoth <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>

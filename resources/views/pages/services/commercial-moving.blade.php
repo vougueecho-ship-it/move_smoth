@@ -171,7 +171,7 @@
                 </div>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-truck-moving text-accent me-2"></i> Relocating Your Home?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-truck-moving text-accent me-2"></i> Relocating Your Home?</p>
                     <p class="mb-0 small text-muted">If you are moving personal goods, apartments, or private single-family homes, explore our residential page. <a href="{{ route('front.service.residential') }}" class="fw-bold text-primary text-decoration-none">Explore Residential Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -216,12 +216,12 @@
                                     @endif
                                 </div>
                                 <div class="mover-directory-card-info-area">
-                                    <h4 class="mover-directory-card-title">
+                                    <h3 class="mover-directory-card-title">
                                         <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
                                             {{ $company->name }}
                                             <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
                                         </a>
-                                    </h4>
+                                    </h3>
                                     <div class="mover-directory-card-rating-row">
                                         <div class="mover-directory-card-stars">
                                             @php
@@ -344,7 +344,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-route text-accent me-2"></i> Moving Across the Country?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-route text-accent me-2"></i> Moving Across the Country?</p>
                     <p class="mb-0 small text-muted">If your business is opening a branch in another state, explore our state-to-state moving network. <a href="{{ route('front.service.long') }}" class="fw-bold text-primary text-decoration-none">Explore Long Distance Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -392,7 +392,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-boxes-packing text-accent me-2"></i> Professional Pack-up Needed?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-boxes-packing text-accent me-2"></i> Professional Pack-up Needed?</p>
                     <p class="mb-0 small text-muted">We provide full packing materials and dedicated boxes for all business files and office equipment. <a href="{{ route('front.service.packing') }}" class="fw-bold text-primary text-decoration-none">Explore Packing Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -485,7 +485,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-warehouse text-accent me-2"></i> Need Offsite Business Storage?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-warehouse text-accent me-2"></i> Need Offsite Business Storage?</p>
                     <p class="mb-0 small text-muted">We offer climate-controlled storage vaults for physical files, blueprints, and excess office furniture. <a href="{{ route('front.service.storage') }}" class="fw-bold text-primary text-decoration-none">Explore Storage Units <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>

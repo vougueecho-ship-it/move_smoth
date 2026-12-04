@@ -46,7 +46,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/movers_directory.css') }}?v=md10" rel="stylesheet">
+    <link href="{{ asset('css/pages/movers_directory.css') }}?v=md11" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -265,7 +265,7 @@
             @empty
                 <div class="md-empty-box">
                     <span class="md-empty-ico"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></span>
-                    <h2>No States Listed Yet</h2>
+                    <p class="md-empty-title">No States Listed Yet</p>
                     <p>Coverage will appear here once states are activated in the directory.</p>
                 </div>
             @endforelse

@@ -91,7 +91,7 @@
             <!-- Sidebar TOC -->
             <div class="col-lg-3 d-none d-lg-block legal-sidebar">
                 <div class="toc-card">
-                    <h5 class="fw-bold text-dark mb-3">Table of Contents</h5>
+                    <p class="fw-bold text-dark mb-3 legal-toc-title">Table of Contents</p>
                     <nav class="d-flex flex-column gap-1">
                         <a href="#section-1" class="toc-link">1. Acceptance of Terms</a>
                         <a href="#section-2" class="toc-link">2. Definitions of Key Terms</a>

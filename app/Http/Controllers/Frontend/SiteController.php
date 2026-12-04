@@ -247,6 +247,19 @@ class SiteController extends Controller
             ->withAvg('reviews', 'rating')
             ->paginate(10);
 
+        // When a state has no HQ-based companies yet, surface curated movers linked to this state.
+        if ($companies->total() === 0) {
+            $curatedIds = $topMovers->pluck('id')->merge($bottomMovers->pluck('id'))->filter()->unique()->values();
+            if ($curatedIds->isNotEmpty()) {
+                $companies = Company::whereIn('id', $curatedIds)
+                    ->where('is_active', true)
+                    ->withCount('reviews')
+                    ->withAvg('reviews', 'rating')
+                    ->orderByDesc('reviews_avg_rating')
+                    ->paginate(10);
+            }
+        }
+
         $cities = City::where('state_id', $stateModel->id)
             ->whereHas('content', fn($q) => $q->where('is_active', true)->whereNotNull('content'))
             ->with('content')
@@ -408,6 +421,18 @@ class SiteController extends Controller
         $companies = (clone $cityMatchedQuery)->orderByDesc('reviews_avg_rating')->paginate(10);
         if ($companies->total() === 0) {
             $companies = (clone $stateCompaniesQuery)->orderByDesc('reviews_avg_rating')->paginate(10);
+        }
+        // Curated city movers when no local/state HQ matches exist yet.
+        if ($companies->total() === 0) {
+            $curatedIds = $topMovers->pluck('id')->merge($bottomMovers->pluck('id'))->filter()->unique()->values();
+            if ($curatedIds->isNotEmpty()) {
+                $companies = Company::whereIn('id', $curatedIds)
+                    ->where('is_active', true)
+                    ->withCount('reviews')
+                    ->withAvg('reviews', 'rating')
+                    ->orderByDesc('reviews_avg_rating')
+                    ->paginate(10);
+            }
         }
 
         return view('pages.city_movers', compact('stateModel', 'cityModel', 'companies', 'cityName', 'stateName', 'topMovers', 'bottomMovers'));

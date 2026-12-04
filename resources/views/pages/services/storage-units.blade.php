@@ -192,7 +192,7 @@
                 </div>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-people-carry-box text-accent me-2"></i> Need Moving Assistance?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-people-carry-box text-accent me-2"></i> Need Moving Assistance?</p>
                     <p class="mb-0 small text-muted">We coordinate professional packing and moving services with all storage rentals. <a href="{{ route('front.service.local') }}" class="fw-bold text-primary text-decoration-none">Explore Local Moving <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -252,12 +252,12 @@
                                     @endif
                                 </div>
                                 <div class="mover-directory-card-info-area">
-                                    <h4 class="mover-directory-card-title">
+                                    <h3 class="mover-directory-card-title">
                                         <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
                                             {{ $company->name }}
                                             <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
                                         </a>
-                                    </h4>
+                                    </h3>
                                     <div class="mover-directory-card-rating-row">
                                         <div class="mover-directory-card-stars">
                                             @php
@@ -392,7 +392,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-box-open text-accent me-2"></i> Professional Packing Help</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-box-open text-accent me-2"></i> Professional Packing Help</p>
                     <p class="mb-0 small text-muted">We offer professional packing and crating services to protect your items while in storage. <a href="{{ route('front.service.packing') }}" class="fw-bold text-primary text-decoration-none">Explore Packing Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -426,7 +426,7 @@
                 <div class="storage-feature animate__animated animate__fadeInLeft">
                     <div class="storage-icon"><i class="fas fa-thermometer-half"></i></div>
                     <div>
-                        <h5 class="fw-bold mb-1">Climate Controlled</h5>
+                        <p class="fw-bold mb-1">Climate Controlled</p>
                         <p class="small text-muted mb-0">Constant temperature and humidity monitoring to protect wood, leather, and electronics from damage.</p>
                     </div>
                 </div>
@@ -434,7 +434,7 @@
                 <div class="storage-feature animate__animated animate__fadeInLeft animate__delay-1s">
                     <div class="storage-icon" style="background:#fefce8; color:#ca8a04;"><i class="fas fa-video"></i></div>
                     <div>
-                        <h5 class="fw-bold mb-1">24/7 Surveillance</h5>
+                        <p class="fw-bold mb-1">24/7 Surveillance</p>
                         <p class="small text-muted mb-0">High-definition monitoring, gated access, and on-site security personnel for safety.</p>
                     </div>
                 </div>
@@ -442,7 +442,7 @@
                 <div class="storage-feature animate__animated animate__fadeInLeft animate__delay-2s">
                     <div class="storage-icon" style="background:#eff6ff; color:#2563eb;"><i class="fas fa-truck-loading"></i></div>
                     <div>
-                        <h5 class="fw-bold mb-1">Pickup & Delivery</h5>
+                        <p class="fw-bold mb-1">Pickup & Delivery</p>
                         <p class="small text-muted mb-0">We can pick up your items, wrap them for storage, and deliver them when your new home is ready.</p>
                     </div>
                 </div>

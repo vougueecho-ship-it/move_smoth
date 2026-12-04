@@ -3,7 +3,7 @@
         <div class="ms-cta-box">
             <div class="ms-cta-copy">
                 <span class="ms-cta-kicker">Start your move</span>
-                <h2 class="ms-cta-title">Ready for a Smooth Move?</h2>
+                <p class="ms-cta-title">Ready for a Smooth Move?</p>
                 <p class="ms-cta-sub">Compare licensed movers, calculate your estimated moving cost in seconds, or speak with our moving specialists.</p>
 
                 <div class="ms-cta-actions">

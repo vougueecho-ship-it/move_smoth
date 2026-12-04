@@ -616,7 +616,8 @@
     margin: 0 auto;
 }
 
-.wr-empty h3 { margin: 0 0 6px; color: var(--wr-navy); }
+.wr-empty h3,
+.wr-empty .ms-rc-empty-title { margin: 0 0 6px; color: var(--wr-navy); font-size: 1.15rem; font-weight: 800; }
 .wr-empty p { margin: 0 0 18px; font-size: 0.9rem; color: var(--wr-muted); }
 
 /* ==========================================================================

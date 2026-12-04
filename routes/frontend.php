@@ -6,6 +6,7 @@ use App\Http\Controllers\Frontend\AuthController;
 // Main Pages
 Route::get('/', [SiteController::class, 'home'])->name('front.home');
 Route::get('/about', [SiteController::class, 'about'])->name('front.about');
+Route::view('/authors/jordan-blake', 'pages.author')->name('front.author.jordan');
 Route::get('/contact', [SiteController::class, 'contact'])->name('front.contact');
 Route::post('/contact', [SiteController::class, 'contactStore'])->name('front.contact.store');
 Route::get('/moving-cost-calculator', [SiteController::class, 'movingCostCalculator'])->name('front.calculator');

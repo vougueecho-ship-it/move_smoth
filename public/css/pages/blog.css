@@ -366,6 +366,7 @@
     margin-bottom: 20px;
 }
 
+.blg-grid-head h2,
 .blg-grid-head h3 { font-size: 1.32rem; font-weight: 800; margin: 0; }
 .blg-grid-head span { font-size: 0.82rem; font-weight: 700; color: var(--b-muted); }
 

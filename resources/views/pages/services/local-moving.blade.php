@@ -171,7 +171,7 @@
                 </div>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-search-location text-accent me-2"></i> Browse Verified Companies</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-search-location text-accent me-2"></i> Browse Verified Companies</p>
                     <p class="mb-0 small text-muted">You can also search our pre-screened directory of professional movers near you to compare ratings and read customer reviews. <a href="{{ route('front.movers') }}" class="fw-bold text-primary text-decoration-none">Browse Local Mover Directory <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -216,12 +216,12 @@
                                     @endif
                                 </div>
                                 <div class="mover-directory-card-info-area">
-                                    <h4 class="mover-directory-card-title">
+                                    <h3 class="mover-directory-card-title">
                                         <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
                                             {{ $company->name }}
                                             <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
                                         </a>
-                                    </h4>
+                                    </h3>
                                     <div class="mover-directory-card-rating-row">
                                         <div class="mover-directory-card-stars">
                                             @php
@@ -351,7 +351,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-warehouse text-accent me-2"></i> Need Temporary Storage?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-warehouse text-accent me-2"></i> Need Temporary Storage?</p>
                     <p class="mb-0 small text-muted">If your new apartment lease starts later, we coordinate secure, climate-controlled storage solutions to store your items temporarily. <a href="{{ route('front.service.storage') }}" class="fw-bold text-primary text-decoration-none">Explore Storage Units <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>
@@ -399,7 +399,7 @@
                 </ul>
 
                 <div class="cta-box-inline">
-                    <h5 class="fw-bold"><i class="fas fa-route text-accent me-2"></i> Moving Across State Lines?</h5>
+                    <p class="fw-bold mb-0"><i class="fas fa-route text-accent me-2"></i> Moving Across State Lines?</p>
                     <p class="mb-0 small text-muted">If you are relocating out of state, hourly local services do not apply. You will require specialized long-distance logistics and interstate authorities. <a href="{{ route('front.service.long') }}" class="fw-bold text-primary text-decoration-none">Explore Long Distance Services <i class="fas fa-chevron-right ms-1"></i></a></p>
                 </div>
             </div>

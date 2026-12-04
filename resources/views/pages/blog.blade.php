@@ -43,7 +43,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/blog.css') }}?v=blg13" rel="stylesheet">
+    <link href="{{ asset('css/pages/blog.css') }}?v=blg14" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -151,10 +151,10 @@
 
                         <div class="blg-feat-foot">
                             <div class="blg-author">
-                                <span class="blg-av">MS</span>
+                                <span class="blg-av">JB</span>
                                 <div>
-                                    <strong>Move Smoth Editorial</strong>
-                                    <small>Verified Relocation Team</small>
+                                    <strong><a href="{{ route('front.author.jordan') }}" style="color:inherit;text-decoration:none;">Jordan Blake</a></strong>
+                                    <small>Senior Moving Editor</small>
                                 </div>
                             </div>
                             <a href="{{ $featUrl }}" class="blg-read-btn">
@@ -168,7 +168,7 @@
             {{-- 3-COLUMN ARTICLE GRID --}}
             @if($blogs->count() > 0)
                 <div class="blg-grid-head">
-                    <h3>{{ $showFeatured ? 'Latest Relocation Guides' : 'Articles' }}</h3>
+                    <h2>{{ $showFeatured ? 'Latest Relocation Guides' : 'Articles' }}</h2>
                     <span>{{ $blogs->total() }} {{ $blogs->total() === 1 ? 'guide' : 'guides' }}</span>
                 </div>
 
@@ -199,7 +199,7 @@
                                 <p>{{ Str::limit(strip_tags($blog->content), 125) }}</p>
 
                                 <div class="blg-card-foot">
-                                    <span class="blg-card-auth"><b>MS</b> Move Smoth Team</span>
+                                    <span class="blg-card-auth"><b>JB</b> <a href="{{ route('front.author.jordan') }}">Jordan Blake</a></span>
                                     <a href="{{ $postUrl }}" class="blg-card-go">Read <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </div>

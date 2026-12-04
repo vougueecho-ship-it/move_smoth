@@ -11,6 +11,19 @@
                 <h4 class="fw-bold mb-0 text-primary"><i class="fas fa-edit me-2"></i> Edit Moving Company</h4>
             </div>
             <div class="card-body p-4 pt-2">
+                @if(session('error'))
+                    <div class="alert alert-danger rounded-3">{{ session('error') }}</div>
+                @endif
+                @if($errors->any())
+                    <div class="alert alert-danger rounded-3">
+                        <strong class="d-block mb-2">Update save nahi hui — ye fields theek karo:</strong>
+                        <ul class="mb-0 ps-3">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <form action="{{ route('admin.companies.update', $company->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
