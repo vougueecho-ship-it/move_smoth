@@ -151,7 +151,7 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Long Distance</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Best Long Distance Moving Companies & Interstate Movers</h1>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Long Distance Moving Companies & Interstate Movers@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
         <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare the best long-distance movers on pricing, reviews, and licensing—then request free interstate moving quotes.</p>
     </div>
 </section>

@@ -68,7 +68,7 @@
             <div class="blg-mast">
                 <div class="blg-mast-copy">
                     <span class="blg-kicker"><i class="fas fa-newspaper" aria-hidden="true"></i> Move Smoth Journal</span>
-                    <h1>Moving Guides, Cost Breakdowns &amp; Expert Tips</h1>
+                    <h1>Moving Guides, Cost Breakdowns &amp; Expert Tips@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
                     <p>Practical advice, real 2026 cost ranges, and step-by-step checklists written to help you plan a smooth, stress-free relocation.</p>
                 </div>
 

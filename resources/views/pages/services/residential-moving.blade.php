@@ -151,7 +151,7 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Residential Moving</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Best Residential Movers for Homes & Apartments</h1>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Residential Movers for Homes & Apartments@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
         <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare the best residential moving companies on reviews, ratings, and free estimates for house, condo, and apartment moves.</p>
     </div>
 </section>

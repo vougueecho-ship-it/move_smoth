@@ -151,7 +151,7 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Commercial Moving</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Best Commercial Moving Companies for Office Relocation</h1>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Commercial Moving Companies for Office Relocation@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
         <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare commercial movers for office moves and business relocation—quotes, ratings, COIs, and licensing from trusted specialists.</p>
     </div>
 </section>

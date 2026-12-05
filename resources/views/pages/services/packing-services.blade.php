@@ -151,7 +151,7 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Packing Services</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Best Packing Services from Trusted Moving Companies</h1>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Packing Services from Trusted Moving Companies@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
         <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare professional packers and full packing services—ratings, rates, and free estimates from trusted movers near you.</p>
     </div>
 </section>

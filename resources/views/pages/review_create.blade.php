@@ -37,7 +37,7 @@
                         </span>
                     </div>
 
-                    <h1>Find Your Mover by <span>Location</span> &amp; Rate</h1>
+                    <h1>Find Your Mover by <span>Location</span> &amp; Rate@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
                     <p class="wr-cmd-sub">
                         Start typing a company name, city, or USDOT number — or click any pin on the map to filter movers instantly.
                     </p>

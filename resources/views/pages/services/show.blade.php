@@ -124,7 +124,7 @@
                         <span class="sr-badge-cat">{{ $service['hero_kicker'] }}</span>
                     </div>
 
-                    <h1>{{ $service['hero_title'] }}</h1>
+                    <h1>{{ $service['hero_title'] }}@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
                     <p class="sr-hero-sub">{{ $service['hero_sub'] }}</p>
 
                     <div class="sr-hero-proof">

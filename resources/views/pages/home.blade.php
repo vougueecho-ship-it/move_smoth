@@ -15,7 +15,7 @@
 <!-- Hero — Instant Move Planner (same layout; only bg + swap + truck logic) -->
 <section class="hero-section ms-hero">
     <div class="ms-hero-bg" aria-hidden="true">
-        <img src="{{ asset('images/ms-hero-bg-v2.jpg') }}" alt="" class="ms-hero-photo" width="1600" height="900" fetchpriority="high">
+        <img src="{{ asset('images/ms-hero-bg-v2.jpg') }}" alt="Movers loading a truck for a home move" class="ms-hero-photo" width="1600" height="900" fetchpriority="high">
         <div class="ms-hero-shade"></div>
     </div>
 

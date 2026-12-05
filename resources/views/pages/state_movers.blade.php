@@ -183,7 +183,7 @@
                         <span class="sm-badge-guide">State Moving Guide · 2026</span>
                     </div>
 
-                    <h1>{{ $stateModel->heading ?? 'Best Moving Companies in ' . $stateName }}</h1>
+                    <h1>{{ $stateModel->heading ?? 'Best Moving Companies in ' . $stateName }}@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
                     <p class="sm-hero-sub">
                         Compare FMCSA-licensed movers, read verified customer reviews, and calculate your moving cost across every county and metro area in {{ $stateName }}.
                     </p>

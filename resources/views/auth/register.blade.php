@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('title', 'Create Your Move Smoth Account')
-@section('meta_robots', 'noindex, nofollow')
+@section('meta_robots', 'noindex, follow')
 
 @section('content')
 <section class="py-5 bg-light" style="min-height: 80vh; display: flex; align-items: center;">

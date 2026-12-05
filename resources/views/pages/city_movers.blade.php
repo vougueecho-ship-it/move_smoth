@@ -189,7 +189,7 @@
                         <span class="cty-pill-ver"><i class="fas fa-shield-halved" aria-hidden="true"></i> FMCSA Checked · 2026</span>
                     </div>
 
-                    <h1>{{ $cityHeading }}</h1>
+                    <h1>{{ $cityHeading }}@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
                     <p class="cty-hero-sub">
                         Compare top-rated local and interstate moving companies serving {{ $cityName }}. Review verified ratings, active USDOT licenses, and get free written estimates.
                     </p>

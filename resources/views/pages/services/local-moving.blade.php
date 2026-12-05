@@ -151,7 +151,7 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Local Moving</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Best Local Movers & Moving Companies Near You</h1>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Local Movers & Moving Companies Near You@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
         <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare the best local movers on pricing, reviews, and credentials—then request free estimates for your apartment or home move.</p>
     </div>
 </section>

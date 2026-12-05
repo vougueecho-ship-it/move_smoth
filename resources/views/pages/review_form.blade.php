@@ -3,7 +3,7 @@
 @section('title', 'Rate ' . $company->name . ' | Leave a Review | Move Smoth')
 @section('meta_description', \Illuminate\Support\Str::limit('Leave an honest review of ' . $company->name . ($company->city ? ' in ' . $company->city : '') . '. Share your move experience on Move Smoth.', 155, ''))
 @section('og_description', \Illuminate\Support\Str::limit('Rate ' . $company->name . ' and share your moving experience on Move Smoth.', 140, ''))
-@section('meta_robots', 'noindex, nofollow')
+@section('meta_robots', 'noindex, follow')
 
 @section('custom_styles')
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">

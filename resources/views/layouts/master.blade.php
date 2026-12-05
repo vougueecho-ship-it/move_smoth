@@ -40,6 +40,36 @@
         $ogDesc    = \Illuminate\Support\Str::limit($ogDescRaw !== '' ? $ogDescRaw : $pageDesc, 140, '');
         $ogType    = trim($__env->yieldContent('og_type')) ?: 'website';
 
+        $pageNumForMeta = max(1, (int) request()->query('page', 1));
+        $isFilterQueryEarly = request()->hasAny(['q', 'search', 'category', 'state', 'sort']);
+        if ($pageNumForMeta > 1 && !$isFilterQueryEarly) {
+            $pageLabel = 'Page ' . $pageNumForMeta;
+            $withPage = function (string $value, int $max) use ($pageLabel): string {
+                $base = trim(preg_replace('/\s*\|\s*Move Smoth\s*$/i', '', $value));
+                $base = trim(preg_replace('/\s*\|\s*Page\s+\d+\s*$/i', '', $base));
+                $suffix = ' | ' . $pageLabel . ' | Move Smoth';
+                $room = max(12, $max - mb_strlen($suffix));
+                return rtrim(\Illuminate\Support\Str::limit($base, $room, '')) . $suffix;
+            };
+            $pageTitle = $withPage($pageTitle, 60);
+            $pageDesc = \Illuminate\Support\Str::limit(trim($pageDesc) . ' ' . $pageLabel . '.', 145, '');
+            $ogTitle = $withPage($ogTitle, 60);
+            $ogDesc = \Illuminate\Support\Str::limit(trim($ogDesc) . ' ' . $pageLabel . '.', 140, '');
+        }
+
+        if (mb_strlen($pageTitle) > 60) {
+            $pageTitle = rtrim(\Illuminate\Support\Str::limit($pageTitle, 60, ''));
+        }
+        if (mb_strlen($pageDesc) > 145) {
+            $pageDesc = rtrim(\Illuminate\Support\Str::limit($pageDesc, 145, ''));
+        }
+        if (mb_strlen($ogTitle) > 60) {
+            $ogTitle = rtrim(\Illuminate\Support\Str::limit($ogTitle, 60, ''));
+        }
+        if (mb_strlen($ogDesc) > 140) {
+            $ogDesc = rtrim(\Illuminate\Support\Str::limit($ogDesc, 140, ''));
+        }
+
         $robots = 'index, follow';
         // Only filter/search result URLs — not the main /movers/search landing page
         if (request()->hasAny(['q', 'search', 'category', 'state', 'sort'])) {
