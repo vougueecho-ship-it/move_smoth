@@ -502,7 +502,7 @@
                                         <p class="ms-cp-rv-text">
                                             <span class="ms-cp-rv-short">{{ \Illuminate\Support\Str::limit($rvComment, 220, '...') }}</span>
                                             <span class="ms-cp-rv-full" hidden>{{ $rvComment }}</span>
-                                            <button type="button" class="ms-cp-rv-more" onclick="toggleReviewText(this)" aria-expanded="false">Read more</button>
+                                            <button type="button" class="ms-cp-rv-more" onclick="toggleReviewText(this)" aria-expanded="false">Show full review</button>
                                         </p>
                                     @else
                                         <p class="ms-cp-rv-text">{{ $rvComment }}</p>
@@ -1135,7 +1135,7 @@ function toggleReviewText(btn) {
     shortEl.hidden = !expanded;
     fullEl.hidden = expanded;
     btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-    btn.textContent = expanded ? 'Read more' : 'Show less';
+    btn.textContent = expanded ? 'Show full review' : 'Show less';
 }
 </script>
 @endsection

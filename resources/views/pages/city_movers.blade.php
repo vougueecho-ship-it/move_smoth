@@ -320,7 +320,7 @@
 
                                     <div class="cty-sc-cta">
                                         <a href="{{ route('front.contact-mover', $company->slug) }}" class="cty-btn-orange">Free Quote</a>
-                                        <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out">Profile</a>
+                                        <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out">View {{ $company->name }} profile</a>
                                     </div>
                                 </article>
                             @endforeach
@@ -376,7 +376,7 @@
                                                 <small>{{ $company->reviews_count }} {{ $company->reviews_count == 1 ? 'review' : 'reviews' }}</small>
                                             </div>
                                             <div class="cty-di-btns">
-                                                <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out cty-btn-sm">Profile</a>
+                                                <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out cty-btn-sm">View {{ $company->name }} profile</a>
                                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="cty-btn-orange cty-btn-sm">Get Quote</a>
                                             </div>
                                         </div>

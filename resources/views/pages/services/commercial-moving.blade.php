@@ -2,6 +2,7 @@
 
 @section('title', 'Best Commercial Movers 2026 | Office Relocation Pros')
 @section('meta_description', 'Compare the best commercial moving companies for office & business relocation. Check licensing, COIs, and ratings—then request free commercial relocation quotes.')
+@section('og_description', 'Compare commercial movers for office moves—licensing, COIs, ratings, and free quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -243,7 +244,7 @@
                                 </div>
                             </div>
                             <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">View {{ $company->name }} profile</a>
                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
                             </div>
                         </div>
@@ -548,7 +549,7 @@
         </div>
 
         <div class="text-center mt-5">
-            <p class="text-body">Want to read more about our background-checked crew screening and licensing details? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">Learn More About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
+            <p class="text-body">Want details on our crew screening and licensing standards? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
         </div>
     </div>
 </section>

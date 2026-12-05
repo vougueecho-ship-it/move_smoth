@@ -1,6 +1,9 @@
 @extends('layouts.master')
 
-@section('title', 'Privacy Policy | MoveSmoth')
+@section('title', 'Privacy Policy | How Move Smoth Protects Your Data')
+@section('meta_description', 'Read how Move Smoth collects, uses, and protects your personal data when you request quotes, compare movers, or contact support.')
+@section('og_description', 'How Move Smoth handles personal data for quote requests, reviews, and support.')
+@section('og_title', 'Privacy Policy | Move Smoth')
 
 @section('custom_styles')
 <style>
@@ -119,162 +122,160 @@
                     <p class="text-muted mb-4">Effective Date: June 04, 2026 | Last Updated: June 04, 2026</p>
                     <hr class="mb-5">
 
-                    <p class="lead text-dark">Welcome to MoveSmoth. We respect your personal privacy and are fully committed to protecting the integrity, confidentiality, and security of all personal data that you share with us. This Privacy Policy is designed to provide you with a clear, comprehensive, and legally robust explanation of how we collect, process, maintain, protect, and share your personal information when you use our website, digital platform, moving cost calculators, comparison grids, and related customer support systems.</p>
+                    <p class="lead text-dark">Welcome to MoveSmoth. We care about your privacy. This Privacy Policy explains how we collect, use, protect, and share your personal information when you use our website, calculators, quote tools, and support channels.</p>
 
-                    <p>By accessing or interacting with the MoveSmoth website, completing dynamic moving estimate requests, comparing listing credentials of registered moving companies, writing reviews, or contacting us through any online interface, you acknowledge that you have read and understood the terms of this Privacy Policy. If you do not agree with the terms and practices outlined below, you must immediately discontinue your use of our platforms and services.</p>
+                    <p>By using MoveSmoth.com, requesting quotes, comparing movers, writing reviews, or contacting us, you agree to this Privacy Policy. If you do not agree, please stop using our site and services.</p>
 
                     <!-- Section 1 -->
                     <h2 id="section-1">1. Introduction and Scope of Policy</h2>
-                    <p>MoveSmoth (referred to herein as "MoveSmoth," "we," "our," or "us") operates a comprehensive consumer relocation logistics directory, rating database, and moving quote coordination system. Our platform serves as an information conduit, connecting individual consumers (referred to as "users," "you," or "your") with registered, licensed, and independent professional moving service providers (referred to as "Movers," "Moving Companies," or "Service Providers").</p>
-                    <p>This Privacy Policy applies strictly to data collected directly via the MoveSmoth website (MoveSmoth.com), its subdomains, customer inquiry web forms, database services, API endpoints, email correspondence, and telephone communications conducted under the authorization of MoveSmoth. This Policy does not apply to the operations, personnel, websites, or data management policies of any independent Moving Company. Once your information is transferred to a Mover for the purpose of compiling a quote, that Mover becomes an independent data controller, and their own privacy terms govern the handling of your data. We highly encourage you to review the privacy documentation of any selected Mover before signing a contract.</p>
+                    <p>MoveSmoth ("MoveSmoth," "we," "our," or "us") runs a moving directory and quote tools. We help people ("users," "you," or "your") find licensed independent movers ("Movers," "Moving Companies," or "Service Providers").</p>
+                    <p>This Policy covers data we collect on MoveSmoth.com, our forms, emails, and phone support. It does <strong>not</strong> cover how independent Movers handle your data. After we send your details for a quote, that Mover follows its own privacy rules. Please read their policy before you hire them.</p>
 
                     <!-- Section 2 -->
                     <h2 id="section-2">2. Definitions and Key Interpretations</h2>
-                    <p>To ensure total transparency throughout this document, the following definitions are established in compliance with prevailing data privacy regulations, including the European Union's General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA/CPRA):</p>
+                    <p>These terms help you read this Policy. They follow rules such as the GDPR and California’s CCPA/CPRA:</p>
                     <ul>
-                        <li><strong>Personal Data / Personal Information:</strong> Any information relating to an identified or identifiable natural person. This includes names, email addresses, phone numbers, dynamic IP addresses, coordinates, postal addresses, USDOT licensing associations, and moving inventory specifications.</li>
-                        <li><strong>Processing:</strong> Any operation performed on Personal Data, such as collection, recording, classification, structuring, storage, adaptation, retrieval, consultation, dissemination, sharing, or erasure.</li>
-                        <li><strong>Data Controller:</strong> The natural or legal person who determines the purposes and means of processing Personal Data. MoveSmoth acts as a Data Controller for the database and platform inputs you submit.</li>
-                        <li><strong>Data Processor:</strong> Any third-party service provider processing Personal Data on behalf of the Data Controller. This includes cloud server hostings, email dispatch relays, and telemetry platforms.</li>
-                        <li><strong>Mover Leads / Direct Requests:</strong> The relocation details (such as route zip codes, volume size, target date, and contact credentials) submitted by a user to secure moving quotes from verified providers.</li>
+                        <li><strong>Personal Data / Personal Information:</strong> Details that can identify you. Examples: name, email, phone, IP address, postal address, and move details.</li>
+                        <li><strong>Processing:</strong> Any use of Personal Data. Examples: collect, store, share, or delete.</li>
+                        <li><strong>Data Controller:</strong> Who decides why and how data is used. MoveSmoth is the controller for data you submit on our platform.</li>
+                        <li><strong>Data Processor:</strong> A vendor that handles data for us. Examples: cloud hosts, email tools, and analytics tools.</li>
+                        <li><strong>Mover Leads / Direct Requests:</strong> Move details you send to get quotes. Examples: ZIP codes, home size, move date, and contact info.</li>
                     </ul>
 
                     <!-- Section 3 -->
                     <h2 id="section-3">3. Detailed Breakdown of Information We Collect</h2>
-                    <p>Depending on how you interact with our platform, we collect several categories of information to help optimize your planning and coordinate verified logistics. This collection is divided into three primary categories:</p>
+                    <p>We collect information in three ways, based on how you use the site:</p>
                     
                     <h3>3.1 Information You Provide to Us Voluntarily</h3>
-                    <p>When you utilize our interactive cost calculators, register a company listing, write consumer reviews, or submit support tickets, you manually input data. This contains:</p>
+                    <p>You may share data when you use calculators, list a company, write a review, or contact support. This can include:</p>
                     <ul>
-                        <li><strong>Contact Details:</strong> Your full name, telephone number, and email address. This is required so that we can communicate transaction summaries and share quote responses.</li>
-                        <li><strong>Relocation Coordinates:</strong> Your current location origin (specifically ZIP code, city, and state) and your destination target (ZIP code, city, state, or country).</li>
-                        <li><strong>Move Parameters:</strong> The size of your home (e.g., 1-bedroom apartment, 3-bedroom house), number of rooms, total volume or weight estimates, desired moving date, packing service choices (full-service, labor-only), and storage unit preferences.</li>
-                        <li><strong>Custom Messages:</strong> Special instructions, fragile items descriptions, and delivery specifications written into text fields.</li>
-                        <li><strong>User Reviews:</strong> Ratings, textual feedback, and documentation detailing your experience with specific Movers.</li>
+                        <li><strong>Contact Details:</strong> Name, phone, and email so we can send quote updates.</li>
+                        <li><strong>Relocation Coordinates:</strong> Origin and destination ZIP, city, and state.</li>
+                        <li><strong>Move Parameters:</strong> Home size, rooms, weight estimates, move date, packing needs, and storage needs.</li>
+                        <li><strong>Custom Messages:</strong> Notes about fragile items or delivery needs.</li>
+                        <li><strong>User Reviews:</strong> Ratings and comments about Movers.</li>
                     </ul>
 
                     <h3>3.2 Information Collected Automatically Through Technology</h3>
-                    <p>As you navigate our pages, our servers automatically collect telemetry data using tracking mechanisms. This includes:</p>
+                    <p>When you browse, our systems may collect:</p>
                     <ul>
-                        <li><strong>Device and Connection Metrics:</strong> Your IP address, browser type and version, browser language settings, operating system, and hardware configuration.</li>
-                        <li><strong>Usage Telemetry:</strong> Referral sources, page view histories, time spent on individual comparison grids, click counts, navigation patterns, search query history, and date/time stamps.</li>
-                        <li><strong>Geolocation Data:</strong> Broad location parameters derived from IP addresses to pre-populate closest regional cities.</li>
+                        <li><strong>Device and Connection Metrics:</strong> IP address, browser, language, and device type.</li>
+                        <li><strong>Usage Telemetry:</strong> Pages viewed, time on page, clicks, search terms, and timestamps.</li>
+                        <li><strong>Geolocation Data:</strong> Approximate location from your IP to suggest nearby cities.</li>
                     </ul>
 
                     <h3>3.3 Information Acquired from External Third Parties</h3>
-                    <p>We routinely verify the operational standards of registered movers. This involves acquiring database details from:
-                        Federal Motor Carrier Safety Administration (FMCSA) registration systems, USDOT certification archives, business registration registries, and public review aggregators.
-                    </p>
+                    <p>We check mover records from sources such as FMCSA, USDOT databases, business registries, and public review sites.</p>
 
                     <!-- Section 4 -->
                     <h2 id="section-4">4. Legitimate Legal Bases for Processing Data</h2>
-                    <p>If you reside within the European Economic Area (EEA), United Kingdom (UK), or jurisdictions with similar legal protections, we only collect and process your Personal Data where we have valid legal bases to do so. Under Article 6 of the GDPR, these bases include:</p>
+                    <p>If you live in the EEA, UK, or a place with similar laws, we process Personal Data only when we have a valid reason. Under GDPR Article 6, those reasons include:</p>
                     <ol>
-                        <li><strong>Performance of a Contract:</strong> Processing is necessary to deliver the services you request. When you request a quote, we process and share your move parameters to establish pre-contractual price estimates with Movers.</li>
-                        <li><strong>Consent:</strong> You have given clear, explicit consent for us to process your data for specific actions, such as sending marketing newsletters or utilizing non-essential tracking cookies. You have the right to withdraw consent at any time.</li>
-                        <li><strong>Legitimate Interests:</strong> Processing is required for our legitimate business operations, provided these interests do not override your fundamental rights. This includes analyzing site usage to improve the comparison interface, debugging server errors, preventing fraudulent quote submissions, and ensuring platform security.</li>
-                        <li><strong>Legal Obligations:</strong> Processing is required to comply with statutory mandates, such as tax regulations, corporate auditing, or responding to court orders.</li>
+                        <li><strong>Performance of a Contract:</strong> We need the data to provide the service you asked for, such as sending your move details for quotes.</li>
+                        <li><strong>Consent:</strong> You clearly agree to a use, such as newsletters or optional cookies. You can withdraw consent at any time.</li>
+                        <li><strong>Legitimate Interests:</strong> We need the data to run and improve the site, fix errors, stop fraud, and keep the platform secure—as long as this does not override your rights.</li>
+                        <li><strong>Legal Obligations:</strong> We must follow the law, such as tax rules or court orders.</li>
                     </ol>
 
                     <!-- Section 5 -->
                     <h2 id="section-5">5. Detailed Explanation of How We Use Your Data</h2>
-                    <p>We use the data we collect for various business and commercial purposes. These applications are designed to save you time and maximize transparency. Specific uses include:</p>
+                    <p>We use your data to help you plan a move and keep the site working. We use it to:</p>
                     <ul>
-                        <li><strong>Quote Facilitation & Connection:</strong> Transmitting your moving parameters and contact coordinates directly to the verified Movers you select or match with in order to compile and deliver binding or non-binding moving estimates.</li>
-                        <li><strong>Platform Maintenance & Enhancement:</strong> Operating our web systems, rendering the comparison tool, improving the search database, and developing new features like automated volume estimators.</li>
-                        <li><strong>Customer Support:</strong> Answering inquiries, resolving issues with forms, verifying reviews, and troubleshooting account login issues.</li>
-                        <li><strong>User Communications:</strong> Sending automated email confirmations for lead submissions, system notifications, sitemap updates, and promotional deals matching your relocation path (where permitted).</li>
-                        <li><strong>Fraud Mitigation & Compliance:</strong> Monitoring for bot activity, detecting duplicate reviews, verifying USDOT database registrations, and protecting the security of our infrastructure.</li>
+                        <li><strong>Quote Facilitation & Connection:</strong> Send your move details and contact info to Movers you choose so they can reply with estimates.</li>
+                        <li><strong>Platform Maintenance & Enhancement:</strong> Run the site, improve search and comparison tools, and build useful features.</li>
+                        <li><strong>Customer Support:</strong> Answer questions, fix form issues, check reviews, and help with logins.</li>
+                        <li><strong>User Communications:</strong> Send quote confirmations, important notices, and (when allowed) offers related to your move.</li>
+                        <li><strong>Fraud Mitigation & Compliance:</strong> Spot bots, stop fake reviews, check USDOT records, and protect the site.</li>
                     </ul>
 
                     <!-- Section 6 -->
                     <h2 id="section-6">6. Sharing and Disclosure of Information</h2>
-                    <p>We do not sell, rent, or lease your personal contact information to third-party marketing companies. We share your information only under the following limited, secure conditions:</p>
+                    <p>We do not sell, rent, or lease your contact info to marketing companies. We share data only in these cases:</p>
 
                     <h3>6.1 Authorized Moving Service Providers</h3>
-                    <p>When you select moving companies on our Comparison Page or search directory and click "Get Quote," you authorize us to transmit your name, phone number, email address, route coordinates, and move size to those specific Movers. This allows them to contact you directly with accurate cost summaries. These Movers are strictly prohibited from using your contact details for any purpose other than providing quote estimates and scheduling services.</p>
+                    <p>When you click “Get Quote,” you allow us to send your name, phone, email, route, and move size to those Movers. They may contact you about quotes and scheduling only. They may not use your details for other purposes.</p>
 
                     <h3>6.2 External Third-Party Vendors and Subcontractors</h3>
-                    <p>We utilize trusted Data Processors to support our operations. These vendors operate under strict data protection agreements and cannot use your data for independent purposes. They include cloud hosting platforms, database managers, SMTP email servers, mapping and ZIP code autocomplete APIs, and website telemetry tools.</p>
+                    <p>We use trusted vendors under data-protection agreements. They may not use your data for their own marketing. Examples: hosting, email delivery, map/ZIP tools, and analytics.</p>
 
                     <h3>6.3 Legal Compliance, Enforcement, and Emergency Scenarios</h3>
-                    <p>We may disclose your Personal Data if required by federal or local law, subpoena, or regulatory inquiry, or if we believe in good faith that disclosure is necessary to comply with legal actions, protect the safety of our users, prevent fraud, or defend MoveSmoth's intellectual property rights.</p>
+                    <p>We may share data if the law requires it, or if we believe we must do so to protect users, stop fraud, or defend MoveSmoth’s rights.</p>
 
                     <h3>6.4 Corporate Reorganization and Business Transitions</h3>
-                    <p>In the event of a merger, acquisition, corporate restructuring, asset sale, or bankruptcy, your personal information may be transferred as part of the business assets to the acquiring entity. You will be notified via email or a prominent notice on our website of any change in ownership or usage rights.</p>
+                    <p>If MoveSmoth is sold, merged, or reorganized, your data may transfer with the business. We will notify you by email or a clear notice on the site.</p>
 
                     <!-- Section 7 -->
                     <h2 id="section-7">7. Comprehensive Cookie and Tracking Technologies</h2>
-                    <p>MoveSmoth utilizes cookies, tracking pixels, local storage, and similar technologies to enhance page navigation, keep comparison slots populated during your session, remember search histories, and gather usage metrics. We compile aggregate data to understand which articles, calculator tools, and moving directories are most popular.</p>
-                    <p>For a detailed breakdown of the cookies we use, their retention duration, and instructions on how you can manage or opt-out of tracking, please consult our full, dedicated <a href="{{ route('front.cookies') }}">Cookie Policy</a>.</p>
+                    <p>We use cookies and similar tools to keep the site working, remember your searches, and see which pages help users most.</p>
+                    <p>For full cookie details and opt-out steps, read our <a href="{{ route('front.cookies') }}">Cookie Policy</a>.</p>
 
                     <!-- Section 8 -->
                     <h2 id="section-8">8. International Cross-Border Data Transfers</h2>
-                    <p>MoveSmoth is operated and hosted in the United States. If you access our platform from Canada, Europe, or other international regions, please be aware that the information we collect will be transferred to and processed in the United States, where data protection standards may differ from your home country. By utilizing our services, you consent to this transfer, storage, and processing. We implement Standard Contractual Clauses (SCCs) approved by the European Commission where applicable to ensure data remains protected.</p>
+                    <p>MoveSmoth is hosted in the United States. If you visit from another country, your data may be processed in the U.S. Privacy rules there may differ from your home country. By using the site, you agree to this transfer. Where needed, we use European Commission Standard Contractual Clauses (SCCs).</p>
 
                     <!-- Section 9 -->
                     <h2 id="section-9">9. Strategic Data Security Safeguards</h2>
-                    <p>The security of your personal data is a top priority for MoveSmoth. We implement and maintain appropriate technical, organizational, and administrative safeguards to protect your personal data from unauthorized access, accidental loss, alteration, destruction, or disclosure. These measures include:</p>
+                    <p>We take steps to protect your data from unauthorized access, loss, or misuse. These steps include:</p>
                     <ul>
-                        <li>Using Transport Layer Security (TLS/SSL) encryption for all web pages and data collection forms.</li>
-                        <li>Storing database records on secure cloud environments protected by advanced firewalls.</li>
-                        <li>Restricting access to customer details to authorized MoveSmoth personnel who require that data to support platform operations.</li>
-                        <li>Conducting regular audits of our code, database access control layers, and hosting protocols to patch potential vulnerabilities.</li>
+                        <li>TLS/SSL encryption on pages and forms.</li>
+                        <li>Secure cloud storage with firewalls.</li>
+                        <li>Access limited to staff who need the data to do their job.</li>
+                        <li>Regular checks of code, access controls, and hosting setup.</li>
                     </ul>
-                    <p>Please note, however, that no method of transmission over the internet or method of electronic storage is 100% secure. While we strive to use industry-standard means to protect your information, we cannot guarantee absolute security.</p>
+                    <p>No online system is fully risk-free. We use strong industry practices, but we cannot promise perfect security.</p>
 
                     <!-- Section 10 -->
                     <h2 id="section-10">10. Data Retention Policies and Archiving</h2>
-                    <p>We retain your Personal Data only for as long as is necessary to fulfill the specific purposes for which it was collected, as detailed in this policy, or to comply with legal, accounting, tax, or regulatory requirements. Specifically:</p>
+                    <p>We keep Personal Data only as long as needed for the reasons in this Policy, or as the law requires:</p>
                     <ul>
-                        <li><strong>Mover Leads / Quote Details:</strong> Retained for a standard period of 24 months to support dispute resolutions, verify quote transactions, and compile long-term regional moving cost trends. After 24 months, contact credentials are anonymized.</li>
-                        <li><strong>Platform Analytics:</strong> Kept in aggregate form indefinitely, but individual session IP records are deleted or anonymized within 90 days.</li>
-                        <li><strong>User Reviews:</strong> Retained as long as the MoveSmoth directory is active, unless the user requests deletion.</li>
+                        <li><strong>Mover Leads / Quote Details:</strong> Kept for about 24 months for support and trend checks. Contact details are then anonymized.</li>
+                        <li><strong>Platform Analytics:</strong> Aggregated stats may be kept longer. Individual IP session data is deleted or anonymized within 90 days.</li>
+                        <li><strong>User Reviews:</strong> Kept while the directory is live, unless you ask us to delete them.</li>
                     </ul>
 
                     <!-- Section 11 -->
                     <h2 id="section-11">11. Your Comprehensive Legal Privacy Rights</h2>
-                    <p>Depending on your geographic location and local jurisdiction, you possess specific statutory rights regarding your Personal Data. We are committed to honoring these rights for all users:</p>
+                    <p>Your rights depend on where you live. We aim to honor these rights for all users:</p>
 
                     <h3>11.1 Rights Under the General Data Protection Regulation (GDPR)</h3>
-                    <p>If you reside within the European Union or United Kingdom, you have the following rights under the GDPR:</p>
+                    <p>If you live in the EU or UK, you may:</p>
                     <ul>
-                        <li><strong>Right of Access:</strong> You can request a copy of the personal data we hold about you.</li>
-                        <li><strong>Right to Rectification:</strong> You can request that we correct inaccurate or incomplete details.</li>
-                        <li><strong>Right to Erasure ("Right to be Forgotten"):</strong> You can request the permanent deletion of your data under specific conditions.</li>
-                        <li><strong>Right to Restriction:</strong> You can request that we suspend processing your data while we investigate disputes.</li>
-                        <li><strong>Right to Data Portability:</strong> You can request that we export your data in a structured, machine-readable format.</li>
-                        <li><strong>Right to Object:</strong> You can object to processing based on legitimate interests or direct marketing.</li>
+                        <li><strong>Right of Access:</strong> Ask for a copy of your data.</li>
+                        <li><strong>Right to Rectification:</strong> Ask us to fix wrong or incomplete data.</li>
+                        <li><strong>Right to Erasure ("Right to be Forgotten"):</strong> Ask us to delete your data when the law allows.</li>
+                        <li><strong>Right to Restriction:</strong> Ask us to pause processing while we review a dispute.</li>
+                        <li><strong>Right to Data Portability:</strong> Ask for your data in a common file format.</li>
+                        <li><strong>Right to Object:</strong> Object to certain processing, including marketing.</li>
                     </ul>
 
                     <h3>11.2 Rights Under the California Consumer Privacy Act (CCPA/CPRA)</h3>
-                    <p>If you are a California resident, you possess the following rights:</p>
+                    <p>If you live in California, you may:</p>
                     <ul>
-                        <li><strong>Right to Know:</strong> You can request details about the categories of personal data collected, shared, or disclosed over the past 12 months.</li>
-                        <li><strong>Right to Delete:</strong> You can request deletion of personal information collected from you.</li>
-                        <li><strong>Right to Correct:</strong> You can request correction of inaccurate personal data.</li>
-                        <li><strong>Right to Opt-Out of Sale or Sharing:</strong> MoveSmoth does not sell your personal data for money. However, sharing data for targeted ads can be opted out of by contacting us.</li>
-                        <li><strong>Right to Non-Discrimination:</strong> We will not deny services or charge different rates if you exercise your privacy rights.</li>
+                        <li><strong>Right to Know:</strong> Ask what personal data we collected, shared, or disclosed in the past 12 months.</li>
+                        <li><strong>Right to Delete:</strong> Ask us to delete personal information we collected from you.</li>
+                        <li><strong>Right to Correct:</strong> Ask us to fix inaccurate personal data.</li>
+                        <li><strong>Right to Opt-Out of Sale or Sharing:</strong> We do not sell your data for money. You can contact us to opt out of sharing used for ads.</li>
+                        <li><strong>Right to Non-Discrimination:</strong> We will not deny service or charge different prices because you used your privacy rights.</li>
                     </ul>
 
                     <h3>11.3 Rights for Residents of Other US States</h3>
-                    <p>Residents of Virginia (VCDPA), Colorado (CPA), Connecticut (CTDPA), Utah (UCPA), and Texas (TDPSA) possess comparable consumer data protection rights, including the right to access, correct, delete, export, and opt-out of targeted advertising. To exercise any of these rights, please follow the steps outlined in the contact section below.</p>
+                    <p>Residents of Virginia, Colorado, Connecticut, Utah, and Texas have similar rights to access, correct, delete, export, and opt out of targeted ads. Use the contact details below to make a request.</p>
 
                     <!-- Section 12 -->
                     <h2 id="section-12">12. Children's Privacy Rights and Age Restrictions</h2>
-                    <p>MoveSmoth is designed exclusively for adults planning household relocations. We do not knowingly solicit, collect, or process information from children under the age of 16. If we discover that we have accidentally collected personal data from a child under 16 without verified parental consent, we will delete that data from our active systems immediately. If you believe a child has provided us with personal information, please contact our support team.</p>
+                    <p>MoveSmoth is for adults planning a move. We do not knowingly collect data from children under 16. If we learn we collected a child’s data without parental consent, we will delete it. Contact us if you think a child shared personal information with us.</p>
 
                     <!-- Section 13 -->
                     <h2 id="section-13">13. Hyperlinks to External Third-Party Web Portals</h2>
-                    <p>Our comparison tools, mover profile grids, and blog articles contain links to external websites, including the direct websites of registered Movers. MoveSmoth does not monitor, control, or take responsibility for the content, security, or data handling practices of these external sites. Clicking an external link is done at your own risk, and we recommend reviewing their respective privacy policies.</p>
+                    <p>Our site may link to other websites, including Mover sites. We do not control those sites or their privacy practices. Clicking an external link is at your own risk. Please read their privacy policies.</p>
 
                     <!-- Section 14 -->
                     <h2 id="section-14">14. Amendments and Revisions to This Policy</h2>
-                    <p>We reserve the right to amend, update, or revise this Privacy Policy at any time to reflect changes in our database tools, service offerings, business operations, or statutory requirements. When updates are published, we will revise the "Last Updated" date at the top of this page. If the changes are material, we will post a prominent notice on our homepage or send an email notification to registered users. We recommend checking this page periodically to stay informed.</p>
+                    <p>We may update this Privacy Policy when our tools, services, or the law change. We will change the “Last Updated” date at the top. For major changes, we may post a notice on the homepage or email registered users. Please check this page from time to time.</p>
 
                     <!-- Section 15 -->
                     <h2 id="section-15">15. Contacting Our Data Protection Officer</h2>
-                    <p>If you have any questions, concerns, comments, or complaints regarding this Privacy Policy, or if you wish to exercise your legal privacy rights (such as submitting an access or deletion request), please contact our Data Protection Officer (DPO) using the details below:</p>
+                    <p>Questions about this Privacy Policy? Want to access or delete your data? Contact our Data Protection Officer (DPO):</p>
                     
                     <div class="card p-4 bg-light border-0 mt-4" style="border-radius: 12px;">
                         <h6 class="fw-bold text-dark mb-2">MoveSmoth Privacy Operations</h6>

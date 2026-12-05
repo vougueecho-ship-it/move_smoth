@@ -2,6 +2,8 @@
 
 @section('title', 'Write a Moving Review | Find Movers by Location | Move Smoth')
 @section('meta_description', 'Explore verified moving companies on our interactive U.S. map, filter by city or state, and share an honest review of your move.')
+@section('og_description', 'Find movers on the U.S. map and leave an honest review of your move.')
+@section('meta_robots', request()->hasAny(['q', 'state', 'page']) ? 'noindex, follow' : 'index, follow')
 
 @section('custom_styles')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">

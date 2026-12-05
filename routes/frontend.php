@@ -114,6 +114,7 @@ Route::redirect('/movers/ny/new-york-city-old-1795796532', '/movers/new-york/new
 // Listing Pages
 Route::get('/movers', [SiteController::class, 'moversDirectory'])->name('front.movers.directory');
 Route::get('/movers/search', [SiteController::class, 'movers'])->name('front.movers');
+Route::redirect('/movers/directory', '/movers', 301); // legacy path (avoid matching as a state slug)
 Route::get('/movers/{state}', [SiteController::class, 'stateMovers'])->name('front.state.movers');
 Route::get('/movers/{state}/{city}', [SiteController::class, 'cityMovers'])->name('front.city.movers');
 Route::get('/mover/{slug}', [SiteController::class, 'companyProfile'])->name('front.company.profile');

@@ -200,7 +200,7 @@
 
                                 <div class="blg-card-foot">
                                     <span class="blg-card-auth"><b>JB</b> <a href="{{ route('front.author.jordan') }}">Jordan Blake</a></span>
-                                    <a href="{{ $postUrl }}" class="blg-card-go">Read <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                    <a href="{{ $postUrl }}" class="blg-card-go">Read {{ \Illuminate\Support\Str::limit($blog->title, 42, '…') }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </article>

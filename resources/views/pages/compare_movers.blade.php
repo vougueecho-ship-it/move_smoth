@@ -703,7 +703,7 @@
 
                     <div class="cmp-m-foot">
                         <a href="${contactUrl}" class="cmp-btn-quote">Get Free Quote <i class="fas fa-arrow-right"></i></a>
-                        <a href="${profileUrl}" class="cmp-m-profile">View Profile</a>
+                        <a href="${profileUrl}" class="cmp-m-profile">View ${escHtml(mover.name)} profile</a>
                     </div>
                 </article>
             `;

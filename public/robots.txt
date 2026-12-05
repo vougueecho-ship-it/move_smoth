@@ -1,20 +1,26 @@
 User-agent: *
 
-Disallow: /*?*
-Disallow: /*?sort=low_to_high
-Disallow: /*?sort=high_to_low
-Disallow: /*?sort=newest
-Disallow: /*?sort=oldest
-Disallow: /*?page=*
-Disallow: /*?from=*
+# Faceted / utility query strings only (pagination is allowed; canonicals handle duplicates)
+Disallow: /*?sort=
+Disallow: /*?from=
+Disallow: /*?search=
+Disallow: /*?category=
+
+# Private / app areas
 Disallow: /cdn-cgi/
-Disallow: /mover/*/review
-Disallow: /contact-mover/*
-Disallow: /claim-company/*
 Disallow: /admin
+Disallow: /admin/
+Disallow: /login
+Disallow: /register
+Disallow: /register/company
 Disallow: /company/login
-Disallow: /user/login
-Disallow: /user/register
+Disallow: /company/dashboard
+Disallow: /company/leads
+Disallow: /company/reviews
+Disallow: /company/profile
+Disallow: /company/analytics
+Disallow: /company/billing
+Disallow: /claim-company/
 Disallow: /add-listing
 Disallow: /mover/verification
 

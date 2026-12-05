@@ -97,7 +97,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/blog_detail.css') }}?v=bd16" rel="stylesheet">
+    <link href="{{ asset('css/pages/blog_detail.css') }}?v=bd19" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -152,16 +152,19 @@
 
                         <div class="bd-share" aria-label="Share guide">
                             <a href="https://twitter.com/intent/tweet?url={{ $shareUrl }}&text={{ $shareTitle }}"
-                               target="_blank" rel="noopener noreferrer" title="Share on Twitter">
+                               target="_blank" rel="noopener noreferrer" title="Share on Twitter" aria-label="Share on Twitter">
                                 <i class="fab fa-twitter" aria-hidden="true"></i>
+                                <span class="visually-hidden">Share on Twitter</span>
                             </a>
                             <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}"
-                               target="_blank" rel="noopener noreferrer" title="Share on Facebook">
+                               target="_blank" rel="noopener noreferrer" title="Share on Facebook" aria-label="Share on Facebook">
                                 <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                <span class="visually-hidden">Share on Facebook</span>
                             </a>
                             <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}"
-                               target="_blank" rel="noopener noreferrer" title="Share on LinkedIn">
+                               target="_blank" rel="noopener noreferrer" title="Share on LinkedIn" aria-label="Share on LinkedIn">
                                 <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                <span class="visually-hidden">Share on LinkedIn</span>
                             </a>
                             <button type="button" class="bd-copy-btn" data-copy-url="{{ url()->current() }}" title="Copy link">
                                 <i class="fas fa-link" aria-hidden="true"></i>
@@ -423,6 +426,18 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             jumpBar.hidden = false;
         }
+    }
+
+    // Soft Bootstrap classes only — no table-responsive scrollbar wrapper
+    if (articleBody) {
+        articleBody.querySelectorAll('table').forEach(function (table) {
+            table.classList.add('table', 'align-middle', 'mb-0', 'cost-table', 'bd-fit-table');
+            // Unwrap accidental table-responsive wrappers from CMS paste
+            var parent = table.parentElement;
+            if (parent && parent.classList.contains('table-responsive')) {
+                parent.replaceWith(table);
+            }
+        });
     }
 
     // 2. Copy link button

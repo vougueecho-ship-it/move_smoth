@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Login | MoveSmoth')
+@section('title', 'Login to Your Move Smoth Account')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')
@@ -46,7 +46,7 @@
                         </form>
                         
                         <div class="text-center mt-4">
-                            <p class="text-muted small">Don't have an account? <a href="{{ route('register') }}" class="fw-bold text-primary">Sign up here</a></p>
+                            <p class="text-muted small">Don't have an account? <a href="{{ route('register') }}" class="fw-bold text-primary">Create an account</a></p>
                         </div>
                     </div>
                 </div>

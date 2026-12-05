@@ -129,7 +129,7 @@
     </section>
 
     {{-- How we vet — vertical process --}}
-    <section class="ms-about-vet">
+    <section class="ms-about-vet" id="verification">
         <div class="container">
             <div class="ms-about-vet-grid">
                 <div class="ms-about-vet-intro">

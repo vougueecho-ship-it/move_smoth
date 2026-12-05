@@ -85,7 +85,7 @@
                                 @empty
                                 <tr>
                                     <td colspan="6" class="text-center py-5">
-                                        <img src="https://illustrations.popsy.co/slate/waiting-for-customer.svg" alt="No leads" style="height: 150px;" class="mb-3">
+                                        <div class="mb-3 text-muted" aria-hidden="true"><i class="fas fa-inbox fa-3x"></i></div>
                                         <h5 class="text-muted">No leads found yet</h5>
                                         <p class="text-muted small">Promote your profile to get more leads!</p>
                                     </td>

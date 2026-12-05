@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Register | MoveSmoth')
+@section('title', 'Create Your Move Smoth Account')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')

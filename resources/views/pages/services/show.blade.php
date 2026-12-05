@@ -374,7 +374,7 @@
                                     Get Free Estimate
                                 </a>
                                 <a href="{{ $profileUrl }}" class="sr-btn-outline sr-btn-sm">
-                                    <i class="far fa-eye" aria-hidden="true"></i> View Profile
+                                    <i class="far fa-eye" aria-hidden="true"></i> View {{ $company->name }} profile
                                 </a>
                             </div>
                         </div>
@@ -504,7 +504,7 @@
                                 @endif
                             </div>
                             <div class="sr-dc2-btns">
-                                <a href="{{ $profileUrl }}" class="sr-btn-outline sr-btn-xs">Profile</a>
+                                <a href="{{ $profileUrl }}" class="sr-btn-outline sr-btn-xs">View {{ $company->name }} profile</a>
                                 <a href="{{ $quoteUrl }}" class="sr-btn-primary sr-btn-xs">Get Quote</a>
                             </div>
                         </div>

@@ -2,6 +2,7 @@
 
 @section('title', 'Thank You — Quote Request Confirmed | Move Smoth')
 @section('meta_description', 'Your Move Smoth relocation quote request has been confirmed. Verified licensed movers are preparing your personalized moving estimates.')
+@section('og_description', 'Quote request confirmed—licensed movers are preparing your Move Smoth estimates.')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('custom_styles')

@@ -88,14 +88,14 @@
     <div class="container">
         <p class="ms-trust-label">How Move Smoth Vets Carriers</p>
         <div class="ms-trust-row">
-            <a href="https://safer.fmcsa.dot.gov/" target="_blank" rel="noopener noreferrer" class="ms-trust-badge text-decoration-none">
+            <a href="{{ route('front.about') }}#verification" class="ms-trust-badge text-decoration-none">
                 <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
                 <div class="ms-tb-text">
                     <strong>FMCSA</strong>
                     <span>Authority Checked</span>
                 </div>
             </a>
-            <a href="https://safer.fmcsa.dot.gov/" target="_blank" rel="noopener noreferrer" class="ms-trust-badge text-decoration-none">
+            <a href="{{ route('front.about') }}#verification" class="ms-trust-badge text-decoration-none">
                 <span class="ms-tb-ico" aria-hidden="true"><i class="fas fa-road"></i></span>
                 <div class="ms-tb-text">
                     <strong>USDOT</strong>
@@ -208,9 +208,7 @@
                             {{ Str::limit($rev->comment, 150) }}
                             @if(strlen($rev->comment) > 150)
                                 @if($rev->company && $rev->company->slug)
-                                    <a href="{{ route('front.company.profile', $rev->company->slug) }}">Read more</a>
-                                @else
-                                    <a href="#">Read more</a>
+                                    <a href="{{ route('front.company.profile', $rev->company->slug) }}">Read full {{ $companyName }} review</a>
                                 @endif
                             @endif
                         </p>
@@ -354,14 +352,14 @@
                     @if($reviewText !== '')
                     <div class="ms-mover-review">
                         <p class="ms-mover-review-text">“{{ $reviewText }}”</p>
-                        <a href="{{ $profileUrl }}#reviews" class="ms-mover-readmore">Read more</a>
+                        <a href="{{ $profileUrl }}#reviews" class="ms-mover-readmore">See {{ $company->name }} reviews</a>
                     </div>
                     @endif
 
                     <a class="ms-mover-go" href="{{ $profileUrl }}">
                         <span>
                             <span class="ms-mover-ico"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
-                            View Profile
+                            View {{ $company->name }} profile
                         </span>
                         <i class="fas fa-chevron-right" aria-hidden="true"></i>
                     </a>

@@ -708,7 +708,7 @@
                                     Get Free Estimate <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </a>
                                 <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-dos-btn-outline">
-                                    <i class="far fa-eye" aria-hidden="true"></i> View Profile
+                                    <i class="far fa-eye" aria-hidden="true"></i> View {{ $company->name }} profile
                                 </a>
                             </div>
                         </div>
@@ -766,7 +766,7 @@
                                     <div>
                                         <h4>Why Move Smoth Picked {{ $company->name }}</h4>
                                         <p>
-                                            {{ strip_tags($company->description ?? "{$company->name} operates out of {$locFull} with an active FMCSA record ({$dotVal}) and a {$ratingVal}/5 customer rating across {$reviewsCount} verified reviews. Their trained moving crews handle local and long-distance relocations with transparent written estimates and cargo protection.") }}
+                                            {{ strip_tags($company->description ?? "{$company->name} is based in {$locFull}. They hold an active FMCSA record ({$dotVal}) and rate {$ratingVal}/5 from {$reviewsCount} reviews. Their crews handle local and long-distance moves with written estimates and cargo protection.") }}
                                         </p>
                                     </div>
                                     <div class="sm-dos-srv-box">
@@ -914,7 +914,7 @@
                                     {{ !empty($company->dot_number) ? 'USDOT ' . $company->dot_number : 'Licensed Carrier' }}
                                 </span>
                                 <div class="sm-dc-btns">
-                                    <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-btn-outline sm-btn-xs">Profile</a>
+                                    <a href="{{ route('front.company.profile', $company->slug) }}" class="sm-btn-outline sm-btn-xs">View {{ $company->name }} profile</a>
                                     <a href="{{ route('front.contact-mover', $company->slug) }}" class="sm-btn-primary sm-btn-xs">Free Estimate <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </div>
@@ -943,32 +943,32 @@
             <header class="sm-head">
                 <p class="sm-kicker">Statewide Services</p>
                 <h2>Complete Moving Solutions in {{ $stateName }}</h2>
-                <p>Whether you’re relocating across town or crossing state lines, Move Smoth connects you with vetted professionals serving every county in {{ $stateName }}.</p>
+                <p>Moving across town or out of state? Move Smoth helps you find trusted movers that serve {{ $stateName }}.</p>
             </header>
 
             <div class="sm-srv-4">
                 <a href="{{ route('front.service.local') }}" class="sm-srv-card">
                     <span class="sm-srv-ico"><i class="fas fa-truck-moving" aria-hidden="true"></i></span>
                     <h3>Local Moving</h3>
-                    <p>Same-day and hourly household relocation within {{ $stateName }}. Insured crews handle loading, transport, and setup.</p>
+                    <p>Same-day and hourly moves inside {{ $stateName }}. Insured crews load, haul, and unload.</p>
                     <span class="sm-srv-go">Explore Local Movers →</span>
                 </a>
                 <a href="{{ route('front.service.long') }}" class="sm-srv-card">
                     <span class="sm-srv-ico"><i class="fas fa-route" aria-hidden="true"></i></span>
                     <h3>Long Distance</h3>
-                    <p>FMCSA-licensed interstate carriers with transparent weight-based pricing and GPS-tracked fleets.</p>
+                    <p>Licensed interstate movers with clear weight-based pricing and tracked trucks.</p>
                     <span class="sm-srv-go">Explore Long Distance →</span>
                 </a>
                 <a href="{{ route('front.service.packing') }}" class="sm-srv-card">
                     <span class="sm-srv-ico"><i class="fas fa-box-open" aria-hidden="true"></i></span>
                     <h3>Professional Packing</h3>
-                    <p>Double-walled boxes, custom crating for fragile artwork, and full-home or fragile-only packing crews.</p>
+                    <p>Strong boxes, careful packing for fragile items, and full-home or fragile-only packing help.</p>
                     <span class="sm-srv-go">Explore Packing Services →</span>
                 </a>
                 <a href="{{ route('front.service.storage') }}" class="sm-srv-card">
                     <span class="sm-srv-ico"><i class="fas fa-warehouse" aria-hidden="true"></i></span>
                     <h3>Secure Storage</h3>
-                    <p>Climate-controlled warehouse vaults with 24/7 monitoring for flexible short-term or long-term storage.</p>
+                    <p>Climate-controlled storage with 24/7 monitoring for short or long stays.</p>
                     <span class="sm-srv-go">Explore Storage Units →</span>
                 </a>
             </div>
@@ -1016,12 +1016,12 @@
                             $min_rent = 900 + ($city_hash % 11) * 100;
                             $max_rent = $min_rent + 600 + ($city_hash % 9) * 100;
                             $vibes = [
-                                "Vibrant culture, growing economy, and reliable local moving logistics.",
-                                "Family-friendly neighborhoods and top-rated residential moving crews.",
-                                "Scenic surroundings, active lifestyle, and trusted regional movers.",
-                                "Diverse community hubs, accessible living, and verified transport options.",
-                                "Expanding business districts and seamless apartment & home transit.",
-                                "Thriving local neighborhoods with licensed, insured moving support."
+                                "Busy local area with solid job growth and dependable movers.",
+                                "Family-friendly neighborhoods and well-rated home moving crews.",
+                                "Nice outdoor spaces and trusted movers nearby.",
+                                "Mixed neighborhoods with easy access and verified movers.",
+                                "Growing business areas with smooth apartment and home moves.",
+                                "Local neighborhoods served by licensed, insured movers."
                             ];
                             $vibe = $vibes[$city_hash % count($vibes)];
                         @endphp
@@ -1069,7 +1069,7 @@
                             <span class="sm-faq-q">How much does a moving company cost in {{ $stateName }}?</span>
                             <span class="sm-faq-plus" aria-hidden="true"></span>
                         </summary>
-                        <div class="sm-faq-a">Local moves in {{ $stateName }} typically cost between <strong>$400 and $1,500</strong> depending on home size and hourly labor rates. Long-distance relocations crossing state boundaries range from <strong>$2,500 to $6,000+</strong> based on total weight and mileage.</div>
+                        <div class="sm-faq-a">Local moves in {{ $stateName }} usually cost <strong>$400 to $1,500</strong>, based on home size and hourly rates. Long-distance moves often cost <strong>$2,500 to $6,000+</strong>, based on weight and miles.</div>
                     </details>
                     <details class="sm-faq-item" open>
                         <summary>

@@ -1,6 +1,9 @@
 @extends('layouts.master')
 
-@section('title', 'Terms of Service | MoveSmoth')
+@section('title', 'Terms of Service | Move Smoth Directory Rules')
+@section('meta_description', 'Review the Move Smoth Terms of Service for using our mover directory, calculators, reviews, and quote tools.')
+@section('og_description', 'Rules for using Move Smoth’s mover directory, quotes, and review tools.')
+@section('og_title', 'Terms of Service | Move Smoth')
 
 @section('custom_styles')
 <style>
@@ -119,108 +122,108 @@
                     <p class="text-muted mb-4">Effective Date: June 04, 2026 | Last Updated: June 04, 2026</p>
                     <hr class="mb-5">
 
-                    <p class="lead text-dark">Welcome to MoveSmoth. Please read these Terms of Service (referred to herein as the "Terms," "Agreement," or "Terms of Service") carefully before accessing, browsing, or using our website, moving cost calculators, quote forms, directories, comparison grids, reviews system, or support channels. These Terms establish a legally binding agreement between you and MoveSmoth governing your access to and use of our platform.</p>
+                    <p class="lead text-dark">Welcome to MoveSmoth. Please read these Terms of Service (“Terms,” “Agreement,” or “Terms of Service”) before you use our website, calculators, quote forms, directories, reviews, or support tools. These Terms are a binding agreement between you and MoveSmoth.</p>
 
-                    <p>By entering, browsing, or utilizing the MoveSmoth website (MoveSmoth.com) or submitting any moving lead form, you agree to be bound by these Terms, as well as our Privacy Policy and Cookie Policy. If you do not agree to all of the terms, covenants, and restrictions contained in this Agreement, you are not authorized to use the platform, and you must exit the website immediately.</p>
+                    <p>By using MoveSmoth.com or submitting a quote form, you agree to these Terms, our Privacy Policy, and our Cookie Policy. If you do not agree, do not use the platform.</p>
 
                     <!-- Section 1 -->
                     <h2 id="section-1">1. Acceptance of Terms and Scope of Agreement</h2>
-                    <p>MoveSmoth (referred to as "MoveSmoth," "we," "our," or "us") provides an online platform designed to connect consumers planning a relocation with independent, licensed, and registered professional moving companies (referred to as "Movers," "Moving Companies," or "Service Providers"). This Agreement applies to all visitors, registered users, commercial listing owners, and anyone who interacts with the MoveSmoth digital infrastructure.</p>
-                    <p>Please note that MoveSmoth is not a licensed household goods motor carrier, broker, or freight forwarder. We do not transport cargo, hire drivers, operate trucks, pack boxes, or broker moving contracts. We operate strictly as an informational directory and matchmaking platform. Any agreement, scheduling, pricing, or contract you enter into with a Moving Company is strictly between you and that Mover. MoveSmoth is not a party to, and bears absolutely no legal or financial responsibility under, any agreement you establish with a third-party Mover.</p>
+                    <p>MoveSmoth (“MoveSmoth,” “we,” “our,” or “us”) helps people find independent licensed movers (“Movers,” “Moving Companies,” or “Service Providers”). These Terms apply to visitors, registered users, and company listing owners.</p>
+                    <p>MoveSmoth is not a licensed mover, broker, or freight forwarder. We do not haul goods, hire drivers, run trucks, pack boxes, or broker moving contracts. We are a directory and matching platform. Any deal you make with a Mover is only between you and that Mover. MoveSmoth is not a party to that deal and is not legally or financially responsible for it.</p>
 
                     <!-- Section 2 -->
                     <h2 id="section-2">2. Definitions of Key Terms</h2>
-                    <p>To ensure clarity, the following terms when capitalized in this Agreement shall have the meanings defined below:</p>
+                    <p>In these Terms, capitalized words mean:</p>
                     <ul>
-                        <li><strong>Platform:</strong> The MoveSmoth website (MoveSmoth.com), its subdomains, databases, proprietary APIs, software scripts, and dynamic quote forms.</li>
-                        <li><strong>User:</strong> Any individual consumer who visits the Platform, utilizes the cost calculators, compares Mover profiles, or submits a quote request.</li>
-                        <li><strong>Mover Profile:</strong> The listing page dedicated to a specific moving company, displaying their ratings, user reviews, base location, services, and USDOT numbers.</li>
-                        <li><strong>Lead Submission:</strong> The package of relocation coordinates, inventory parameters, dates, and contact credentials submitted by a User via the Platform to obtain pricing estimates.</li>
-                        <li><strong>Content:</strong> All text, ratings, reviews, code, layout designs, sitemaps, graphics, images, and tools displayed on the Platform.</li>
+                        <li><strong>Platform:</strong> MoveSmoth.com and related tools, forms, and databases.</li>
+                        <li><strong>User:</strong> Anyone who visits, uses calculators, compares Movers, or requests a quote.</li>
+                        <li><strong>Mover Profile:</strong> A company listing with ratings, reviews, location, services, and USDOT details.</li>
+                        <li><strong>Lead Submission:</strong> Move details and contact info you send to get price estimates.</li>
+                        <li><strong>Content:</strong> Text, reviews, code, design, images, and tools on the Platform.</li>
                     </ul>
 
                     <!-- Section 3 -->
                     <h2 id="section-3">3. Eligibility and User Account Registrations</h2>
-                    <p>By accessing or registering an account on our Platform, you warrant and represent that you are at least 18 years of age and possess the legal capacity to enter into binding contracts. If you are accessing this Platform on behalf of a corporate entity or commercial enterprise, you warrant that you hold the legal authority to bind that entity to these Terms.</p>
-                    <p>While you do not need to register a user account to search directory listings or run the cost calculator, certain features (such as writing reviews, listing a Mover business, or viewing historical quote submissions) may require creating a profile. You agree to provide accurate, current, and complete details during registration and to update these details immediately if they change. You are solely responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your username. You agree to notify us immediately of any unauthorized use or breach of security.</p>
+                    <p>By using or registering on the Platform, you confirm you are at least 18 and can enter a contract. If you act for a company, you confirm you can bind that company to these Terms.</p>
+                    <p>You can search and use the calculator without an account. Some features need a profile, such as reviews or listing a moving company. Give accurate details and keep them updated. Keep your login private. You are responsible for activity under your account. Tell us right away if you see unauthorized use.</p>
 
                     <!-- Section 4 -->
                     <h2 id="section-4">4. Platform Rules and Permitted Use</h2>
-                    <p>MoveSmoth grants you a limited, non-exclusive, non-transferable, and revocable license to access and use the Platform strictly for personal, non-commercial purposes (unless you are a registered Mover using a commercial profile). You agree to use the Platform in compliance with all local, state, federal, and international laws.</p>
-                    <p>You strictly agree that you will NOT engage in any of the following prohibited behaviors:</p>
+                    <p>We give you a limited, revocable license to use the Platform for personal use (or for your Mover listing if you are registered). Follow all applicable laws.</p>
+                    <p>You agree you will <strong>not</strong>:</p>
                     <ul>
-                        <li>Using the Platform for any fraudulent or malicious purpose, including submitting fake moving quote requests with false contact information or fake inventories.</li>
-                        <li>Utilizing automated scraper bots, spiders, web crawlers, indexers, or data mining software to harvest mover contact details, review lists, or database structures without our explicit written permission.</li>
-                        <li>Posting artificial, defamatory, malicious, or duplicate consumer reviews. All reviews must represent genuine, first-hand experiences with a Mover.</li>
-                        <li>Attempting to bypass, disable, or breach the security features, database access controls, or firewall layers of our servers.</li>
-                        <li>Using the Platform to distribute viruses, malware, trojan horses, spam, or unsolicited marketing emails to registered Movers or platform users.</li>
+                        <li>Use the Platform for fraud, including fake quote requests or false inventories.</li>
+                        <li>Scrape or harvest mover data, reviews, or database content with bots without our written permission.</li>
+                        <li>Post fake, harmful, or duplicate reviews. Reviews must be real first-hand experiences.</li>
+                        <li>Bypass or attack our security systems.</li>
+                        <li>Send malware, spam, or unsolicited marketing through the Platform.</li>
                     </ul>
 
                     <!-- Section 5 -->
                     <h2 id="section-5">5. The Quote Request and Matchmaking Process</h2>
-                    <p>When you complete a dynamic form on our Platform (such as the 4-step cost estimator or a direct contact Mover form), you request MoveSmoth to transmit your details to selected Movers. By clicking "Get Quote" or "Submit Request," you explicitly authorize MoveSmoth to transmit your name, phone number, email address, route coordinates, and inventory details to those specific Movers so they can contact you directly to compile pricing estimates.</p>
-                    <p>You acknowledge that any cost estimates generated directly by the Platform's calculators are broad projections designed for baseline comparison and budgeting purposes. They do not constitute binding contracts. The final binding or non-binding estimate can only be issued by the Mover after they perform a virtual or physical inventory survey. MoveSmoth does not guarantee the accuracy of any automated price projections, nor do we guarantee that any Mover will respond to your request.</p>
+                    <p>When you submit a quote form and click “Get Quote” or “Submit Request,” you allow MoveSmoth to send your name, phone, email, route, and inventory details to the Movers you chose so they can contact you with estimates.</p>
+                    <p>Calculator prices are planning estimates only. They are not binding contracts. Only a Mover can issue a final estimate after a survey. We do not guarantee that calculator prices are exact, or that any Mover will reply.</p>
 
                     <!-- Section 6 -->
                     <h2 id="section-6">6. Independent Mover Status and Licensing Disclaimers</h2>
-                    <p>MoveSmoth displays licensing details (such as USDOT and MC numbers) and ratings for independent moving companies. While we perform periodic database synchronizations with the Federal Motor Carrier Safety Administration (FMCSA) records, we do not warrant or guarantee that the information is completely up-to-date, error-free, or comprehensive. It remains your absolute responsibility to independently verify the active licensing status, insurance certificates, and safety records of any Mover you choose to hire.</p>
-                    <p>We do not endorse, recommend, warrant, or guarantee the service quality, safety, dependability, or competence of any Mover listed on our Platform. Movers are entirely independent third-party contractors. We do not inspect their trucks, verify their employees' background checks, check their driving records, or supervise their operations. Your decision to hire any Mover is made entirely at your own risk.</p>
+                    <p>We show licensing details (such as USDOT and MC numbers) and ratings. We check FMCSA records from time to time, but we do not promise that every detail is always current or complete. You must verify a Mover’s license, insurance, and safety record before you hire them.</p>
+                    <p>We do not endorse or guarantee any Mover’s quality or safety. Movers are independent. We do not inspect their trucks, staff, or operations. Hiring a Mover is at your own risk.</p>
 
                     <!-- Section 7 -->
                     <h2 id="section-7">7. User Generated Content and Review Guidelines</h2>
-                    <p>Users may post reviews, ratings, comments, and other feedback regarding Movers (collectively, "User Generated Content"). By posting User Generated Content on MoveSmoth, you warrant that:</p>
+                    <p>Users may post reviews and comments (“User Generated Content”). By posting, you confirm that:</p>
                     <ul>
-                        <li>You are the sole author and owner of the intellectual property rights to that content.</li>
-                        <li>The content is accurate, honest, and represents a real transaction you had with the Mover.</li>
-                        <li>The content is not defamatory, libelous, harassing, offensive, or racially biased.</li>
-                        <li>You did not receive any financial compensation, discount, or incentive from the Mover to write a positive review, nor are you an employee or direct competitor of the Mover.</li>
+                        <li>You own the rights to that content.</li>
+                        <li>It is honest and based on a real experience with the Mover.</li>
+                        <li>It is not defamatory, harassing, or offensive.</li>
+                        <li>You were not paid or rewarded for a positive review, and you are not an employee or direct competitor of the Mover.</li>
                     </ul>
-                    <p>By posting content, you grant MoveSmoth an irrevocable, perpetual, worldwide, royalty-free, and fully sub-licensable license to host, display, reproduce, modify, translate, distribute, and archive the content across our digital channels. MoveSmoth reserves the absolute right, but does not assume the obligation, to monitor, edit, refuse to post, or permanently delete any User Generated Content that we believe violates these Terms, without notice.</p>
+                    <p>By posting, you give MoveSmoth a worldwide, royalty-free license to host, display, edit, and share that content. We may remove content that breaks these Terms, without notice. We are not required to monitor every post.</p>
 
                     <!-- Section 8 -->
                     <h2 id="section-8">8. Intellectual Property Rights</h2>
-                    <p>All Content displayed on the Platform, including but not limited to text, software code, graphic elements, sitemaps, brand names, logos, calculator equations, user interface layouts, databases, and trade dress, is the exclusive property of MoveSmoth or its licensors and is protected by United States and international copyright, trademark, patent, and trade secret laws.</p>
-                    <p>You may not copy, reproduce, republish, distribute, modify, create derivative works of, publicly display, or sell any Content from MoveSmoth without our express, prior written consent. Any unauthorized use of the Platform's intellectual property represents a material breach of this Agreement and may lead to immediate termination of access and civil or criminal prosecution.</p>
+                    <p>Platform Content—including text, code, design, logos, calculators, and databases—belongs to MoveSmoth or its licensors. It is protected by U.S. and international IP laws.</p>
+                    <p>Do not copy, republish, sell, or reuse Content without our written consent. Unauthorized use may lead to account termination and legal action.</p>
 
                     <!-- Section 9 -->
                     <h2 id="section-9">9. Disclaimer of Warranties</h2>
-                    <p>THE PLATFORM AND ALL CONTENT, SERVICES, CALCULATORS, DIRECTORY LISTINGS, AND RATINGS CONTAINED THEREIN ARE PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. MoveSmoth EXPLICITLY DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, AND ACCURACY.</p>
-                    <p>MoveSmoth DOES NOT WARRANT THAT THE PLATFORM WILL OPERATE ERROR-FREE, THAT THE SERVERS OR HOSTING NETWORKS ARE FREE OF VIRUSES OR MALWARE, THAT SECURITY HOLES WILL BE IMMEDIATELY PATCHED, OR THAT THE CONTENT WILL ALWAYS BE CURRENT AND COMPLETE. ANY CALCULATIONS OR PRICE ESTIMATES OBTAINED VIA THE PLATFORM ARE DESIGNED SOLELY FOR COMPARISON PURPOSES, AND YOUR RELIANCE ON THEM IS ENTIRELY AT YOUR OWN RISK.</p>
+                    <p>THE PLATFORM AND ALL CONTENT, SERVICES, CALCULATORS, LISTINGS, AND RATINGS ARE PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. MoveSmoth DISCLAIMS WARRANTIES INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, AND ACCURACY.</p>
+                    <p>MoveSmoth DOES NOT PROMISE THE PLATFORM WILL BE ERROR-FREE, VIRUS-FREE, OR ALWAYS UP TO DATE. CALCULATOR PRICES ARE FOR COMPARISON ONLY. YOU USE THEM AT YOUR OWN RISK.</p>
 
                     <!-- Section 10 -->
                     <h2 id="section-10">10. Comprehensive Limitation of Liability</h2>
-                    <p>TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MoveSmoth, ITS OFFICERS, DIRECTORS, EMPLOYEES, AGENTS, SHAREHOLDERS, OR THIRD-PARTY PROVIDERS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES WHATSOEVER. THIS INCLUDES LOSS OF PROFITS, LOSS OF REVENUE, LOSS OF DATA, OR LOSS OF BUSINESS USE, REGARDLESS OF WHETHER SUCH CLAIMS ARE BASED ON CONTRACT, TORT, WARRANTY, STATUTE, OR STRICT LIABILITY.</p>
-                    <p>MoveSmoth BEARS NO RESPONSIBILITY OR LIABILITY WHATSOEVER FOR DISPUTES, DAMAGE, LOSS, EXTRA CHARGES, LATE ARRIVALS, OR PERSONAL INJURY ASSOCIATED WITH YOUR TRANSACTIONS WITH THIRD-PARTY MOVERS. IF A MOVER DAMAGES YOUR FURNITURE, BREAKS FRAILE ITEMS, CHARGES HELD-HOSTAGE FEES, OR FAILS TO SHOW UP, YOUR LEGAL AND FINANCIAL CLAIMS REMAIN SOLELY AGAINST THAT INDEPENDENT MOVER, NOT MoveSmoth. OUR CUMULATIVE LIABILITY FOR ANY CLAIM ARISING OUT OF OR RELATING TO THIS AGREEMENT SHALL NOT EXCEED ONE HUNDRED US DOLLARS ($100.00).</p>
+                    <p>TO THE FULLEST EXTENT ALLOWED BY LAW, MoveSmoth AND ITS OFFICERS, EMPLOYEES, AND PROVIDERS ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES. THIS INCLUDES LOST PROFITS, LOST DATA, OR BUSINESS LOSS, UNDER ANY LEGAL THEORY.</p>
+                    <p>MoveSmoth IS NOT LIABLE FOR DISPUTES, DAMAGE, LOSS, EXTRA FEES, DELAYS, OR INJURY RELATED TO THIRD-PARTY MOVERS. IF A MOVER DAMAGES ITEMS, ADDS FEES, OR FAILS TO SHOW UP, YOUR CLAIM IS AGAINST THAT MOVER—NOT MoveSmoth. OUR TOTAL LIABILITY UNDER THESE TERMS WILL NOT EXCEED ONE HUNDRED U.S. DOLLARS ($100.00).</p>
 
                     <!-- Section 11 -->
                     <h2 id="section-11">11. Indemnification</h2>
-                    <p>You agree to indemnify, defend, and hold harmless MoveSmoth, its parent company, subsidiaries, affiliates, officers, directors, employees, agents, and licensors from and against any and all claims, damages, obligations, losses, liabilities, costs, debts, and expenses (including but not limited to reasonable attorney's fees) arising directly or indirectly from:</p>
+                    <p>You agree to defend and hold harmless MoveSmoth and its affiliates, officers, employees, and licensors from claims, losses, and costs (including reasonable attorney fees) that arise from:</p>
                     <ul>
-                        <li>Your breach or violation of any covenant, representation, or terms of this Agreement.</li>
-                        <li>Your use of the Platform and reliance on the moving cost calculators or comparison grids.</li>
-                        <li>Any User Generated Content or reviews you post on the Platform.</li>
-                        <li>Your violation of any third-party rights, including privacy rights or intellectual property rights.</li>
-                        <li>Your interactions, contracts, scheduling, or disputes with any third-party Mover.</li>
+                        <li>Your breach of these Terms.</li>
+                        <li>Your use of the Platform or reliance on calculators and comparisons.</li>
+                        <li>Content or reviews you post.</li>
+                        <li>Your violation of someone else’s rights.</li>
+                        <li>Your deals or disputes with any Mover.</li>
                     </ul>
 
                     <!-- Section 12 -->
                     <h2 id="section-12">12. Dispute Resolution and Governing Law</h2>
-                    <p>These Terms of Service and any claim, dispute, or controversy arising out of or relating to this Agreement or your use of the Platform shall be governed by, construed, and enforced in accordance with the laws of the State of Texas, without regard to its conflict of law principles. Any legal action or proceeding arising under this Agreement must be brought exclusively in the state or federal courts located in Travis County, Austin, Texas, and you irrevocably submit to the personal jurisdiction and venue of these courts.</p>
-                    <p>TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, YOU AND MoveSmoth AGREE THAT ANY DISPUTE RESOLUTION PROCEEDINGS WILL BE CONDUCTED SOLELY ON AN INDIVIDUAL BASIS AND NOT IN A CLASS, CONSOLIDATED, OR REPRESENTATIVE ACTION. YOU WAIVE YOUR RIGHT TO PARTICIPATE IN CLASS ACTION LAWSUITS OR CLASS-WIDE ARBITRATIONS.</p>
+                    <p>These Terms are governed by the laws of the State of Texas. Any legal case must be filed in state or federal courts in Travis County, Austin, Texas. You agree to that venue.</p>
+                    <p>TO THE FULLEST EXTENT ALLOWED BY LAW, YOU AND MoveSmoth AGREE TO RESOLVE DISPUTES ONLY ON AN INDIVIDUAL BASIS—NOT AS A CLASS OR GROUP ACTION. YOU WAIVE CLASS ACTION PARTICIPATION.</p>
 
                     <!-- Section 13 -->
                     <h2 id="section-13">13. Severability, Entire Agreement, and Waiver</h2>
-                    <p>This Agreement, together with the Privacy Policy, Cookie Policy, and any commercial agreements entered into by registered Movers, constitutes the entire and exclusive agreement between you and MoveSmoth regarding your use of the Platform. It supersedes all prior written or oral agreements, understandings, or communications.</p>
-                    <p>If any provision of these Terms is deemed invalid, unlawful, void, or unenforceable by a court of competent jurisdiction, that provision shall be severed from the Agreement, and the remaining provisions of these Terms shall remain in full force and effect. No waiver of any term of this Agreement shall be deemed a further or continuing waiver of such term or any other term, and MoveSmoth's failure to assert any right or provision under these Terms shall not constitute a waiver of such right or provision.</p>
+                    <p>These Terms, plus the Privacy Policy, Cookie Policy, and any Mover commercial agreements, are the full agreement between you and MoveSmoth about the Platform. They replace earlier agreements.</p>
+                    <p>If a court finds one part invalid, the rest still applies. If we do not enforce a rule once, that does not mean we waive it later.</p>
 
                     <!-- Section 14 -->
                     <h2 id="section-14">14. Service Termination and Access Restrictions</h2>
-                    <p>MoveSmoth reserves the absolute right, in its sole discretion and without prior warning, liability, or explanation, to terminate, suspend, or restrict your account, user profile, listing permissions, or general access to the Platform. This action may be taken due to a breach of these Terms, suspicious or fraudulent form activity, requests by law enforcement agencies, or security threats. Upon termination, all licenses and rights granted to you under this Agreement shall cease immediately.</p>
+                    <p>We may suspend or end your access, listing, or account at any time if you break these Terms, submit fraud, create a security risk, or if law enforcement asks us to. When access ends, your license under these Terms ends right away.</p>
 
                     <!-- Section 15 -->
                     <h2 id="section-15">15. Terms Modifications and Contact Details</h2>
-                    <p>We reserve the right to modify, amend, update, or replace these Terms of Service at any time. When modifications are made, we will update the "Last Updated" date at the top of this page. If the modifications are material, we will post a prominent notice on our homepage or send an email to registered users. Your continued use of the Platform following the publication of any changes constitutes your binding acceptance of those changes.</p>
-                    <p>If you have any questions, legal inquiries, compliance reports, or request clarifications regarding these Terms of Service, please contact our Legal Operations Team:</p>
+                    <p>We may update these Terms at any time. We will change the “Last Updated” date. For major changes, we may post a homepage notice or email registered users. If you keep using the Platform after changes, you accept them.</p>
+                    <p>Questions about these Terms? Contact Legal Operations:</p>
 
                     <div class="card p-4 bg-light border-0 mt-4" style="border-radius: 12px;">
                         <h6 class="fw-bold text-dark mb-2">MoveSmoth Legal Operations</h6>

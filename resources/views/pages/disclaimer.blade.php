@@ -1,6 +1,9 @@
 @extends('layouts.master')
 
-@section('title', 'Disclaimer | MoveSmoth')
+@section('title', 'Disclaimer | Move Smoth Is Not a Moving Carrier')
+@section('meta_description', 'Important Move Smoth disclaimer: we are a directory and matching platform, not a moving carrier, broker, or party to mover contracts.')
+@section('og_description', 'Move Smoth is a directory—not a mover or broker. Read our service disclaimer.')
+@section('og_title', 'Disclaimer | Move Smoth')
 
 @section('custom_styles')
 <style>

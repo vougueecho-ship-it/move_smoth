@@ -1,6 +1,9 @@
 @extends('layouts.master')
 
-@section('title', 'Cookie Policy | MoveSmoth')
+@section('title', 'Cookie Policy | Tracking & Preferences | Move Smoth')
+@section('meta_description', 'Learn which cookies Move Smoth uses, why we use them, and how you can manage tracking preferences on our site.')
+@section('og_description', 'Cookie types, purposes, and opt-out options on Move Smoth.')
+@section('og_title', 'Cookie Policy | Move Smoth')
 
 @section('custom_styles')
 <style>

@@ -2,6 +2,7 @@
 
 @section('title', 'Best Local Movers 2026 | Moving Companies Near You')
 @section('meta_description', 'Compare the best local movers and moving companies near you. Hourly rates, verified reviews, and free estimates for apartments and home moves.')
+@section('og_description', 'Find local movers near you—hourly rates, reviews, and free apartment or home estimates.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -243,7 +244,7 @@
                                 </div>
                             </div>
                             <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">View {{ $company->name }} profile</a>
                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
                             </div>
                         </div>
@@ -552,7 +553,7 @@
         </div>
 
         <div class="text-center mt-5">
-            <p class="text-body">Want to learn more about our company values and satisfied customer stories? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">Learn More About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
+            <p class="text-body">Want details on our company values and customer stories? <a href="{{ route('front.about') }}" class="fw-bold text-accent text-decoration-none">About Move Smoth <i class="fas fa-arrow-right ms-1"></i></a></p>
         </div>
     </div>
 </section>

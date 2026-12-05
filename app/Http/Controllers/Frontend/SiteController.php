@@ -161,8 +161,9 @@ class SiteController extends Controller
 
         // Automated fallback guide content if empty
         if (empty($stateModel->content)) {
-            $stateModel->content = '<p>Planning a relocation in <strong>' . htmlspecialchars($stateModel->name) . '</strong>? Move Smoth simplifies your moving journey by connecting you directly with licensed, insured, and background-checked moving companies across ' . htmlspecialchars($stateModel->name) . '.</p>'
-                . '<p>Whether you need full-service packing, hourly local helpers, or cross-country interstate transport, our verified partners deliver transparent pricing with no hidden charges. Use our instant Moving Cost Calculator above to get binding estimates from top-rated movers serving your area.</p>';
+            $stateName = htmlspecialchars($stateModel->name);
+            $stateModel->content = '<p>Planning a move in <strong>' . $stateName . '</strong>? Move Smoth helps you compare licensed and insured movers across ' . $stateName . '.</p>'
+                . '<p>Need local help, packing, or a long-distance move? Check ratings, then use the Moving Cost Calculator above for a free estimate from movers in your area.</p>';
         }
 
         $stateModelQuery = State::where('id', $stateModel->id);

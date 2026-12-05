@@ -20,7 +20,16 @@
     <meta name="google-site-verification" content="w8JFych0DrhcP4fFP6YqOkq_VHRM0oQECvcqpjuU0Jg" />
     @php
         $pageTitle = trim($__env->yieldContent('title')) ?: 'Best Moving Companies 2026 | Move Smoth';
-        $pageDesc  = trim($__env->yieldContent('meta_description')) ?: 'Compare licensed local and long-distance moving companies near you. Read verified reviews and get free moving quotes with Move Smoth.';
+        $metaDescRaw = trim($__env->yieldContent('meta_description'));
+        $bareTitle = trim(preg_replace('/\s*\|\s*Move\s*Smoth.*$/i', '', $pageTitle));
+        // Unique fallback from page title — avoids one shared default across legal/misc pages
+        $pageDesc = $metaDescRaw !== ''
+            ? $metaDescRaw
+            : \Illuminate\Support\Str::limit(
+                ($bareTitle !== '' ? $bareTitle . '. ' : '') . 'Compare licensed movers, reviews, and free quotes on Move Smoth.',
+                155,
+                ''
+            );
         $ogTitleRaw = trim($__env->yieldContent('og_title'));
         $ogDescRaw  = trim($__env->yieldContent('og_description'));
         // Shorter social titles/descriptions (M-04) — do not reuse raw SEO strings when possible.
@@ -32,9 +41,12 @@
         $ogType    = trim($__env->yieldContent('og_type')) ?: 'website';
 
         $robots = 'index, follow';
-        if (request()->hasAny(['q', 'search', 'category', 'state', 'sort']) || request()->path() === 'movers/search') {
+        // Only filter/search result URLs — not the main /movers/search landing page
+        if (request()->hasAny(['q', 'search', 'category', 'state', 'sort'])) {
             $robots = 'noindex, follow';
         }
+        $robotsFinal = trim($__env->yieldContent('meta_robots')) ?: $robots;
+        $isNoindex = str_contains(strtolower($robotsFinal), 'noindex');
 
         $canonicalHost = str_contains(request()->getHost(), 'localhost') || str_contains(request()->getHost(), '127.0.0.1')
             ? request()->getSchemeAndHttpHost()
@@ -52,12 +64,12 @@
             $ogImage = rtrim($canonicalHost, '/') . '/images/ms-hero-movers.jpg';
         }
 
-        // Hreflang only on clean non-filtered canonical pages
-        $showHreflang = empty(request()->query());
+        // Hreflang only on indexable, clean URLs (never on noindex pages)
+        $showHreflang = empty(request()->query()) && !$isNoindex;
     @endphp
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}">
-    <meta name="robots" content="@yield('meta_robots', $robots)">
+    <meta name="robots" content="{{ $robotsFinal }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     
     @if($showHreflang)
@@ -357,8 +369,9 @@
     </button>
 
     <!-- Click-to-Call (Mobile) -->
-    <a href="tel:+14065059198" class="click-to-call" title="Call Move Smoth">
-        <i class="fas fa-phone-alt"></i>
+    <a href="tel:+14065059198" class="click-to-call" title="Call Move Smoth" aria-label="Call Move Smoth">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+        <span class="visually-hidden">Call Move Smoth</span>
     </a>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>

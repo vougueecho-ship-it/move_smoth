@@ -2,6 +2,7 @@
 
 @section('title', \Illuminate\Support\Str::limit('Get a Quote from ' . $company->name . ' | Move Smoth', 60, ''))
 @section('meta_description', \Illuminate\Support\Str::limit('Request a free moving quote from ' . $company->name . ' in ' . $company->city . ', ' . ($company->state->code ?? $company->state->name ?? '') . ' on Move Smoth.', 155, ''))
+@section('og_description', \Illuminate\Support\Str::limit('Get a free quote from ' . $company->name . ($company->city ? ' in ' . $company->city : '') . ' via Move Smoth.', 140, ''))
 @section('meta_robots', 'noindex, follow')
 
 @section('custom_styles')

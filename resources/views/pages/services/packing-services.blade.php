@@ -2,6 +2,7 @@
 
 @section('title', 'Best Packing Services 2026 | Professional Movers')
 @section('meta_description', 'Compare the best packing and moving companies near you. Full packing, custom crating, and unpacking—request free estimates from professional packers.')
+@section('og_description', 'Compare packing services—full packing, crating, unpacking, and free packer estimates.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -243,7 +244,7 @@
                                 </div>
                             </div>
                             <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">View {{ $company->name }} profile</a>
                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
                             </div>
                         </div>

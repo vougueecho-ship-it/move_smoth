@@ -2,6 +2,7 @@
 
 @section('title', 'Best Long Distance Movers 2026 | Interstate Quotes')
 @section('meta_description', 'Compare the best long distance moving companies and cross-country movers. Licensed interstate options, cost guidance, and free out-of-state moving quotes.')
+@section('og_description', 'Compare licensed long-distance and cross-country movers with cost tips and free quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -269,7 +270,7 @@
                                 </div>
                             </div>
                             <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">View {{ $company->name }} profile</a>
                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
                             </div>
                         </div>

@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Jordan Blake — Moving Editor | Move Smoth')
+@section('title', 'Jordan Blake | Senior Moving Editor at Move Smoth')
 @section('meta_description', 'Jordan Blake is the senior moving editor at Move Smoth, researching licensed movers, costs, and relocation tips for U.S. households.')
 @section('og_title', 'Jordan Blake | Move Smoth Editorial')
 @section('og_description', 'Senior moving editor covering licensed movers, cost guides, and practical relocation advice for Move Smoth readers.')

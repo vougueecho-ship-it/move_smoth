@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Admin Login | MoveSmoth')
+@section('title', 'Admin Login | Move Smoth Control Panel')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')

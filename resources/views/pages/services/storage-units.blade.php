@@ -2,6 +2,7 @@
 
 @section('title', 'Best Moving & Storage Companies 2026 | Free Quotes')
 @section('meta_description', 'Compare the best moving and storage companies near you. Climate-controlled units, warehouse storage, and secure options—request free storage quotes.')
+@section('og_description', 'Compare moving storage options—climate-controlled units, warehouses, and free quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -279,7 +280,7 @@
                                 </div>
                             </div>
                             <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">View {{ $company->name }} profile</a>
                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
                             </div>
                         </div>

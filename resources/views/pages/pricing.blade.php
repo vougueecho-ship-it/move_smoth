@@ -2,6 +2,7 @@
 
 @section('title', 'Simple & Transparent Pricing | Move Smoth')
 @section('meta_description', 'Join the Move Smoth network of verified moving companies. Transparent listing plans and qualified moving leads for local and interstate carriers.')
+@section('og_description', 'Listing plans and qualified leads for verified local and interstate movers.')
 @section('og_image', asset('images/ms-hero-movers.jpg'))
 
 @section('schema_breadcrumb')

@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Find Verified Moving Companies | Move Smoth')
+@section('title', 'Find Verified Moving Companies Near You | Move Smoth')
 @section('meta_description', 'Explore verified moving companies across all 50 states. Compare ratings, real reviews, and USDOT numbers in one place on Move Smoth.')
 @section('og_title', 'Find Verified Moving Companies | Move Smoth')
 @section('og_description', 'Compare ratings, real reviews, and USDOT records for U.S. movers in one place.')

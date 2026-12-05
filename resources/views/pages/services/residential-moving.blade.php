@@ -2,6 +2,7 @@
 
 @section('title', 'Best Residential Movers 2026 | Home & Apartment')
 @section('meta_description', 'Compare the best residential moving companies for homes, condos, and apartments. Verified reviews and free quotes from trusted household movers.')
+@section('og_description', 'Compare residential movers for homes, condos, and apartments—reviews and free quotes.')
 
 @section('schema_breadcrumb')
 <script type="application/ld+json">
@@ -243,7 +244,7 @@
                                 </div>
                             </div>
                             <div class="mover-directory-card-footer">
-                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">Learn More</a>
+                                <a href="{{ route('front.company.profile', $company->slug) }}" class="btn-learn">View {{ $company->name }} profile</a>
                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="btn-estimate text-decoration-none">Free Estimate</a>
                             </div>
                         </div>
