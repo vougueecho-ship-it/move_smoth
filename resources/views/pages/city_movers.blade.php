@@ -228,7 +228,7 @@
                 {{-- Right: Editorial Photo Showcase + Local Snapshot Card --}}
                 <div class="cty-hero-visual">
                     <div class="cty-photo-frame">
-                        <img src="{{ asset('images/ms-hero-movers.jpg') }}" alt="Licensed movers serving {{ $cityName }}, {{ $stateName }}">
+                        <img width="1200" height="675" title="Licensed movers serving {{ $cityName }}, {{ $stateName }}" src="{{ asset('images/ms-hero-movers.jpg') }}" alt="Licensed movers serving {{ $cityName }}, {{ $stateName }}">
                         <div class="cty-snap-card">
                             <div class="cty-snap-head">
                                 <span><i class="fas fa-city" aria-hidden="true"></i> {{ $cityName }} Snapshot</span>
@@ -292,9 +292,9 @@
                                         <span class="cty-sc-num">#{{ $index + 1 }}</span>
                                         <div class="cty-sc-logo">
                                             @if(!empty($company->logo_url))
-                                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                                <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                             @elseif(!empty($company->logo))
-                                                <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
+                                                <img title="{{ $company->name }}" width="72" height="72" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
                                             @else
                                                 <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                             @endif
@@ -351,7 +351,7 @@
                                             <span class="cty-di-rank">{{ str_pad($rank, 2, '0', STR_PAD_LEFT) }}</span>
                                             <div class="cty-di-logo">
                                                 @if($company->logo_url)
-                                                    <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                                    <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                                 @else
                                                     <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                                 @endif

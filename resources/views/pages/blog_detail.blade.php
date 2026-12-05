@@ -176,7 +176,7 @@
 
                 <div class="bd-hero-right">
                     <figure class="bd-hero-photo">
-                        <img src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" loading="eager">
+                        <img width="1200" height="675" title="{{ $blog->title }}" src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" loading="eager">
                     </figure>
                 </div>
             </div>
@@ -369,7 +369,7 @@
                         @endphp
                         <article class="bd-rel-card">
                             <a href="{{ $relUrl }}" class="bd-rel-img">
-                                <img src="{{ $rel->featured_image_url }}" alt="{{ $rel->title }}" loading="lazy">
+                                <img width="1200" height="675" title="{{ $rel->title }}" src="{{ $rel->featured_image_url }}" alt="{{ $rel->title }}" loading="lazy">
                                 <span class="bd-rel-badge">{{ $rel->category->name ?? 'Guide' }}</span>
                             </a>
                             <div class="bd-rel-body">

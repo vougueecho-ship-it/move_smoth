@@ -47,13 +47,13 @@
                 <aside class="cm-left">
                     <div class="cm-comp-card">
                         <div class="cm-photo-box">
-                            <img src="{{ asset('images/ms-hero-movers.jpg') }}" alt="{{ $company->name }} licensed moving crew">
+                            <img title="{{ $company->name }} licensed moving crew" width="1200" height="675" src="{{ asset('images/ms-hero-movers.jpg') }}" alt="{{ $company->name }} licensed moving crew">
                             <span class="cm-photo-badge">
                                 <i class="fas fa-shield-halved" aria-hidden="true"></i> FMCSA Verified
                             </span>
                             <div class="cm-comp-logo">
                                 @if(!empty($company->logo_url))
-                                    <img src="{{ $company->logo_url }}" alt="{{ $company->name }}">
+                                    <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}">
                                 @else
                                     <span>{{ $initials }}</span>
                                 @endif

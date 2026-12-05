@@ -3,7 +3,7 @@
         <div class="ms-ft-top">
             <div class="ms-ft-brand">
                 <a href="{{ route('front.home') }}" class="ms-ft-logo">
-                    <img src="{{ asset('images/logo.png') }}" alt="Move Smoth" width="140" height="40">
+                    <img title="Move Smoth" src="{{ asset('images/logo.png') }}" alt="Move Smoth" width="140" height="40">
                 </a>
                 <p class="ms-ft-tag">Local & long-distance movers, verified reviews, and free estimates.</p>
                 <div class="ms-ft-contact">

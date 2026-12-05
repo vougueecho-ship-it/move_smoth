@@ -19,8 +19,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="w8JFych0DrhcP4fFP6YqOkq_VHRM0oQECvcqpjuU0Jg" />
     @php
-        $pageTitle = trim($__env->yieldContent('title')) ?: 'Best Moving Companies 2026 | Move Smoth';
-        $metaDescRaw = trim($__env->yieldContent('meta_description'));
+        $decode = fn (string $value): string => html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // @section('title', ...) already escapes once. Decode so {{ }} does not turn & into &amp;amp;.
+        $pageTitle = $decode(trim($__env->yieldContent('title'))) ?: 'Best Moving Companies 2026 | Move Smoth';
+        $metaDescRaw = $decode(trim($__env->yieldContent('meta_description')));
         $bareTitle = trim(preg_replace('/\s*\|\s*Move\s*Smoth.*$/i', '', $pageTitle));
         // Unique fallback from page title — avoids one shared default across legal/misc pages
         $pageDesc = $metaDescRaw !== ''
@@ -30,8 +32,8 @@
                 155,
                 ''
             );
-        $ogTitleRaw = trim($__env->yieldContent('og_title'));
-        $ogDescRaw  = trim($__env->yieldContent('og_description'));
+        $ogTitleRaw = $decode(trim($__env->yieldContent('og_title')));
+        $ogDescRaw  = $decode(trim($__env->yieldContent('og_description')));
         // Shorter social titles/descriptions (M-04) — do not reuse raw SEO strings when possible.
         $ogTitle   = \Illuminate\Support\Str::limit($ogTitleRaw !== '' ? $ogTitleRaw : preg_replace('/\s*\|\s*Move Smoth$/i', '', $pageTitle), 55, '');
         if ($ogTitle !== '' && !str_contains($ogTitle, 'Move Smoth')) {
@@ -57,8 +59,26 @@
             $ogDesc = \Illuminate\Support\Str::limit(trim($ogDesc) . ' ' . $pageLabel . '.', 140, '');
         }
 
-        if (mb_strlen($pageTitle) > 60) {
-            $pageTitle = rtrim(\Illuminate\Support\Str::limit($pageTitle, 60, ''));
+        $titlePixels = function (string $text): int {
+            $wide = 'mwMW@#%&QGOD';
+            $px = 0;
+            foreach (mb_str_split($text) as $ch) {
+                if ($ch === ' ' || str_contains('ijlI1|\'.,:;!', $ch)) {
+                    $px += 4;
+                } elseif (str_contains($wide, $ch)) {
+                    $px += 12;
+                } else {
+                    $px += 8;
+                }
+            }
+            return $px;
+        };
+        while (mb_strlen($pageTitle) > 20 && $titlePixels($pageTitle) > 540) {
+            if (preg_match('/^(.*)(\s\|\s(?:Page\s+\d+\s\|\s)?Move Smoth)$/u', $pageTitle, $titleParts) && mb_strlen($titleParts[1]) > 8) {
+                $pageTitle = rtrim(mb_substr($titleParts[1], 0, mb_strlen($titleParts[1]) - 1)) . $titleParts[2];
+            } else {
+                $pageTitle = rtrim(mb_substr($pageTitle, 0, mb_strlen($pageTitle) - 1));
+            }
         }
         if (mb_strlen($pageDesc) > 145) {
             $pageDesc = rtrim(\Illuminate\Support\Str::limit($pageDesc, 145, ''));
@@ -1325,7 +1345,7 @@
         <div class="MoveSmoth-chat-header">
             <div class="MoveSmoth-chat-header-left">
                 <div class="MoveSmoth-chat-bot-av">
-                    <img src="{{ asset('images/favicon.png') }}" alt="MoveSmoth Icon">
+                    <img width="32" height="32" title="MoveSmoth Icon" src="{{ asset('images/favicon.png') }}" alt="MoveSmoth Icon">
                 </div>
                 <div class="MoveSmoth-chat-header-text">
                     <div class="MoveSmoth-chat-assistant-title">Move Smoth Assistant</div>

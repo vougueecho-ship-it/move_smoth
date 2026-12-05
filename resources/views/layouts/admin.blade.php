@@ -134,7 +134,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <a href="{{ route('admin.dashboard') }}" class="sidebar-brand d-flex align-items-center justify-content-center py-4">
-            <img src="{{ asset('images/logo.png') }}" alt="MoveSmoth Logo" style="height: 38px; max-width: 90%; object-fit: contain;">
+            <img width="72" height="72" title="MoveSmoth Logo" src="{{ asset('images/logo.png') }}" alt="MoveSmoth Logo" style="height: 38px; max-width: 90%; object-fit: contain;">
         </a>
         <ul class="sidebar-nav">
             <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i class="fas fa-home"></i> Dashboard</a></li>

@@ -151,7 +151,7 @@
                 <li class="breadcrumb-item text-white active fw-bold" aria-current="page">Packing Services</li>
             </ol>
         </nav>
-        <h1 class="display-3 fw-900 text-white mb-3">Best Packing Services from Trusted Moving Companies@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
+        <h1 class="display-3 fw-900 text-white mb-3">Best Packing Services from Trusted Moving Companies @if(request()->integer('page') > 1)— Page {{ request()->integer('page') }}@endif</h1>
         <p class="lead text-white opacity-75 mb-0 max-w-600 mx-auto">Compare professional packers and full packing services—ratings, rates, and free estimates from trusted movers near you.</p>
     </div>
 </section>
@@ -209,7 +209,7 @@
                             <div class="mover-directory-card-body">
                                 <div class="mover-directory-card-logo-area">
                                     @if($company->logo_url)
-                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }} Logo">
+                                        <img width="72" height="72" title="{{ $company->name }} Logo" src="{{ $company->logo_url }}" alt="{{ $company->name }} Logo">
                                     @else
                                         <div class="mover-directory-card-logo-fallback">
                                             {{ strtoupper(substr($company->name, 0, 2)) }}
@@ -220,7 +220,7 @@
                                     <h3 class="mover-directory-card-title">
                                         <a href="{{ route('front.company.profile', $company->slug) }}" title="{{ $company->name }}">
                                             {{ $company->name }}
-                                            <img src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
+                                            <img width="32" height="32" title="Verified" src="{{ asset('images/verified_badge.png') }}" alt="Verified" class="mover-verified-check" style="width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; display: inline-block; vertical-align: middle; margin-left: 6px;">
                                         </a>
                                     </h3>
                                     <div class="mover-directory-card-rating-row">
@@ -259,7 +259,7 @@
 
                 @if($companies->hasPages())
                 <div class="mt-5 d-flex justify-content-center">
-                    {!! $companies->links() !!}
+                    {{ $companies->links('pagination::bootstrap-5') }}
                 </div>
                 @endif
             </div>
@@ -557,7 +557,7 @@
 <!-- 7. FAQ Section -->
 <section class="section-padding bg-white border-top">
     <div class="container">
-        <h2 class="text-center fw-800 text-primary mb-5">Frequently Asked Questions</h2>
+        <h2 class="text-center fw-800 text-primary mb-5">Packing Service Questions</h2>
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <div class="accordion faq-accordion" id="faqAccordion">

@@ -121,7 +121,7 @@
 
                 <div class="md-hero-right">
                     <div class="md-photo-card">
-                        <img src="{{ asset('images/about-story.jpg') }}" alt="Verified moving professionals across the United States" loading="eager">
+                        <img width="1200" height="675" title="Verified moving professionals across the United States" src="{{ asset('images/about-story.jpg') }}" alt="Verified moving professionals across the United States" loading="eager">
                         <div class="md-photo-scrim" aria-hidden="true"></div>
 
                         <div class="md-photo-top">

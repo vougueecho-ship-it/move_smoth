@@ -482,9 +482,9 @@
                             <div class="sm-pc-id">
                                 <div class="sm-pc-logo">
                                     @if(!empty($company->logo_url))
-                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                        <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                     @elseif(!empty($company->logo))
-                                        <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
+                                        <img title="{{ $company->name }}" width="72" height="72" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
                                     @else
                                         <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                     @endif
@@ -578,9 +578,9 @@
                                         <span class="sm-mx-rank {{ $idx === 0 ? 'is-top' : '' }}">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                         <div class="sm-mx-logo">
                                             @if(!empty($company->logo_url))
-                                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                                <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                             @elseif(!empty($company->logo))
-                                                <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
+                                                <img title="{{ $company->name }}" width="72" height="72" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
                                             @else
                                                 <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                             @endif
@@ -690,9 +690,9 @@
                             <div class="sm-dos-brand">
                                 <div class="sm-dos-logo">
                                     @if(!empty($company->logo_url))
-                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                        <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                     @elseif(!empty($company->logo))
-                                        <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
+                                        <img title="{{ $company->name }}" width="72" height="72" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy">
                                     @else
                                         <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                     @endif
@@ -880,7 +880,7 @@
                                     <div class="sm-dc-logo-wrap">
                                         <div class="sm-dc-logo">
                                             @if($company->logo_url)
-                                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                                <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                             @else
                                                 <span>{{ strtoupper(substr($company->name, 0, 2)) }}</span>
                                             @endif

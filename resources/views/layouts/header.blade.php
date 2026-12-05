@@ -2,7 +2,7 @@
     <div class="container ms-header-shell">
         <div class="ms-header-bar">
             <a class="ms-header-brand" href="{{ route('front.home') }}">
-                <img src="{{ asset('images/logo.png') }}" alt="Move Smoth" width="150" height="38">
+                <img title="Move Smoth" src="{{ asset('images/logo.png') }}" alt="Move Smoth" width="150" height="38">
             </a>
 
             <button class="ms-header-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">

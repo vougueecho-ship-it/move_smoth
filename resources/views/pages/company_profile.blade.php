@@ -283,7 +283,7 @@
                     <div class="ms-cp-idr">
                         <div class="ms-cp-mark {{ $company->logo_url ? 'has-img' : '' }}">
                             @if($company->logo_url)
-                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }} logo">
+                                <img width="72" height="72" title="{{ $company->name }} logo" src="{{ $company->logo_url }}" alt="{{ $company->name }} logo">
                             @else
                                 <span aria-hidden="true">{{ $initials }}</span>
                             @endif
@@ -412,7 +412,7 @@
                     <header class="ms-cp-block-head">
                         <div class="ms-cp-block-title">
                             <span class="ms-cp-num">01</span>
-                            <h2>Reviews</h2>
+                            <h2>Reviews for {{ $company->name }}</h2>
                         </div>
                     </header>
                     <div class="ms-cp-sum">
@@ -545,7 +545,7 @@
                             <span class="ms-cp-v50-ico" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
                             <div>
                                 <span class="ms-cp-v50-kicker">Section 02</span>
-                                <h2>Licensing &amp; Credentials</h2>
+                                <h2>{{ $company->name }} Licensing &amp; Credentials</h2>
                             </div>
                         </div>
                         @if($company->dot_number || $company->mc_number)
@@ -626,7 +626,7 @@
                             <span class="ms-cp-v50-ico" aria-hidden="true"><i class="fas fa-truck-fast"></i></span>
                             <div>
                                 <span class="ms-cp-v50-kicker">Section 03</span>
-                                <h2>Moving Services</h2>
+                                <h2>Moving Services from {{ $company->name }}</h2>
                             </div>
                         </div>
                     </header>
@@ -661,7 +661,7 @@
                             <span class="ms-cp-v50-ico" aria-hidden="true"><i class="fas fa-building"></i></span>
                             <div>
                                 <span class="ms-cp-v50-kicker">Section 04</span>
-                                <h2>Company Overview</h2>
+                                <h2>{{ $company->name }} Overview</h2>
                             </div>
                         </div>
                     </header>
@@ -703,7 +703,7 @@
                     <header class="ms-cp-block-head">
                         <div class="ms-cp-block-title">
                             <span class="ms-cp-num">05</span>
-                            <h2>FAQ</h2>
+                            <h2>{{ $company->name }} FAQ</h2>
                         </div>
                     </header>
                     <div class="ms-cp-faq">

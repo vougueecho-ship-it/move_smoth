@@ -148,7 +148,7 @@
 
                 {{-- Custom Move Smoth Vector Illustration --}}
                 <div class="sr-hero-art">
-                    <img src="{{ asset('images/resource-hero-vector.jpg') }}" alt="{{ $service['breadcrumb'] }} moving truck and route illustration">
+                    <img width="1200" height="675" title="{{ $service['breadcrumb'] }} moving truck and route illustration" src="{{ asset('images/resource-hero-vector.jpg') }}" alt="{{ $service['breadcrumb'] }} moving truck and route illustration">
                 </div>
             </div>
 
@@ -238,7 +238,7 @@
                             <div class="sr-pc-identity">
                                 <div class="sr-pc-logo">
                                     @if(!empty($pick->logo_url))
-                                        <img src="{{ $pick->logo_url }}" alt="{{ $pick->name }}" loading="lazy">
+                                        <img width="72" height="72" title="{{ $pick->name }}" src="{{ $pick->logo_url }}" alt="{{ $pick->name }}" loading="lazy">
                                     @else
                                         <span>{{ $pickInit }}</span>
                                     @endif
@@ -334,7 +334,7 @@
                             <div class="sr-dc-brand">
                                 <div class="sr-dc-logo">
                                     @if(!empty($company->logo_url))
-                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                        <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                     @else
                                         <span>{{ $initials }}</span>
                                     @endif
@@ -462,7 +462,7 @@
                                 <span class="sr-dc2-rank">#{{ str_pad($rank, 2, '0', STR_PAD_LEFT) }}</span>
                                 <div class="sr-dc2-logo">
                                     @if(!empty($company->logo_url))
-                                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                        <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                                     @else
                                         <span>{{ $initials }}</span>
                                     @endif

@@ -15,7 +15,7 @@
 <!-- Hero — Instant Move Planner (same layout; only bg + swap + truck logic) -->
 <section class="hero-section ms-hero">
     <div class="ms-hero-bg" aria-hidden="true">
-        <img src="{{ asset('images/ms-hero-bg-v2.jpg') }}" alt="Movers loading a truck for a home move" class="ms-hero-photo" width="1600" height="900" fetchpriority="high">
+        <img title="Movers loading a truck for a home move" src="{{ asset('images/ms-hero-bg-v2.jpg') }}" alt="Movers loading a truck for a home move" class="ms-hero-photo" width="1600" height="900" fetchpriority="high">
         <div class="ms-hero-shade"></div>
     </div>
 
@@ -159,7 +159,7 @@
                             @if($rev->company && $rev->company->slug)
                                 <a href="{{ route('front.company.profile', $rev->company->slug) }}" class="ms-rev-logo text-decoration-none {{ ($rev->company && $rev->company->logo) ? 'has-logo' : $logoTone }}" aria-label="{{ $companyName }}">
                                     @if($rev->company && $rev->company->logo)
-                                        <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
+                                        <img title="{{ $companyName }}" width="72" height="72" src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
                                     @else
                                         <i class="fas fa-truck ms-rev-icon" aria-hidden="true"></i>
                                     @endif
@@ -167,7 +167,7 @@
                             @else
                                 <div class="ms-rev-logo {{ ($rev->company && $rev->company->logo) ? 'has-logo' : $logoTone }}">
                                     @if($rev->company && $rev->company->logo)
-                                        <img src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
+                                        <img title="{{ $companyName }}" width="72" height="72" src="{{ asset('storage/' . $rev->company->logo) }}" alt="{{ $companyName }}" loading="lazy" decoding="async">
                                     @else
                                         <i class="fas fa-truck ms-rev-icon" aria-hidden="true"></i>
                                     @endif
@@ -316,7 +316,7 @@
                 <div class="ms-mover-body">
                     <a href="{{ $profileUrl }}" class="ms-mover-logo text-decoration-none {{ $company->logo ? 'has-logo' : '' }}" aria-label="{{ $company->name }}">
                         @if($company->logo)
-                            <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy" decoding="async">
+                            <img title="{{ $company->name }}" width="72" height="72" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}" loading="lazy" decoding="async">
                         @else
                             <span>{{ $initials }}</span>
                         @endif
@@ -570,7 +570,7 @@
 
         <div class="ms-guide-stage">
             <div class="ms-guide-visual">
-                <img src="{{ asset('images/about-story.jpg') }}" alt="Keys and home model representing a smooth home relocation" loading="lazy">
+                <img width="1200" height="675" title="Keys and home model representing a smooth home relocation" src="{{ asset('images/about-story.jpg') }}" alt="Keys and home model representing a smooth home relocation" loading="lazy">
                 <div class="ms-guide-caption">
                     <p>Relocating to a new home or office is a major milestone, but finding a reliable moving company to handle your transition can be challenging. With hundreds of local and long-distance moving services operating across the United States, Move Smoth simplifies your search with verified customer reviews, clear licensing data, and real-time cost estimations.</p>
                 </div>

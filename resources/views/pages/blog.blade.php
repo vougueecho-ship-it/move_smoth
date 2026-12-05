@@ -68,7 +68,7 @@
             <div class="blg-mast">
                 <div class="blg-mast-copy">
                     <span class="blg-kicker"><i class="fas fa-newspaper" aria-hidden="true"></i> Move Smoth Journal</span>
-                    <h1>Moving Guides, Cost Breakdowns &amp; Expert Tips@if(request()->integer('page') > 1) — Page {{ request()->integer('page') }}@endif</h1>
+                    <h1>Moving Guides, Cost Breakdowns &amp; Expert Tips @if(request()->integer('page') > 1)— Page {{ request()->integer('page') }}@endif</h1>
                     <p>Practical advice, real 2026 cost ranges, and step-by-step checklists written to help you plan a smooth, stress-free relocation.</p>
                 </div>
 
@@ -80,7 +80,7 @@
                     <input type="text" name="search" value="{{ $searchTerm }}" placeholder="Search guides, costs, checklists..." aria-label="Search blog articles">
                     @if($searchTerm !== '')
                         <a href="{{ route('front.blog', $activeCat ? ['category' => $activeCat] : []) }}" class="blg-s-clear" title="Clear search" aria-label="Clear search">
-                            <i class="fas fa-times" aria-hidden="true"></i>
+                            Clear
                         </a>
                     @endif
                     <button type="submit">Search</button>
@@ -136,7 +136,7 @@
                 <article class="blg-featured">
                     <a href="{{ $featUrl }}" class="blg-feat-media">
                         <span class="blg-feat-badge"><i class="fas fa-star" aria-hidden="true"></i> Featured Guide</span>
-                        <img src="{{ $featured->featured_image_url }}" alt="{{ $featured->title }}">
+                        <img width="1200" height="675" title="{{ $featured->title }}" src="{{ $featured->featured_image_url }}" alt="{{ $featured->title }}">
                     </a>
 
                     <div class="blg-feat-body">
@@ -184,7 +184,7 @@
                         @endphp
                         <article class="blg-card">
                             <a href="{{ $postUrl }}" class="blg-card-media">
-                                <img src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" loading="lazy">
+                                <img width="1200" height="675" title="{{ $blog->title }}" src="{{ $blog->featured_image_url }}" alt="{{ $blog->title }}" loading="lazy">
                             </a>
 
                             <div class="blg-card-body">

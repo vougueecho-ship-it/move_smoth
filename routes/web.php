@@ -331,26 +331,34 @@ Route::get('/storage-link', function () {
     $target = storage_path('app/public');
     $shortcut = $_SERVER['DOCUMENT_ROOT'] . '/storage';
 
+    $plain = function (string $message) {
+        return response($message, 200)
+            ->header('Content-Type', 'text/plain; charset=UTF-8')
+            ->header('X-Robots-Tag', 'noindex');
+    };
+
     if (file_exists($shortcut)) {
         if (is_link($shortcut)) {
-            return "Storage symlink already exists on server at: " . $shortcut;
+            return $plain("Storage symlink already exists on server at: " . $shortcut);
         }
-        return "A physical folder or file named 'storage' already exists at: " . $shortcut . ". Please delete or rename it first.";
+        return $plain("A physical folder or file named 'storage' already exists at: " . $shortcut . ". Please delete or rename it first.");
     }
 
     if (symlink($target, $shortcut)) {
-        return "Storage symlink created successfully on server at: " . $shortcut . " pointing to: " . $target;
+        return $plain("Storage symlink created successfully on server at: " . $shortcut . " pointing to: " . $target);
     }
 
     try {
         \Illuminate\Support\Facades\Artisan::call('storage:link');
-        return "Artisan storage:link fallback executed.";
+        return $plain("Artisan storage:link fallback executed.");
     } catch (\Exception $e) {
-        return "Symlink failed: " . $e->getMessage();
+        return $plain("Symlink failed: " . $e->getMessage());
     }
 });
 
 Route::get('/clear-cache', function () {
     \Illuminate\Support\Facades\Artisan::call('optimize:clear');
-    return "Move Smoth Laravel cache cleared successfully!";
+    return response("Move Smoth Laravel cache cleared successfully!", 200)
+        ->header('Content-Type', 'text/plain; charset=UTF-8')
+        ->header('X-Robots-Tag', 'noindex');
 });

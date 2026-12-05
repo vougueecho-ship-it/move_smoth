@@ -45,7 +45,7 @@
     {{-- Full-bleed about hero --}}
     <section class="ms-about-hero">
         <div class="ms-about-hero-media" aria-hidden="true">
-            <img src="{{ asset('images/ms-hero-bg-v2.jpg') }}" alt="Movers loading a truck for a home move" width="1600" height="900" fetchpriority="high">
+            <img title="Movers loading a truck for a home move" src="{{ asset('images/ms-hero-bg-v2.jpg') }}" alt="Movers loading a truck for a home move" width="1600" height="900" fetchpriority="high">
             <div class="ms-about-hero-shade"></div>
         </div>
 

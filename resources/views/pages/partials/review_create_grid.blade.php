@@ -27,7 +27,7 @@
                     <div class="wr-card-id">
                         <div class="wr-logo">
                             @if($company->logo_url)
-                                <img src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
+                                <img width="72" height="72" title="{{ $company->name }}" src="{{ $company->logo_url }}" alt="{{ $company->name }}" loading="lazy">
                             @else
                                 <span>{{ $initials }}</span>
                             @endif

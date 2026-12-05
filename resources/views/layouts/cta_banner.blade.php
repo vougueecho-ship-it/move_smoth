@@ -23,10 +23,10 @@
 
             <div class="ms-cta-visual">
                 <div class="ms-cta-img-main">
-                    <img src="{{ asset('images/ms-hero-movers.jpg') }}" alt="Professional movers loading moving boxes" loading="lazy">
+                    <img width="1200" height="675" title="Professional movers loading moving boxes" src="{{ asset('images/ms-hero-movers.jpg') }}" alt="Professional movers loading moving boxes" loading="lazy">
                 </div>
                 <div class="ms-cta-img-mini">
-                    <img src="{{ asset('images/about-story.jpg') }}" alt="Home keys for a smooth move" loading="lazy">
+                    <img width="1200" height="675" title="Home keys for a smooth move" src="{{ asset('images/about-story.jpg') }}" alt="Home keys for a smooth move" loading="lazy">
                 </div>
             </div>
         </div>

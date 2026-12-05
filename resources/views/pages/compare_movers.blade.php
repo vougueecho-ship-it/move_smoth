@@ -471,7 +471,7 @@
             }
             const iconHtml = mover
                 ? (mover.logo
-                    ? `<img src="${escHtml(mover.logo)}" alt="${escHtml(mover.name)}">`
+                    ? `<img width="72" height="72" title="${escHtml(mover.name)}" src="${escHtml(mover.logo)}" alt="${escHtml(mover.name)}">`
                     : `<span>${escHtml(mover.name.substring(0, 2).toUpperCase())}</span>`)
                 : `<i class="fas fa-truck-moving" aria-hidden="true"></i>`;
 
@@ -645,7 +645,7 @@
             const isTop = maxRating > 0 && ratingNum === maxRating;
             const loc = `${mover.city ? mover.city + ', ' : ''}${mover.state || 'US'}`;
             const logoHtml = mover.logo
-                ? `<img src="${escHtml(mover.logo)}" alt="${escHtml(mover.name)}">`
+                ? `<img width="72" height="72" title="${escHtml(mover.name)}" src="${escHtml(mover.logo)}" alt="${escHtml(mover.name)}">`
                 : `<span>${escHtml(mover.name.substring(0, 2).toUpperCase())}</span>`;
 
             const services = [

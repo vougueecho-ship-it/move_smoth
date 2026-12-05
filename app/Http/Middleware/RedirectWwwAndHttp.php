@@ -32,6 +32,17 @@ class RedirectWwwAndHttp
             }
         }
 
+        // ?page=1 is the same document as the clean URL. Redirect so it is not a second canonical.
+        if ((string) $request->query('page') === '1') {
+            $query = $request->query();
+            unset($query['page']);
+            $target = $request->url();
+            if ($query !== []) {
+                $target .= '?' . http_build_query($query);
+            }
+            return $this->withSecurityHeaders(redirect()->to($target, 301), !$isLocal && $request->secure());
+        }
+
         $response = $next($request);
 
         return $this->withSecurityHeaders($response, !$isLocal && $request->secure());

@@ -32,7 +32,7 @@
             <div class="ms-rf-company-left">
                 <div class="ms-rf-logo {{ $company->logo_url ? 'has-img' : '' }}">
                     @if($company->logo_url)
-                        <img src="{{ $company->logo_url }}" alt="{{ $company->name }} logo" width="88" height="88">
+                        <img title="{{ $company->name }} logo" src="{{ $company->logo_url }}" alt="{{ $company->name }} logo" width="88" height="88">
                     @else
                         <span>{{ $initials }}</span>
                     @endif
