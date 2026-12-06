@@ -1,18 +1,15 @@
 User-agent: *
 
-# Faceted / utility query strings only (pagination is allowed; canonicals handle duplicates)
+# Faceted / utility query strings only (pagination and blog categories are allowed)
 Disallow: /*?sort=
 Disallow: /*?from=
 Disallow: /*?search=
-Disallow: /*?category=
 
-# Private / app areas
+# Private / app areas. Signup and quote forms use noindex, so they are not Disallowed.
 Disallow: /cdn-cgi/
 Disallow: /admin
 Disallow: /admin/
 Disallow: /login
-Disallow: /register
-Disallow: /register/company
 Disallow: /company/login
 Disallow: /company/dashboard
 Disallow: /company/leads

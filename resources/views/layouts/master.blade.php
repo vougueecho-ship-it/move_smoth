@@ -44,7 +44,7 @@
         $ogType    = trim($__env->yieldContent('og_type')) ?: 'website';
 
         $pageNumForMeta = max(1, (int) request()->query('page', 1));
-        $isFilterQueryEarly = request()->hasAny(['q', 'search', 'category', 'state', 'sort']);
+        $isFilterQueryEarly = request()->hasAny(['q', 'search', 'state', 'sort']);
         if ($pageNumForMeta > 1 && !$isFilterQueryEarly) {
             $pageLabel = 'Page ' . $pageNumForMeta;
             $withPage = function (string $value, int $max) use ($pageLabel): string {
@@ -92,8 +92,8 @@
         }
 
         $robots = 'index, follow';
-        // Only filter/search result URLs — not the main /movers/search landing page
-        if (request()->hasAny(['q', 'search', 'category', 'state', 'sort'])) {
+        // Search and sort filters stay out of the index. Blog ?category= archives are real topic pages.
+        if (request()->hasAny(['q', 'search', 'state', 'sort'])) {
             $robots = 'noindex, follow';
         }
         $robotsFinal = trim($__env->yieldContent('meta_robots')) ?: $robots;
@@ -104,11 +104,17 @@
             : 'https://movesmoth.com';
         $baseCanonical = rtrim($canonicalHost, '/') . (request()->path() === '/' ? '/' : '/' . ltrim(request()->path(), '/'));
 
-        $isFilterQuery = request()->hasAny(['q', 'search', 'category', 'state', 'sort']);
+        $isFilterQuery = request()->hasAny(['q', 'search', 'state', 'sort']);
         $pageNum = (int) request()->query('page', 1);
-        $canonicalUrl = (!$isFilterQuery && $pageNum > 1)
-            ? $baseCanonical . '?page=' . $pageNum
-            : $baseCanonical;
+        $categorySlug = request()->query('category');
+        $canonicalQuery = [];
+        if (!$isFilterQuery && is_string($categorySlug) && $categorySlug !== '') {
+            $canonicalQuery['category'] = $categorySlug;
+        }
+        if (!$isFilterQuery && $pageNum > 1) {
+            $canonicalQuery['page'] = $pageNum;
+        }
+        $canonicalUrl = $baseCanonical . ($canonicalQuery !== [] ? '?' . http_build_query($canonicalQuery) : '');
 
         $ogImage = trim($__env->yieldContent('og_image'));
         if ($ogImage === '') {
