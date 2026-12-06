@@ -657,7 +657,7 @@ class SiteController extends Controller
     {
         $q = trim((string) $request->get('q'));
         if (strlen($q) < 2) {
-            return response()->json([]);
+            return response()->json([])->header('X-Robots-Tag', 'noindex, nofollow');
         }
 
         $numeric = (bool) preg_match('/^\d+$/', $q);
@@ -715,7 +715,7 @@ class SiteController extends Controller
             ];
         })->values();
 
-        return response()->json($suggestions);
+        return response()->json($suggestions)->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
 

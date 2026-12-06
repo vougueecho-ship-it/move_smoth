@@ -88,18 +88,6 @@ Route::get('/movers.sitemap.xml', function () use ($forceCanonicalUrl, $xmlRespo
             'changefreq' => 'weekly',
             'priority' => '0.9',
         ];
-        $urls[] = [
-            'loc' => route('front.review.form', $company->slug),
-            'lastmod' => $lastmod,
-            'changefreq' => 'monthly',
-            'priority' => '0.5',
-        ];
-        $urls[] = [
-            'loc' => route('front.contact-mover', $company->slug),
-            'lastmod' => $lastmod,
-            'changefreq' => 'weekly',
-            'priority' => '0.7',
-        ];
     }
 
     return $xmlResponse($urls);
