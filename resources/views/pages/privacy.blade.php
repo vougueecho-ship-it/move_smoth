@@ -84,6 +84,95 @@
         background: #f8fafc;
         border-radius: 0 8px 8px 0;
     }
+
+    @media (max-width: 991.98px) {
+        .legal-page {
+            padding: 20px 0 48px;
+        }
+
+        .legal-page .row {
+            --bs-gutter-y: 1rem;
+        }
+
+        .legal-sidebar,
+        .legal-card,
+        .legal-page .col-lg-9 {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .legal-sidebar {
+            position: static;
+            margin-bottom: 4px;
+        }
+
+        .toc-card {
+            padding: 14px 14px 12px;
+        }
+
+        .legal-toc-title {
+            margin-bottom: 10px !important;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .toc-card nav {
+            flex-direction: row !important;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 8px !important;
+            margin: 0 -2px;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .toc-card nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .toc-link {
+            flex: none;
+            white-space: nowrap;
+            border: 1px solid #e2e8f0;
+            border-left-color: #e2e8f0;
+            border-radius: 999px;
+            padding: 8px 12px;
+            background: #fff;
+        }
+
+        .legal-card {
+            padding: 22px 16px;
+            border-radius: 16px;
+            overflow-wrap: break-word;
+        }
+
+        .legal-card h1 {
+            font-size: 1.85rem;
+            line-height: 1.15;
+        }
+
+        .legal-card h2 {
+            font-size: 1.25rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .legal-card h3 {
+            font-size: 1.05rem;
+            margin-top: 22px;
+        }
+
+        .legal-card .lead {
+            font-size: 1.02rem;
+        }
+
+        .legal-card hr {
+            margin-bottom: 1.25rem !important;
+        }
+    }
 </style>
 @endsection
 
@@ -92,7 +181,7 @@
     <div class="container">
         <div class="row g-5">
             <!-- Sidebar TOC -->
-            <div class="col-lg-3 d-none d-lg-block legal-sidebar">
+            <div class="col-lg-3 legal-sidebar">
                 <div class="toc-card">
                     <p class="fw-bold text-dark mb-3 legal-toc-title">Table of Contents</p>
                     <nav class="d-flex flex-column gap-1">

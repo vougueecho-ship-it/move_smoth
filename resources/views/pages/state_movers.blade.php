@@ -151,7 +151,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm14" rel="stylesheet">
+    <link href="{{ asset('css/pages/state_movers.css') }}?v=sm15" rel="stylesheet">
 @endsection
 
 @section('content')

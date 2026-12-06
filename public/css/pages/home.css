@@ -2418,8 +2418,11 @@
    Mobile Responsiveness Upgrades (Screens < 576px)
    ============================================ */
 @media (max-width: 576px) {
-    .hero-section {
+    .hero-section:not(.ms-hero) {
         padding: 50px 0 40px !important;
+    }
+    .hero-section.ms-hero {
+        padding: 16px 0 28px !important;
     }
     .hero-content h1 {
         font-size: 2.2rem !important;

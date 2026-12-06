@@ -149,7 +149,8 @@
     font-size: clamp(2.2rem, 5.5vw, 4rem);
     font-weight: 800;
     letter-spacing: -0.035em;
-    line-height: 80px;
+    line-height: 1.08;
+    overflow-wrap: break-word;
     color: #ffffff !important;
 }
 
@@ -1458,6 +1459,88 @@
 
     .ms-cp-mob { display: flex; }
     .ms-cp { padding-bottom: 96px; }
+}
+
+@media (max-width: 767.98px) {
+    .ms-cp-main,
+    .ms-cp-content,
+    .ms-cp-side,
+    .ms-cp-jump,
+    .ms-cp-quote,
+    .ms-cp-quote input {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .ms-cp-scene { display: none; }
+
+    .ms-cp-hgrid { gap: 0; }
+
+    .ms-cp-hero-inner {
+        padding-top: 18px;
+        padding-bottom: 28px;
+    }
+
+    .ms-cp-idr { margin-bottom: 16px; }
+
+    .ms-cp-cta { margin-top: 4px; }
+
+    .ms-cp-hb {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .ms-cp-jump {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        margin-left: -4px;
+        margin-right: -4px;
+        padding-bottom: 12px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .ms-cp-jump::-webkit-scrollbar { display: none; }
+
+    .ms-cp-jump > span { flex: none; }
+
+    .ms-cp-jump a,
+    .ms-cp-jump .cp-nav-tab {
+        flex: none;
+        white-space: nowrap;
+        padding: 8px 12px;
+        background: #fff;
+        border: 1px solid var(--line);
+    }
+
+    .ms-cp-block-title,
+    .ms-cp-v50-title,
+    .ms-cp-v50-title > div,
+    .ms-cp-block-title h2 {
+        min-width: 0;
+    }
+
+    .ms-cp-block-title,
+    .ms-cp-v50-title,
+    .ms-cp-v50-head {
+        align-items: flex-start;
+    }
+
+    .ms-cp-block-title h2,
+    .ms-cp-v50-title h2 {
+        font-size: 1.28rem;
+        line-height: 1.22;
+    }
+
+    .ms-cp-dock-facts a,
+    .ms-cp-dock-facts span {
+        overflow-wrap: anywhere;
+    }
+
+    .ms-cp-quote { padding: 20px 16px 16px; }
+
+    .ms-cp-mob { z-index: 40; }
 }
 
 @media (max-width: 640px) {

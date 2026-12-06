@@ -38,7 +38,7 @@
                         <div class="dropdown">
                             <button class="ms-header-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span class="ms-header-user-avatar">{{ substr(auth()->user()->name, 0, 1) }}</span>
-                                <span class="ms-header-user-name d-none d-sm-inline">{{ explode(' ', auth()->user()->name)[0] }}</span>
+                                <span class="ms-header-user-name">{{ explode(' ', auth()->user()->name)[0] }}</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2 p-2">
                                 @if(auth()->user()->is_admin)
@@ -67,13 +67,26 @@
 <script>
     (function () {
         const nav = document.getElementById('mainNavbar');
+        if (!nav) return;
+
+        let scrolled = false;
+        let frame = 0;
+
         function syncSticky() {
-            if (!nav) return;
-            const y = window.scrollY || window.pageYOffset;
-            nav.classList.toggle('is-scrolled', y > 12);
+            frame = 0;
+            const y = window.scrollY || window.pageYOffset || 0;
+            // Hysteresis: don't flip the class on every pixel around the threshold.
+            const next = scrolled ? y > 2 : y > 20;
+            if (next === scrolled) return;
+            scrolled = next;
+            nav.classList.toggle('is-scrolled', scrolled);
         }
-        window.addEventListener('scroll', syncSticky, { passive: true });
-        document.addEventListener('DOMContentLoaded', syncSticky);
+
+        window.addEventListener('scroll', function () {
+            if (frame) return;
+            frame = requestAnimationFrame(syncSticky);
+        }, { passive: true });
+
         syncSticky();
     })();
 
@@ -82,12 +95,31 @@
         const btn = document.querySelector('.ms-header-drop-btn');
         if (!drop || !btn) return;
 
+        function setDropOpen(open) {
+            drop.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         btn.addEventListener('click', function (e) {
-            if (window.matchMedia('(max-width: 991.98px)').matches) {
-                e.preventDefault();
-                drop.classList.toggle('is-open');
-                btn.setAttribute('aria-expanded', drop.classList.contains('is-open') ? 'true' : 'false');
-            }
+            if (!window.matchMedia('(max-width: 991.98px)').matches) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const open = !drop.classList.contains('is-open');
+            setDropOpen(open);
+            if (!open) btn.blur();
         });
+
+        document.addEventListener('click', function (e) {
+            if (!drop.classList.contains('is-open')) return;
+            if (drop.contains(e.target)) return;
+            setDropOpen(false);
+        });
+
+        const navCollapse = document.getElementById('navbarContent');
+        if (navCollapse) {
+            navCollapse.addEventListener('hide.bs.collapse', function () {
+                setDropOpen(false);
+            });
+        }
     });
 </script>

@@ -1358,7 +1358,26 @@ html { scroll-padding-top: 160px; scroll-behavior: smooth; }
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {
     .mc-stage { grid-template-columns: 1fr; }
-    .mc-map-wrap { min-height: 320px; order: 2; }
+    .mc-map-wrap { min-height: 240px; order: 2; }
+    .mc-map-hint {
+        left: 12px;
+        right: 12px;
+        bottom: 34px;
+        transform: none;
+        width: auto;
+        max-width: none;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.35;
+    }
+    .mc-jump,
+    .mc-jump ul,
+    .mc-form,
+    .input-box,
+    .input-box input {
+        min-width: 0;
+        max-width: 100%;
+    }
     .mc-form { padding: 18px 12px 8px; }
     .mc-hiw-grid { grid-template-columns: 1fr; gap: 28px; }
     .mc-hiw-intro { position: static; }
@@ -1396,6 +1415,13 @@ html { scroll-padding-top: 160px; scroll-behavior: smooth; }
 }
 
 @media (max-width: 479.98px) {
+    .mc-meta-links {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .mc-meta-links a { white-space: nowrap; }
+
     .mc-choice-grid { grid-template-columns: 1fr; }
     .size-option-card { flex-direction: row; align-items: center; gap: 12px; }
     .size-icon { margin-bottom: 0; }

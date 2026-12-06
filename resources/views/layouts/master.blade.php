@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
     <!-- Google tag (gtag.js) - Deferred loading to speed up initial render and solve unused JavaScript errors -->
     <script>
@@ -17,6 +17,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <meta name="google-site-verification" content="w8JFych0DrhcP4fFP6YqOkq_VHRM0oQECvcqpjuU0Jg" />
     @php
         $decode = fn (string $value): string => html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -170,7 +171,7 @@
     <noscript><link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css" rel="stylesheet"></noscript>
 
     <!-- Custom CSS -->
-    <link href="{{ asset('css/app.css') }}?v=app11" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=app17" rel="stylesheet">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">

@@ -295,19 +295,30 @@ img {
     left: 0;
     right: 0;
     z-index: 1030;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFC 100%);
+    background: #fff;
     border-bottom: 0;
     padding: 10px 0 14px;
     box-shadow: inset 0 -3px 0 var(--accent);
-    transition: box-shadow 0.2s ease, background 0.2s ease;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
 }
 
-.ms-site-header.is-scrolled {
-    background: #fff;
-    box-shadow:
-        inset 0 -3px 0 var(--accent),
-        0 10px 28px rgba(15, 43, 76, 0.08);
-    padding-bottom: 14px;
+/* Shadow lives on its own layer so scrolling never repaints the bar. */
+.ms-site-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16px;
+    transform: translateY(100%);
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: 0 10px 28px rgba(15, 43, 76, 0.08);
+}
+
+.ms-site-header.is-scrolled::after {
+    opacity: 1;
 }
 
 .ms-header-shell {
@@ -668,25 +679,56 @@ img {
 }
 
 @media (max-width: 991.98px) {
+    body {
+        padding-top: 86px;
+    }
+
     .ms-site-header {
         padding-bottom: 8px;
     }
 
+    .ms-header-bar {
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 12px;
+    }
+
+    .ms-header-brand {
+        order: 1;
+        margin-right: auto;
+    }
+
     .ms-header-toggle {
         display: inline-flex;
+        order: 2;
+        margin-left: 0;
+        flex: 0 0 44px;
     }
 
+    .ms-header-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    /* flex:1 on desktop keeps the menu in the leftover row. Force a new full-width row. */
     .ms-header-collapse {
         display: none !important;
+        order: 3;
+        flex: 1 1 100%;
         width: 100%;
+        max-width: 100%;
+        min-width: 100%;
         flex-direction: column;
         align-items: stretch;
-        padding: 12px 0 4px;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 8px 0 6px;
         border-top: 1px solid #E6ECF3;
-        margin-top: 8px;
+        margin-top: 4px;
     }
 
-    .ms-header-collapse.show {
+    .ms-header-collapse.show,
+    .ms-header-collapse.collapsing {
         display: flex !important;
     }
 
@@ -714,32 +756,70 @@ img {
         width: 100%;
     }
 
-    .ms-mega {
+    .ms-mega,
+    .ms-header-drop:hover .ms-mega,
+    .ms-header-drop:focus-within .ms-mega,
+    .ms-header-drop.is-open .ms-mega {
         position: static;
+        left: auto;
+        top: auto;
         transform: none;
         width: 100%;
-        margin-top: 6px;
+        margin-top: 4px;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        display: none;
         box-shadow: none;
-        border: 1px solid #E6ECF3;
+        border: 0;
+        background: transparent;
+        padding: 0 0 0 8px;
+    }
+
+    .ms-mega {
+        display: none;
+    }
+
+    .ms-mega::before {
+        display: none;
     }
 
     .ms-header-drop.is-open .ms-mega {
         display: flex;
     }
 
-    .ms-header-drop.is-open .ms-header-drop-btn i {
+    .ms-mega-label {
+        margin: 8px 14px 2px;
+    }
+
+    .ms-mega-item {
+        color: #1E293B;
+        padding: 11px 14px;
+    }
+
+    .ms-header-drop:hover .ms-header-drop-btn i,
+    .ms-header-drop:focus-within .ms-header-drop-btn i {
+        transform: none;
+    }
+
+    .ms-header-drop.is-open .ms-header-drop-btn i,
+    .ms-header-drop.is-open:hover .ms-header-drop-btn i,
+    .ms-header-drop.is-open:focus-within .ms-header-drop-btn i {
         transform: rotate(180deg);
     }
 
     .ms-header-actions {
         width: 100%;
-        margin-top: 10px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #E6ECF3;
         flex-direction: column;
         align-items: stretch;
+        gap: 10px;
+    }
+
+    .ms-header-user {
+        width: 100%;
+        justify-content: flex-start;
     }
 
     .ms-header-cta {

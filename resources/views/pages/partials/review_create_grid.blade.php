@@ -51,10 +51,10 @@
                     </div>
 
                     <div class="wr-card-actions">
-                        <a href="{{ $reviewUrl }}" class="wr-btn-rate">
-                            <i class="fas fa-pen-to-square" aria-hidden="true"></i> Write {{ $company->name }} review
+                        <a href="{{ $reviewUrl }}" class="wr-btn-rate" aria-label="Write {{ $company->name }} review">
+                            <i class="fas fa-pen-to-square" aria-hidden="true"></i> Write a review
                         </a>
-                        <a href="{{ $profileUrl }}" class="wr-btn-prof">View {{ $company->name }} profile</a>
+                        <a href="{{ $profileUrl }}" class="wr-btn-prof" aria-label="View {{ $company->name }} profile">View profile</a>
                     </div>
                 </div>
             </article>

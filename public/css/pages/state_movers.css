@@ -1546,6 +1546,8 @@
 
 .sm-empty-box h3,
 .sm-empty-box .sm-empty-title { font-size: 1.18rem; font-weight: 800; margin: 0 0 6px; }
+
+/* ==========================================================================
    8. STATEWIDE SERVICES + EDITORIAL CONTENT + CITIES + FAQS + CTA
    ========================================================================== */
 .sm-srv-4 {
@@ -1802,10 +1804,22 @@
    9. RESPONSIVE
    ========================================================================== */
 @media (max-width: 991px) {
-    .sm-hero-grid { grid-template-columns: 1fr; gap: 28px; }
-    .sm-podium-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-    .sm-glance-row { grid-template-columns: 1fr; gap: 14px; }
-    .sm-rc-main { grid-template-columns: 1fr; gap: 16px; }
+    .sm-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .sm-hero-copy,
+    .sm-calc-card,
+    .sm-glance-row,
+    .sm-rc-main,
+    .sm-matrix-wrap,
+    .sm-subnav,
+    .sm-dir-grid,
+    .sm-srv-4,
+    .sm-faq-grid {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .sm-podium-grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
+    .sm-glance-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .sm-rc-main { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .sm-rc-brand { border-right: none; border-bottom: 1px solid var(--sm-border-lt); padding: 0 0 14px; }
     .sm-procon-grid { grid-template-columns: 1fr; }
     .sm-dir-grid { grid-template-columns: 1fr; }
@@ -1815,13 +1829,59 @@
 }
 
 @media (max-width: 575px) {
-    .sm-hero { padding: 26px 0 42px; }
-    .sm-hero-stats { grid-template-columns: 1fr; }
+    .sm-hero { padding: 18px 0 32px; }
+    .sm-hero-scrim {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.94) 72%, rgba(255, 255, 255, 0.82) 100%);
+    }
+    .sm-hero-copy h1 { font-size: 1.7rem; }
+    .sm-hero-statbar,
+    .sm-hero-stats {
+        grid-template-columns: 1fr;
+        max-width: none;
+    }
+    .sm-hero-statbar > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--sm-border-lt);
+    }
+    .sm-hero-statbar > div:last-child { border-bottom: 0; }
+    .sm-hero-statbar strong { font-size: 1.02rem; }
+    .sm-hero-statbar span { margin-top: 0; text-align: right; }
+    .sm-hero-trust { width: 100%; border-radius: 16px; }
+    .sm-calc-head {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 14px 14px 12px;
+    }
+    .sm-calc-head-left { flex: 1 1 100%; }
+    .sm-calc-head h2 { font-size: 1rem; }
+    .sm-calc-body { padding: 14px 14px 16px; }
+    .sm-subbar-inner { gap: 0 12px; }
+    .sm-subnav { width: 100%; }
+    .sm-subbar-stamp { padding: 0 0 10px; }
     .sm-size-grid { grid-template-columns: 1fr; }
-    .sm-two-col { grid-template-columns: 1fr; }
-    .sm-srv-4, .sm-cities-grid { grid-template-columns: 1fr; }
-    .sm-editorial-box { padding: 22px 18px; }
-    .sm-cta-box { padding: 24px 20px; }
+    .sm-two-col { grid-template-columns: minmax(0, 1fr); }
+    .sm-srv-4, .sm-cities-grid { grid-template-columns: minmax(0, 1fr); }
+    .sm-faq-item { padding: 14px; }
+    .sm-faq-item summary { align-items: flex-start; }
+    .sm-faq-q { min-width: 0; }
+    .sm-faq-a { margin-left: 0; }
+    .sm-editorial-box { padding: 22px 16px; }
+    .sm-cta-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px 16px;
+    }
+    .sm-cta-btns { flex-direction: column; }
+    .sm-cta-btns a { justify-content: center; width: 100%; }
+    .sm-step-nav { flex-wrap: wrap; }
+    .calc-btn-next.is-auto { flex: 1 1 140px; min-width: 0; }
+    .opt-pill { align-items: flex-start; }
+    .opt-pill > div:first-child { min-width: 0; }
 }
 
 

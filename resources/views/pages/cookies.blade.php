@@ -94,6 +94,124 @@
         font-size: 0.85rem;
         color: #475569;
     }
+
+    @media (max-width: 991.98px) {
+        .legal-page {
+            padding: 20px 0 48px;
+        }
+
+        .legal-sidebar {
+            position: static;
+            margin-bottom: 4px;
+        }
+
+        .toc-card {
+            padding: 14px 14px 12px;
+        }
+
+        .legal-toc-title {
+            margin-bottom: 10px !important;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .toc-card nav {
+            flex-direction: row !important;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 8px !important;
+            margin: 0 -2px;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .toc-card nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .toc-link {
+            flex: none;
+            white-space: nowrap;
+            border: 1px solid #e2e8f0;
+            border-left-color: #e2e8f0;
+            border-radius: 999px;
+            padding: 8px 12px;
+            background: #fff;
+        }
+
+        .legal-card {
+            padding: 22px 16px;
+            border-radius: 16px;
+            overflow-wrap: break-word;
+        }
+
+        .legal-card h1 {
+            font-size: 1.85rem;
+            line-height: 1.15;
+        }
+
+        .legal-card h2 {
+            font-size: 1.25rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .legal-card h3 {
+            font-size: 1.05rem;
+            margin-top: 22px;
+        }
+
+        .legal-card .lead {
+            font-size: 1.02rem;
+        }
+
+        .legal-card .table-responsive {
+            overflow: visible;
+        }
+
+        .cookie-table,
+        .cookie-table tbody,
+        .cookie-table tr,
+        .cookie-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .cookie-table thead {
+            display: none;
+        }
+
+        .cookie-table {
+            border: 0;
+        }
+
+        .cookie-table tr {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 12px 14px;
+            background: #fff;
+        }
+
+        .cookie-table td {
+            border: 0;
+            padding: 6px 0;
+        }
+
+        .cookie-table td::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+    }
 </style>
 @endsection
 
@@ -102,7 +220,7 @@
     <div class="container">
         <div class="row g-5">
             <!-- Sidebar TOC -->
-            <div class="col-lg-3 d-none d-lg-block legal-sidebar">
+            <div class="col-lg-3 legal-sidebar">
                 <div class="toc-card">
                     <p class="fw-bold text-dark mb-3 legal-toc-title">Table of Contents</p>
                     <nav class="d-flex flex-column gap-1">
@@ -193,53 +311,53 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>XSRF-TOKEN</strong></td>
-                                    <td>Strictly Necessary</td>
-                                    <td>MoveSmoth</td>
-                                    <td>Prevents Cross-Site Request Forgery security attacks.</td>
-                                    <td>Session</td>
+                                    <td data-label="Cookie"><strong>XSRF-TOKEN</strong></td>
+                                    <td data-label="Category">Strictly Necessary</td>
+                                    <td data-label="Provider">MoveSmoth</td>
+                                    <td data-label="Purpose">Prevents Cross-Site Request Forgery security attacks.</td>
+                                    <td data-label="Duration">Session</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>MoveSmoth_session</strong></td>
-                                    <td>Strictly Necessary</td>
-                                    <td>MoveSmoth</td>
-                                    <td>Maintains user state, calculator progression, and comparison slot selections.</td>
-                                    <td>2 Hours</td>
+                                    <td data-label="Cookie"><strong>MoveSmoth_session</strong></td>
+                                    <td data-label="Category">Strictly Necessary</td>
+                                    <td data-label="Provider">MoveSmoth</td>
+                                    <td data-label="Purpose">Maintains user state, calculator progression, and comparison slot selections.</td>
+                                    <td data-label="Duration">2 Hours</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>_ga</strong></td>
-                                    <td>Performance / Analytics</td>
-                                    <td>Google Analytics</td>
-                                    <td>Registers a unique ID used to generate statistical data on site usage.</td>
-                                    <td>2 Years</td>
+                                    <td data-label="Cookie"><strong>_ga</strong></td>
+                                    <td data-label="Category">Performance / Analytics</td>
+                                    <td data-label="Provider">Google Analytics</td>
+                                    <td data-label="Purpose">Registers a unique ID used to generate statistical data on site usage.</td>
+                                    <td data-label="Duration">2 Years</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>_gid</strong></td>
-                                    <td>Performance / Analytics</td>
-                                    <td>Google Analytics</td>
-                                    <td>Registers a unique ID used to track visitor behavior patterns within 24 hours.</td>
-                                    <td>24 Hours</td>
+                                    <td data-label="Cookie"><strong>_gid</strong></td>
+                                    <td data-label="Category">Performance / Analytics</td>
+                                    <td data-label="Provider">Google Analytics</td>
+                                    <td data-label="Purpose">Registers a unique ID used to track visitor behavior patterns within 24 hours.</td>
+                                    <td data-label="Duration">24 Hours</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>_gat</strong></td>
-                                    <td>Performance / Analytics</td>
-                                    <td>Google Analytics</td>
-                                    <td>Used to throttle request rate, limiting data collection on high-traffic pages.</td>
-                                    <td>1 Minute</td>
+                                    <td data-label="Cookie"><strong>_gat</strong></td>
+                                    <td data-label="Category">Performance / Analytics</td>
+                                    <td data-label="Provider">Google Analytics</td>
+                                    <td data-label="Purpose">Used to throttle request rate, limiting data collection on high-traffic pages.</td>
+                                    <td data-label="Duration">1 Minute</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>zip_history</strong></td>
-                                    <td>Functional</td>
-                                    <td>MoveSmoth</td>
-                                    <td>Remembers recently entered ZIP codes to speed up quote form calculations.</td>
-                                    <td>30 Days</td>
+                                    <td data-label="Cookie"><strong>zip_history</strong></td>
+                                    <td data-label="Category">Functional</td>
+                                    <td data-label="Provider">MoveSmoth</td>
+                                    <td data-label="Purpose">Remembers recently entered ZIP codes to speed up quote form calculations.</td>
+                                    <td data-label="Duration">30 Days</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>dnt_preference</strong></td>
-                                    <td>Strictly Necessary</td>
-                                    <td>MoveSmoth</td>
-                                    <td>Saves user choice regarding tracking opt-outs (Do Not Track).</td>
-                                    <td>1 Year</td>
+                                    <td data-label="Cookie"><strong>dnt_preference</strong></td>
+                                    <td data-label="Category">Strictly Necessary</td>
+                                    <td data-label="Provider">MoveSmoth</td>
+                                    <td data-label="Purpose">Saves user choice regarding tracking opt-outs (Do Not Track).</td>
+                                    <td data-label="Duration">1 Year</td>
                                 </tr>
                             </tbody>
                         </table>
