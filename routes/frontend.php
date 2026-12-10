@@ -45,6 +45,7 @@ Route::redirect('/state-move-guides/wmoving-to-washington-state-the-ultimate-rel
 Route::redirect('/movers/ca',          '/movers/california', 301);
 Route::redirect('/movers/tx',          '/movers/texas', 301);
 Route::redirect('/movers/fl',          '/movers/florida', 301);
+Route::redirect('/movers/ny',          '/movers/new-york', 301);
 Route::redirect('/movers/wa',          '/movers/washington', 301);
 Route::redirect('/movers/il',          '/movers/illinois', 301);
 Route::redirect('/movers/pa',          '/movers/pennsylvania', 301);
@@ -102,6 +103,8 @@ Route::redirect('/movers/il/chicago',          '/movers/illinois/chicago', 301);
 Route::redirect('/movers/tx/houston',          '/movers/texas/houston', 301);
 Route::redirect('/movers/tx/dallas',           '/movers/texas/dallas', 301);
 Route::redirect('/movers/tx/austin',           '/movers/texas/austin', 301);
+Route::redirect('/movers/fl/naples',           '/movers/florida/naples', 301);
+Route::redirect('/movers/fl/st-petersburg',    '/movers/florida/st-petersburg', 301);
 Route::redirect('/movers/fl/miami',            '/movers/florida/miami', 301);
 Route::redirect('/movers/fl/orlando',          '/movers/florida/orlando', 301);
 

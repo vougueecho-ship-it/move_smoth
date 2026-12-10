@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\Review;
 use App\Models\State;
 use App\Models\City;
+use App\Models\CityContent;
 use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\QuoteRequest;
@@ -153,7 +154,7 @@ class SiteController extends Controller
             return redirect()->route('front.movers', [], 301);
         }
 
-        // Canonical slug redirect (e.g. /movers/in -> /movers/indiana, /movers/ct -> /movers/connecticut)
+        // One page, one address. /movers/tx sends people to /movers/texas.
         $canonicalSlug = strtolower($stateModel->slug ?: \Illuminate\Support\Str::slug($stateModel->name));
         if ($state !== $canonicalSlug) {
             return redirect()->route('front.state.movers', $canonicalSlug, 301);
@@ -299,27 +300,15 @@ class SiteController extends Controller
             $citySlug = 'new-york-city';
         }
 
-        $cityModelQuery = City::whereHas('content', fn($q) => $q->where('slug', $citySlug)->orWhere('slug', 'movers-in-' . $citySlug))
-            ->where('state_id', $stateModel->id)
-            ->with('content');
+        $cityModel = $this->resolveCity($stateModel, $citySlug);
 
-        if (\Illuminate\Support\Facades\Schema::hasTable('city_faqs')) {
-            $cityModelQuery->with('faqs');
-        }
-
-        $cityModel = $cityModelQuery->first();
-
-        if (
-            !$cityModel
-            || !$cityModel->content
-            || !$cityModel->content->is_active
-            || empty($cityModel->content->content)
-        ) {
+        if (!$cityModel) {
             return redirect()->route('front.state.movers', $canonicalStateSlug, 301);
         }
 
-        // Canonical redirect: always enforce /movers/{state-slug}/{city-slug} (T-08)
-        $canonicalCitySlug = strtolower($cityModel->content->slug);
+        $this->ensureCityContent($cityModel);
+
+        $canonicalCitySlug = $this->canonicalCitySlug($cityModel);
         if ($state !== $canonicalStateSlug || $city !== $canonicalCitySlug) {
             return redirect()->route('front.city.movers', [$canonicalStateSlug, $canonicalCitySlug], 301);
         }
@@ -1031,6 +1020,93 @@ class SiteController extends Controller
             });
             
         return view('pages.compare_movers', compact('companies'));
+    }
+
+    private function resolveCity(State $stateModel, string $citySlug): ?City
+    {
+        $aliases = [
+            'st-petersburg' => 'saint-petersburg',
+            'st-pete' => 'saint-petersburg',
+        ];
+        $lookupSlugs = array_values(array_unique(array_filter([
+            $citySlug,
+            $aliases[$citySlug] ?? null,
+        ])));
+
+        $query = City::query()
+            ->where('state_id', $stateModel->id)
+            ->where(function ($q) use ($lookupSlugs) {
+                $q->whereHas('content', function ($content) use ($lookupSlugs) {
+                    $content->where(function ($inner) use ($lookupSlugs) {
+                        $inner->whereIn('slug', $lookupSlugs);
+                        foreach ($lookupSlugs as $slug) {
+                            $inner->orWhere('slug', 'movers-in-' . $slug);
+                        }
+                    });
+                });
+                foreach ($lookupSlugs as $slug) {
+                    $q->orWhereRaw(
+                        'LOWER(REPLACE(REPLACE(REPLACE(name, ".", ""), "\'", ""), " ", "-")) = ?',
+                        [$slug]
+                    );
+                }
+            })
+            ->with('content');
+
+        if (\Illuminate\Support\Facades\Schema::hasTable('city_faqs')) {
+            $query->with('faqs');
+        }
+
+        $cities = $query->get();
+
+        return $cities->first(function ($city) {
+            return $city->content && $city->content->is_active && !empty($city->content->content);
+        }) ?: $cities->sortBy('id')->first();
+    }
+
+    private function canonicalCitySlug(City $city): string
+    {
+        $stored = ($city->content && $city->content->exists)
+            ? strtolower((string) $city->content->slug)
+            : '';
+        if ($stored !== '') {
+            return $stored;
+        }
+
+        $nameSlug = strtolower(\Illuminate\Support\Str::slug($city->name));
+        $publicSlugs = [
+            'saint-petersburg' => 'st-petersburg',
+        ];
+
+        return $publicSlugs[$nameSlug] ?? $nameSlug;
+    }
+
+    private function ensureCityContent(City $city): void
+    {
+        if (!$city->content) {
+            $content = new CityContent();
+            $content->city_id = $city->id;
+            $content->slug = \Illuminate\Support\Str::slug($city->name);
+            $content->is_active = true;
+            $content->content = $this->fallbackCityCopy($city->name);
+            $city->setRelation('content', $content);
+            return;
+        }
+
+        if (empty($city->content->content)) {
+            $city->content->content = $this->fallbackCityCopy($city->name);
+        }
+        if (empty($city->content->slug)) {
+            $city->content->slug = \Illuminate\Support\Str::slug($city->name);
+        }
+    }
+
+    private function fallbackCityCopy(string $cityName): string
+    {
+        $name = e($cityName);
+
+        return '<p>Looking for reliable <strong>' . $name . ' movers</strong>? Move Smoth helps you compare licensed, insured moving companies serving ' . $name . '.</p>'
+            . '<p>Check ratings and USDOT details, then request free quotes. Use the Moving Cost Calculator on this page for a quick estimate.</p>';
     }
 
     private function renderServicePage(string $serviceKey)

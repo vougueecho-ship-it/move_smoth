@@ -157,7 +157,7 @@
 @endsection
 
 @section('custom_styles')
-    <link href="{{ asset('css/pages/city_movers.css') }}?v=cty6" rel="stylesheet">
+    <link href="{{ asset('css/pages/city_movers.css') }}?v=cty7" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -320,7 +320,7 @@
 
                                     <div class="cty-sc-cta">
                                         <a href="{{ route('front.contact-mover', $company->slug) }}" class="cty-btn-orange">Free Quote</a>
-                                        <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out">View {{ $company->name }} profile</a>
+                                        <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out" aria-label="View {{ $company->name }} profile">View profile</a>
                                     </div>
                                 </article>
                             @endforeach
@@ -376,7 +376,7 @@
                                                 <small>{{ $company->reviews_count }} {{ $company->reviews_count == 1 ? 'review' : 'reviews' }}</small>
                                             </div>
                                             <div class="cty-di-btns">
-                                                <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out cty-btn-sm">View {{ $company->name }} profile</a>
+                                                <a href="{{ route('front.company.profile', $company->slug) }}" class="cty-btn-out cty-btn-sm" aria-label="View {{ $company->name }} profile">View profile</a>
                                                 <a href="{{ route('front.contact-mover', $company->slug) }}" class="cty-btn-orange cty-btn-sm">Get Quote</a>
                                             </div>
                                         </div>
